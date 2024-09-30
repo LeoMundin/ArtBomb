@@ -368,7 +368,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 175088677}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6474d2a31f35904ba8ec32ad3389e5c, type: 3}
   m_Name: 
@@ -1744,6 +1744,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1286058329}
   - component: {fileID: 1286058328}
+  - component: {fileID: 1286058330}
   m_Layer: 0
   m_Name: PlayerCam
   m_TagString: Untagged
@@ -1874,6 +1875,22 @@ Transform:
   - {fileID: 1841471294}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1286058330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1286058327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb7194dc27b9df64c8beca7482ee8e0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PlayerIndex: -1
+  AutoEnableInputs: 0
+  XYAxis: {fileID: -4197526725602328903, guid: a8eb25f9349a2274f9868d2f204577d0, type: 3}
+  ZAxis: {fileID: 0}
 --- !u!1 &1299687112
 GameObject:
   m_ObjectHideFlags: 0
