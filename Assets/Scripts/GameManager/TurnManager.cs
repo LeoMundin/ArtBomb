@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TurnManager : MonoBehaviour
 {
@@ -11,13 +12,17 @@ public class TurnManager : MonoBehaviour
     {
         Player,
         Enemy,
+        AmogUs
     }
 
     [SerializeField] private Entity[] turnOrder;
-
+    [SerializeField] private Text currentEntityUI;
+        
     private int turnIndex;
 
     public Entity activeEntity;
+
+
 
     #endregion
 
@@ -25,6 +30,8 @@ public class TurnManager : MonoBehaviour
     {
 
         activeEntity = turnOrder[turnIndex];
+
+        currentEntityUI.text = activeEntity.ToString();
 
     }
 
