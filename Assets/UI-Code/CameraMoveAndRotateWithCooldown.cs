@@ -20,7 +20,7 @@ public class CameraMoveAndRotateWithCooldown : MonoBehaviour
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] float rotationSpeed = 5f;
     [SerializeField] float mouseCooldowntime = 2f;
-    [SerializeField] bool cameraIsMoving = false; // what is this for? needs a more descriptive name.
+    private bool cameraIsMoving = false; // what is this for? needs a more descriptive name.
     
 
     private void Start()
