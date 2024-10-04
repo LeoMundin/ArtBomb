@@ -6,22 +6,19 @@ using UnityEngine.UI;
 public class CameraMoveAndRotateWithCooldown : MonoBehaviour
 {
 
-
-    /// <summary>
-    /// Change all of these to private, public is only if they are being accessed by other scripts.
-    /// if you wanna see them in the inspector but they aren't accessed by an external script, add [SerializedField] before private. 
-    /// variables are also automatically private so you dont always need to delcare it
-    /// </summary>
-
+    #region Variables
 
     [SerializeField] Button selectButton; 
     [SerializeField] Vector3 targetPosition;
     [SerializeField] Vector3 targetRotation; //This gets the position of where you want the camera to go
+   
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] float rotationSpeed = 5f;
     [SerializeField] float mouseCooldowntime = 2f;
-    private bool cameraIsMoving = false; // what is this for? needs a more descriptive name.
     
+    private bool cameraIsMoving = false;
+
+    #endregion
 
     private void Start()
     {
@@ -33,9 +30,8 @@ public class CameraMoveAndRotateWithCooldown : MonoBehaviour
     {
 
         cameraIsMoving = true;
-
-  
         StartCoroutine(MouseCooldown());
+
     }
 
 
@@ -53,6 +49,7 @@ public class CameraMoveAndRotateWithCooldown : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
     }
 
     private void Update()

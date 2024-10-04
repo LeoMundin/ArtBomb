@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class RaiseGraphicsQuality : MonoBehaviour
 {
+
     [SerializeField] Button button;
 
     void Start()
