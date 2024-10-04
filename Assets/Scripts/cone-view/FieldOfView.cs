@@ -60,11 +60,17 @@ public class FieldOfView : MonoBehaviour
 
                 // player has been seen
                 if (!Physics.Raycast(transform.position, directionToTarget, distanceToTarget, obstructMask))
+                {
                     canSeePlayer = true;
+                    Debug.Log("Player Spotted!");
 
+
+                }
                 // the player cant be seen
                 else
+                {
                     canSeePlayer = false;
+                }
             }
             else
                 canSeePlayer = false;

@@ -20,5 +20,7 @@ public class PlayerSingleton : MonoBehaviour
         {
             Instance = this;
         }
+
+        playerObj = gameObject;
     }
 }
