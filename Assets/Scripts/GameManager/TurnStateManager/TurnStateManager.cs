@@ -24,12 +24,13 @@ public class TurnStateManager : MonoBehaviour
     #endregion
 
 
-    void Awake()
+    void Start()
     {
         currentState = inactiveState;
         turnManager = GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>();
 
     }
+
 
     void Update()
     {
