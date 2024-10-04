@@ -390,8 +390,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7768a2c1589ef2d459b5bdf6161d283c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentState: {fileID: 0}
   entityType: 0
-  gameManager: {fileID: 2092900482}
+  isActive: 0
 --- !u!1 &270254539
 GameObject:
   m_ObjectHideFlags: 0
@@ -3455,6 +3456,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2092900484}
   - component: {fileID: 2092900483}
+  - component: {fileID: 2092900485}
   m_Layer: 0
   m_Name: ref_GameManager
   m_TagString: Untagged
@@ -3474,8 +3476,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a664eb1232c8d0244a02c384a2168d8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  turnOrder: 000000000100000002000000
+  turnOrder: 000000000200000001000000
   currentEntityUI: {fileID: 890573715}
+  turnIndex: 0
   activeEntity: 0
 --- !u!4 &2092900484
 Transform:
@@ -3492,6 +3495,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2092900485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2092900482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9d7c7ee365d50247aa7284b19bb9b5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  managerObject: {fileID: 2092900482}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

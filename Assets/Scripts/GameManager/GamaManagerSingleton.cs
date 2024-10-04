@@ -21,5 +21,8 @@ public class GamaManagerSingleton : MonoBehaviour
         {
             Instance = this;
         }
+
+        managerObject = gameObject;
+
     }
 }

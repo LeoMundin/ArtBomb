@@ -8,11 +8,13 @@ using UnityEngine.Windows;
 [RequireComponent(typeof(NavMeshAgent))]
 public class PlayerLocomotion : MonoBehaviour
 {
+
     #region Variables
 
 
     private PlayerInput input;
     private NavMeshAgent agent;
+    private TurnStateManager turnStateManager;
 
     [Tooltip("GameObject for the players target destidnation")]
     [SerializeField] private Transform tartget;
@@ -30,17 +32,28 @@ public class PlayerLocomotion : MonoBehaviour
         input = new PlayerInput();
 
         Cursor.lockState = CursorLockMode.Confined;
-        Cursor.visible = false;
 
         // excludes all layers except the chosen layer
         mask = ~mask;
 
         agent = GetComponent<NavMeshAgent>();
+        turnStateManager = GetComponent<TurnStateManager>();
 
     }
 
 
     void Update()
+    {
+
+        if (turnStateManager.isActive) 
+        {
+            OnMove();
+        }
+
+    }
+
+
+    void OnMove()
     {
 
         Vector3 mousePos = input.Player.Cursor.ReadValue<Vector2>();
@@ -58,10 +71,9 @@ public class PlayerLocomotion : MonoBehaviour
 
             if (input.Player.Move.IsPressed())
             {
-
                 // moves player to target
                 agent.SetDestination(hit.point);
-
+                GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>().OnProgressTurnOrder();
             }
 
         }
@@ -69,11 +81,9 @@ public class PlayerLocomotion : MonoBehaviour
     }
 
 
-
     private void OnEnable()
     {
         input.Enable();
-        
     }
 
     private void OnDisable()

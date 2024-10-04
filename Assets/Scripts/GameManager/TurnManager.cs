@@ -18,7 +18,7 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private Entity[] turnOrder;
     [SerializeField] private Text currentEntityUI;
         
-    private int turnIndex;
+    public int turnIndex;
 
     public Entity activeEntity;
 
@@ -31,14 +31,15 @@ public class TurnManager : MonoBehaviour
 
         activeEntity = turnOrder[turnIndex];
 
+        // Updates UI
         currentEntityUI.text = activeEntity.ToString();
 
     }
 
-    private void OnProgressTurnOrder()
+    public void OnProgressTurnOrder()
     {
 
-        // loops through turn order, reseting hte order when reaching the end of the array
+        // loops through turn order, reseting the order when reaching the end of the array
         turnIndex++;
         if (turnIndex > turnOrder.Length - 1) turnIndex = 0;
 

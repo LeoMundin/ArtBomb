@@ -7,44 +7,46 @@ public class TurnStateManager : MonoBehaviour
 
     #region States
 
-    private TurnBaseState currentState;
+    public TurnBaseState currentState;
 
-    private InactiveState inactiveState = new InactiveState();
-    private ActiveState activeState = new ActiveState();
+    ActiveState activeState = new ActiveState();
+    InactiveState inactiveState = new InactiveState();
 
     #endregion
 
 
     [SerializeField] private TurnManager.Entity entityType;
 
-    public GameObject gameManager; // Make singleton
     private TurnManager turnManager;
 
+    public bool isActive;
 
     #endregion
 
 
     void Awake()
     {
-
-        turnManager = gameManager.GetComponent<TurnManager>();
+        currentState = inactiveState;
+        turnManager = GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>();
 
     }
 
     void Update()
     {
+        currentState.UpdateState(this);
 
         if(turnManager.activeEntity == entityType)
         {
             currentState = activeState;
+            isActive = true;
         }
         else
         {
             currentState = inactiveState;
+            isActive = false;
         }
 
 
-        currentState.UpdateState(this);
 
     }
 }
