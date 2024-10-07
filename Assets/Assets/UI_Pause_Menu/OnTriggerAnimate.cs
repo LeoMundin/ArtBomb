@@ -13,7 +13,7 @@ public class OnTriggerAnimate : MonoBehaviour
         if (other.CompareTag("Player")) 
         {
             textAnimator.SetBool("StartAnimation", true);
-            StartCoroutine(DestroyAfterDelay(5f)); 
+            StartCoroutine(DestroyAfterDelay(6f)); 
         }
     }
 
