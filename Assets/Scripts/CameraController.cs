@@ -9,7 +9,7 @@ public class CameraController : MonoBehaviour
     private PlayerInput input;
     private Vector2 movementInput;
 
-    private bool hasReset;
+    private bool hasReset = true;
 
 
     [SerializeField] CinemachineFreeLook cam;
@@ -20,9 +20,8 @@ public class CameraController : MonoBehaviour
     void Awake()
     {
         input = new PlayerInput();
-
-
     }
+
     private void Start()
     {
         playerRef = PlayerSingleton.Instance.playerObj;
@@ -32,10 +31,18 @@ public class CameraController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Allows the cammera to move around the scene with WASD or stick controls
-        OnMoveCamera();
-
-        OnResetCamera();
+        if (movementInput != Vector2.zero) 
+        {
+            // Allows the cammera to move around the scene with WASD or stick controls
+            OnMoveCamera();
+            hasReset= false;
+        }
+        else if (hasReset)
+        {
+            // Gets the location of the player
+            Vector2 targetDestination = new Vector2(playerRef.transform.position.x, playerRef.transform.position.z);
+            transform.position = new Vector3(targetDestination.x, 0, targetDestination.y);
+        }
     }
 
     private void OnMoveCamera()
@@ -49,28 +56,22 @@ public class CameraController : MonoBehaviour
         transform.position += moveDir * moveSpeed * Time.deltaTime;
     }
 
-    private void OnResetCamera()
+
+    private void ResetCameraPos()
     {
-        StartCoroutine(ResetCameraPos);
-    }
 
-    private IEnumerator ResetCameraPos()
-    {
-        if(movementInput == Vector2.zero)
-        { 
-            // Gets the location of the player
-            Vector2 targetDestination = new Vector2(playerRef.transform.position.x, playerRef.transform.position.z);
-            Vector2 currentPosition = new Vector2(transform.position.x, transform.position.z);
+        // Gets the location of the player
+        Vector2 targetDestination = new Vector2(playerRef.transform.position.x, playerRef.transform.position.z);
+        Vector2 currentPosition = new Vector2(transform.position.x, transform.position.z);
 
-            float distanceToTarget = (currentPosition - targetDestination).magnitude;
+        float distanceToTarget = (currentPosition - targetDestination).magnitude;
 
-
-            if (distanceToTarget >= 5f)
-            {
-                transform.position = Vector2.Lerp(transform.position, targetDestination, Time.deltaTime);
-            }
-            else return;
+        if (distanceToTarget >= 1f)
+        {
+            transform.position = new Vector3(targetDestination.x,0,targetDestination.y);
+            hasReset = true;
         }
+        return;
     }
       
 
@@ -78,13 +79,14 @@ public class CameraController : MonoBehaviour
     {
         input.Enable();
         input.Camera.Movement.performed += ctx => movementInput = ctx.ReadValue<Vector2>();
-        input.Camera.Reset.performed += ctx => hasReset = ctx.ReadValue<bool>();
+        input.Camera.Reset.performed += ctx => ResetCameraPos();
     }
 
     private void OnDisable()
     {
         input.Disable();
         input.Camera.Movement.performed -= ctx => movementInput = ctx.ReadValue<Vector2>();
+        input.Camera.Reset.performed -= ctx => ResetCameraPos();
     }
 
 }
