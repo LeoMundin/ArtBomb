@@ -22,6 +22,17 @@ public class PlayerLocomotion : MonoBehaviour
     [Tooltip("Mask for any walls or objects that the player does not want to walk on")]
     [SerializeField] private LayerMask mask;
 
+    [Header("Path")]
+
+    [SerializeField] private LineRenderer lineRenderer;
+
+    [SerializeField] private float maxTravelDistabce = 15f;
+
+    [SerializeField] private Material targetMat;
+
+    [SerializeField] private Color validColour;
+    [SerializeField] private Color inValidColour;
+
 
     #endregion
 
@@ -69,15 +80,47 @@ public class PlayerLocomotion : MonoBehaviour
             // Keeps the target where the mouse is in the world
             tartget.position = hit.point;
 
-            if (input.Player.Move.IsPressed())
-            {
-                // moves player to target
-                agent.SetDestination(hit.point);
-                GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>().OnProgressTurnOrder();
-            }
+            agent.isStopped = true;
+            agent.SetDestination(hit.point);
 
+            if(CalculatePath() <= maxTravelDistabce)
+            {
+
+                targetMat.color = validColour;
+
+                if (input.Player.Move.IsPressed())
+                {
+
+                    agent.isStopped = false;
+                    GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>().OnProgressTurnOrder();
+
+                }
+            }
+            else
+            {
+                targetMat.color = inValidColour;
+            }
         }
 
+    }
+    private float CalculatePath()
+    {
+        // creates an array of the calculated path points
+        Vector3[] corners = agent.path.corners;
+        float fullDistance = 0f;
+
+        //creates as many points on path as there are corners in ai path
+        lineRenderer.positionCount = corners.Length;
+        lineRenderer.SetPosition(0, corners[0]);
+
+        for (int i = 1; i < corners.Length; i++)
+        {
+            lineRenderer.SetPosition(i, corners[i]);
+            fullDistance += Vector3.Distance(corners[i -1], corners[i]);
+        }
+
+        // returns the collated path length
+        return fullDistance;
     }
 
 

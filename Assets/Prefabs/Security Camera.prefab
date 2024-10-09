@@ -180,8 +180,11 @@ GameObject:
   m_Component:
   - component: {fileID: 8285853718249292543}
   - component: {fileID: 6137953692390415946}
+  - component: {fileID: 4428881789598284278}
+  - component: {fileID: 5395732602632077708}
+  - component: {fileID: 6015310405334094689}
   m_Layer: 0
-  m_Name: Camera
+  m_Name: Security Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -230,6 +233,55 @@ MonoBehaviour:
   edgeDstThreshold: 0.5
   edgeResolveIterations: 4
   viewMeshFilter: {fileID: 8904173924844999167}
+--- !u!114 &4428881789598284278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634037676076727357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7768a2c1589ef2d459b5bdf6161d283c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entityType: 1
+  isActive: 0
+--- !u!114 &5395732602632077708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634037676076727357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12727a86677c4d441a6ef64cec3414c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  leosAnimation: {fileID: 6015310405334094689}
+--- !u!95 &6015310405334094689
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634037676076727357}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0b9c934c9fe9d63468828a8c6111182c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2131267544441730676
 GameObject:
   m_ObjectHideFlags: 0
