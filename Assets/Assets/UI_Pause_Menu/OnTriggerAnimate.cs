@@ -6,6 +6,8 @@ public class OnTriggerAnimate : MonoBehaviour
 {
     [SerializeField] private Animator textAnimator;
     [SerializeField] private GameObject GameObject;
+    [SerializeField] private float delay;
+    [SerializeField] private GameObject nextBox;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -13,14 +15,16 @@ public class OnTriggerAnimate : MonoBehaviour
         if (other.CompareTag("Player")) 
         {
             textAnimator.SetBool("StartAnimation", true);
-            StartCoroutine(DestroyAfterDelay(6f)); 
+
+            Destroy(GameObject, delay);
+            StartCoroutine(EnableOnDelay(delay)); 
         }
     }
 
-    private IEnumerator DestroyAfterDelay(float delay)
+    private IEnumerator EnableOnDelay(float delay)
     {
-        yield return new WaitForSeconds(delay); 
-        Destroy(GameObject); 
+        yield return new WaitForSeconds(delay);
+        nextBox.SetActive(true);
     }
 }
 
