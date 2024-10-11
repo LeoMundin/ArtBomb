@@ -5,12 +5,11 @@ using UnityEngine;
 
 public class ScoreManager : MonoBehaviour
 {
-    [SerializeField] private int pointsToAdd;
+    [SerializeField] private int pointsToAdd; //Value must be set in the inspector currently
     [SerializeField] private int previousScore;
     [SerializeField] private int updatedScore;
 
     //Adds the set value on the object to the highscore and saves it locally
-    //Value must be set in the inspector currently
     //Highscore will persist between loads both in and out of editor
     void AddScore()
     {
