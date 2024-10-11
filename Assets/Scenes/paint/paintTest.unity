@@ -125,6 +125,12 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2072075178}
   m_PrefabAsset: {fileID: 0}
+--- !u!54 &80070878 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 5163210178807407266, guid: d1ea2e9ccaee212479d0ee7b9b93dacd,
+    type: 3}
+  m_PrefabInstance: {fileID: 2072075178}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &80070882 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2070736219207284147, guid: d1ea2e9ccaee212479d0ee7b9b93dacd,
@@ -330,6 +336,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4419424240363092396}
     m_Modifications:
+    - target: {fileID: 2070736219207284147, guid: d1ea2e9ccaee212479d0ee7b9b93dacd,
+        type: 3}
+      propertyPath: rb
+      value: 
+      objectReference: {fileID: 80070878}
+    - target: {fileID: 2070736219207284147, guid: d1ea2e9ccaee212479d0ee7b9b93dacd,
+        type: 3}
+      propertyPath: delay
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 4245145773971758073, guid: d1ea2e9ccaee212479d0ee7b9b93dacd,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -15745,17 +15761,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb9c322435607df409f8fefdb56318e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _projection: {fileID: 4419424240363092399}
-  _ballPrefab: {fileID: 80070882}
-  _force: 20
-  _ballSpawn: {fileID: 8547666754695305919}
-  _barrelPivot: {fileID: 8148648750419904884}
-  _rotateSpeed: 30
-  _source: {fileID: 0}
-  _clip: {fileID: 0}
-  _leftWheel: {fileID: 8148648749523404778}
-  _rightWheel: {fileID: 8148648749007368293}
-  _launchParticles: {fileID: 4419424238565575470}
+  projection: {fileID: 4419424240363092399}
+  ballPrefab: {fileID: 80070882}
+  force: 20
+  ballSpawn: {fileID: 8547666754695305919}
+  barrelPivot: {fileID: 4419424240428958191}
+  rotateSpeed: 30
+  leftWheel: {fileID: 8148648749523404778}
+  rightWheel: {fileID: 8148648749007368293}
+  launchParticles: {fileID: 4419424238565478108}
 --- !u!114 &4419424240363092399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15768,9 +15782,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 768e59b832b9e884db40c7d0528cb13c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _line: {fileID: 4419424240363092397}
-  _maxPhysicsFrameIterations: 100
-  _obstaclesParent: {fileID: 4419424239211425310}
+  line: {fileID: 4419424240363092397}
+  maxPhysicsFrameIterations: 100
+  obstaclesParent: {fileID: 4419424239211425310}
 --- !u!82 &4419424240363092434
 AudioSource:
   m_ObjectHideFlags: 0
