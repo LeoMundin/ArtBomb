@@ -239,7 +239,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             ""id"": ""c93d6d51-74fa-4b86-8819-3aed1ac9e4d4"",
             ""actions"": [
                 {
-                    ""name"": ""Move"",
+                    ""name"": ""Select"",
                     ""type"": ""Button"",
                     ""id"": ""e1ac55e5-1865-4ea6-8d7e-ef1a09b83f76"",
                     ""expectedControlType"": ""Button"",
@@ -255,6 +255,24 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Move"",
+                    ""type"": ""Button"",
+                    ""id"": ""d431611a-5a7f-4709-9332-71872e46e3ad"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SprayCan"",
+                    ""type"": ""Button"",
+                    ""id"": ""5eb9dc0a-6d8f-4be2-9489-995edbd0d856"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -265,7 +283,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Move"",
+                    ""action"": ""Select"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -277,6 +295,28 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Cursor"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""155bfedb-5d95-4aad-8fd9-6f1c00b76a6c"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5d15aeda-9ad7-4f93-b1fb-8954617121e9"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SprayCan"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -292,8 +332,10 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_Camera_Reset = m_Camera.FindAction("Reset", throwIfNotFound: true);
         // Player
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
-        m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
+        m_Player_Select = m_Player.FindAction("Select", throwIfNotFound: true);
         m_Player_Cursor = m_Player.FindAction("Cursor", throwIfNotFound: true);
+        m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
+        m_Player_SprayCan = m_Player.FindAction("SprayCan", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -417,14 +459,18 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     // Player
     private readonly InputActionMap m_Player;
     private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
-    private readonly InputAction m_Player_Move;
+    private readonly InputAction m_Player_Select;
     private readonly InputAction m_Player_Cursor;
+    private readonly InputAction m_Player_Move;
+    private readonly InputAction m_Player_SprayCan;
     public struct PlayerActions
     {
         private @PlayerInput m_Wrapper;
         public PlayerActions(@PlayerInput wrapper) { m_Wrapper = wrapper; }
-        public InputAction @Move => m_Wrapper.m_Player_Move;
+        public InputAction @Select => m_Wrapper.m_Player_Select;
         public InputAction @Cursor => m_Wrapper.m_Player_Cursor;
+        public InputAction @Move => m_Wrapper.m_Player_Move;
+        public InputAction @SprayCan => m_Wrapper.m_Player_SprayCan;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -434,22 +480,34 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_PlayerActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_PlayerActionsCallbackInterfaces.Add(instance);
-            @Move.started += instance.OnMove;
-            @Move.performed += instance.OnMove;
-            @Move.canceled += instance.OnMove;
+            @Select.started += instance.OnSelect;
+            @Select.performed += instance.OnSelect;
+            @Select.canceled += instance.OnSelect;
             @Cursor.started += instance.OnCursor;
             @Cursor.performed += instance.OnCursor;
             @Cursor.canceled += instance.OnCursor;
+            @Move.started += instance.OnMove;
+            @Move.performed += instance.OnMove;
+            @Move.canceled += instance.OnMove;
+            @SprayCan.started += instance.OnSprayCan;
+            @SprayCan.performed += instance.OnSprayCan;
+            @SprayCan.canceled += instance.OnSprayCan;
         }
 
         private void UnregisterCallbacks(IPlayerActions instance)
         {
-            @Move.started -= instance.OnMove;
-            @Move.performed -= instance.OnMove;
-            @Move.canceled -= instance.OnMove;
+            @Select.started -= instance.OnSelect;
+            @Select.performed -= instance.OnSelect;
+            @Select.canceled -= instance.OnSelect;
             @Cursor.started -= instance.OnCursor;
             @Cursor.performed -= instance.OnCursor;
             @Cursor.canceled -= instance.OnCursor;
+            @Move.started -= instance.OnMove;
+            @Move.performed -= instance.OnMove;
+            @Move.canceled -= instance.OnMove;
+            @SprayCan.started -= instance.OnSprayCan;
+            @SprayCan.performed -= instance.OnSprayCan;
+            @SprayCan.canceled -= instance.OnSprayCan;
         }
 
         public void RemoveCallbacks(IPlayerActions instance)
@@ -475,7 +533,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     }
     public interface IPlayerActions
     {
-        void OnMove(InputAction.CallbackContext context);
+        void OnSelect(InputAction.CallbackContext context);
         void OnCursor(InputAction.CallbackContext context);
+        void OnMove(InputAction.CallbackContext context);
+        void OnSprayCan(InputAction.CallbackContext context);
     }
 }

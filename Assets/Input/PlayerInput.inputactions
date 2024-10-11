@@ -217,7 +217,7 @@
             "id": "c93d6d51-74fa-4b86-8819-3aed1ac9e4d4",
             "actions": [
                 {
-                    "name": "Move",
+                    "name": "Select",
                     "type": "Button",
                     "id": "e1ac55e5-1865-4ea6-8d7e-ef1a09b83f76",
                     "expectedControlType": "Button",
@@ -233,6 +233,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Move",
+                    "type": "Button",
+                    "id": "d431611a-5a7f-4709-9332-71872e46e3ad",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SprayCan",
+                    "type": "Button",
+                    "id": "5eb9dc0a-6d8f-4be2-9489-995edbd0d856",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -243,7 +261,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Move",
+                    "action": "Select",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -255,6 +273,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Cursor",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "155bfedb-5d95-4aad-8fd9-6f1c00b76a6c",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5d15aeda-9ad7-4f93-b1fb-8954617121e9",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SprayCan",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
