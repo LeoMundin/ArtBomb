@@ -11,9 +11,10 @@ public class OnTriggerAnimate : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Started Animation");
-        if (other.CompareTag("Player")) 
+
+        if (other.gameObject.tag == "Player") 
         {
+            Debug.Log("Started Animation");
             textAnimator.SetBool("StartAnimation", true);
 
             Destroy(GameObject, delay);
