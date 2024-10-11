@@ -11,10 +11,11 @@ public class PlayerLocomotion : MonoBehaviour
 
     #region Variables
 
-
     private PlayerInput input;
     private NavMeshAgent agent;
-    private TurnStateManager turnStateManager;
+    private PlayerStateManager StateManager;
+
+    [SerializeField] private GameObject movementObjects;
 
     [Tooltip("GameObject for the players target destidnation")]
     [SerializeField] private Transform tartget;
@@ -25,11 +26,8 @@ public class PlayerLocomotion : MonoBehaviour
     [Header("Path")]
 
     [SerializeField] private LineRenderer lineRenderer;
-
     [SerializeField] private float maxTravelDistabce = 15f;
-
     [SerializeField] private Material targetMat;
-
     [SerializeField] private Color validColour;
     [SerializeField] private Color inValidColour;
 
@@ -48,24 +46,24 @@ public class PlayerLocomotion : MonoBehaviour
         mask = ~mask;
 
         agent = GetComponent<NavMeshAgent>();
-        turnStateManager = GetComponent<TurnStateManager>();
+        StateManager = GetComponent<PlayerStateManager>();
 
     }
 
-
-    void Update()
+    private void Update()
     {
+        movementObjects.active = false;
 
-        if (turnStateManager.isActive) 
+        if (StateManager.currentState == StateManager.moveState)
         {
-            OnMove();
-        }
+            movementObjects.active = true;
 
+        }
     }
 
-
-    void OnMove()
+    public void OnMove()
     {
+        
 
         Vector3 mousePos = input.Player.Cursor.ReadValue<Vector2>();
 
@@ -88,7 +86,7 @@ public class PlayerLocomotion : MonoBehaviour
 
                 targetMat.color = validColour;
 
-                if (input.Player.Move.IsPressed())
+                if (input.Player.Select.IsPressed())
                 {
 
                     agent.isStopped = false;

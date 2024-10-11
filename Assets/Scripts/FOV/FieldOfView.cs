@@ -1,11 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class FieldOfView : MonoBehaviour
 {
     #region Variables
 
+    public UnityEvent OnDetected;
+
+    
 
     public float viewRadius;
     [Range(0, 360)]
@@ -96,6 +100,7 @@ public class FieldOfView : MonoBehaviour
                 {
                     canSeePlayer = true; // Player is visible
                     Debug.Log("Player Spotted!");
+                    OnDetected.Invoke();
                 }
                 else
                 {
