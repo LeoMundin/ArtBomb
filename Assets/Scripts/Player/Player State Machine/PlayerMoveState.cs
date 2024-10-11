@@ -9,7 +9,7 @@ public class PlayerMoveState : Player_BaseState
     public override void StartState(PlayerStateManager manager)
     {
         // What to do when this entity is active
-        Debug.Log("Spray can");
+        Debug.Log("Move");
     }
 
     public override void UpdateState(PlayerStateManager manager)

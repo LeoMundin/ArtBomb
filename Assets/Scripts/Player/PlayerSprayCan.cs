@@ -22,6 +22,12 @@ public class PlayerSprayCan : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Confined;
 
+
+    }
+
+    private void Update()
+    {
+        OnSprayCan();
     }
 
     public void OnSprayCan()
@@ -34,8 +40,12 @@ public class PlayerSprayCan : MonoBehaviour
 
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, mask))
         {
+            if (input.Player.Select.IsPressed())
+            {
+                Destroy(hit.collider.gameObject);
+                Debug.Log(hit.collider.name);    
 
-            Debug.Log("Camera");
+            }
         }
 
     }

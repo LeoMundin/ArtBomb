@@ -13,6 +13,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public PlayerMoveState moveState = new PlayerMoveState();
     PlayerIdleState idleState = new PlayerIdleState();
+    PlayerSprayState sprayState = new PlayerSprayState();
 
     #endregion
 
@@ -57,14 +58,14 @@ public class PlayerStateManager : MonoBehaviour
     {
         input.Enable();
         input.Player.Move.performed += ctx => currentState = moveState;
-        input.Player.SprayCan.performed += ctx => currentState = idleState;
+        input.Player.SprayCan.performed += ctx => currentState = sprayState;
     }
 
     private void OnDisable()
     {
         input.Disable();
         input.Player.Move.performed -= ctx => currentState = moveState;
-        input.Player.SprayCan.performed -= ctx => currentState = idleState;
+        input.Player.SprayCan.performed -= ctx => currentState = sprayState;
 
 
     }
