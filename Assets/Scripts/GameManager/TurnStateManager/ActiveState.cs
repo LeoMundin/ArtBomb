@@ -8,7 +8,9 @@ public class ActiveState : TurnBaseState
     public override void UpdateState(TurnStateManager manager)
     {
         // What to do when this entity is active
-        //Debug.Log("Active");
+        //Debug.Log("Active");]
+        
+        ///Hi Leo
     }
 
 }
