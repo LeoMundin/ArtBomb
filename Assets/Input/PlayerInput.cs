@@ -68,7 +68,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""Modifier"",
+                    ""name"": ""modifier"",
                     ""id"": ""b3683c74-fb23-4955-84f8-b294653df08a"",
                     ""path"": ""<Mouse>/rightButton"",
                     ""interactions"": """",
