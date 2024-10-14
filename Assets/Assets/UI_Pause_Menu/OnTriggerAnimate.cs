@@ -5,27 +5,28 @@ using UnityEngine;
 public class OnTriggerAnimate : MonoBehaviour
 {
     [SerializeField] private Animator textAnimator;
-    [SerializeField] private GameObject GameObject;
-    [SerializeField] private float delay;
+    [SerializeField] private GameObject objectToDestroy; 
+    [SerializeField] private float animationDelay; 
     [SerializeField] private GameObject nextBox;
 
     private void OnTriggerEnter(Collider other)
     {
-
-        if (other.gameObject.tag == "Player") 
+        if (other.CompareTag("Player"))
         {
             Debug.Log("Started Animation");
             textAnimator.SetBool("StartAnimation", true);
 
-            Destroy(GameObject, delay);
-            StartCoroutine(EnableOnDelay(delay)); 
+            StartCoroutine(EnableNextBoxAndDestroy());
         }
     }
 
-    private IEnumerator EnableOnDelay(float delay)
+    private IEnumerator EnableNextBoxAndDestroy()
     {
-        yield return new WaitForSeconds(delay);
-        nextBox.SetActive(true);
+        yield return new WaitForSeconds(animationDelay); 
+        nextBox.SetActive(true); 
+        Debug.Log("Set active True");
+
+        Destroy(objectToDestroy); 
     }
 }
 
