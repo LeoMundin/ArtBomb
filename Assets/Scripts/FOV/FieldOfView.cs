@@ -100,6 +100,13 @@ public class FieldOfView : MonoBehaviour
                 {
                     canSeePlayer = true; // Player is visible
                     Debug.Log("Player Spotted!");
+
+
+
+
+
+
+
                     OnDetected.Invoke();
                 }
                 else

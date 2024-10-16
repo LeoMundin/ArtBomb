@@ -11,6 +11,7 @@ public class PlayerSprayCan : MonoBehaviour
     private PlayerInput input;
 
     [SerializeField] private LayerMask mask;
+    [SerializeField] private float sprayRadius = 3f;
 
     #endregion
 
@@ -38,16 +39,27 @@ public class PlayerSprayCan : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, mask))
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, mask) )
         {
-            if (input.Player.Select.IsPressed())
+            if (input.Player.Select.IsPressed() && Physics.CheckSphere(transform.position, sprayRadius, mask))
             {
                 Destroy(hit.collider.gameObject);
-                Debug.Log(hit.collider.name);    
+                Debug.Log(hit.collider.name);
 
             }
+            
         }
 
+        
+
+
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        // Draw a yellow sphere at the transform's position
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, sprayRadius);
     }
 
     private void OnEnable()
