@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class FieldOfView : MonoBehaviour
 {
@@ -101,6 +102,8 @@ public class FieldOfView : MonoBehaviour
                     canSeePlayer = true; // Player is visible
                     Debug.Log("Player Spotted!");
                     OnDetected.Invoke();
+
+                    SceneManager.LoadScene("DeathScene");
                 }
                 else
                 {
