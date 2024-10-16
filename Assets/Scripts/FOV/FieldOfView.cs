@@ -1,3 +1,4 @@
+using NUnit.Framework.Constraints;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -103,7 +104,7 @@ public class FieldOfView : MonoBehaviour
                     Debug.Log("Player Spotted!");
                     OnDetected.Invoke();
 
-                    SceneManager.LoadScene("DeathScene");
+                    StartCoroutine(DeathDelay());
                 }
                 else
                 {
@@ -114,6 +115,12 @@ public class FieldOfView : MonoBehaviour
             else canSeePlayer = false; // Player is not in the FOV angle
         }
         else if (canSeePlayer) canSeePlayer = false; // No targets found, update visibility
+    }
+
+    IEnumerator DeathDelay()
+    {
+        yield return new WaitForSeconds(0.7f);
+        SceneManager.LoadScene("DeathScene");
     }
 
     #region FOV Visualization
