@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6173976696546162057}
   - component: {fileID: 6736730023974382982}
   - component: {fileID: 4414221802327821643}
+  - component: {fileID: 2070736219207284147}
   - component: {fileID: 5163210178807407266}
   m_Layer: 0
   m_Name: ball
@@ -30,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 10.650011, y: 1.07, z: 19.835642}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -108,6 +109,22 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2070736219207284147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4939475214826020458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0099c783e7437da49af842d120630a69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rb: {fileID: 5163210178807407266}
+  _source: {fileID: 0}
+  _clips: []
+  _poofPrefab: {fileID: 0}
 --- !u!54 &5163210178807407266
 Rigidbody:
   m_ObjectHideFlags: 0
