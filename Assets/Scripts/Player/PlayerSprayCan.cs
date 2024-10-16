@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -11,6 +12,8 @@ public class PlayerSprayCan : MonoBehaviour
     private PlayerInput input;
 
     [SerializeField] private LayerMask mask;
+
+    [SerializeField] private GameObject sprayEffect;
 
     #endregion
 
@@ -42,13 +45,17 @@ public class PlayerSprayCan : MonoBehaviour
         {
             if (input.Player.Select.IsPressed())
             {
-                Destroy(hit.collider.gameObject);
+                transform.LookAt(hit.point);
+                Instantiate(sprayEffect, new Vector3(transform.position.x + -0.5f, transform.position.y + 0.5f, transform.position.z), transform.rotation);
+                Destroy(hit.collider.gameObject, 1);
                 Debug.Log(hit.collider.name);    
 
             }
         }
 
     }
+
+    
 
     private void OnEnable()
     {
