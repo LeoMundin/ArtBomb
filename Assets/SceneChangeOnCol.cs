@@ -11,7 +11,7 @@ public class SceneChangeOnCol : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Debug.Log("Started Animation");
-            SceneManager.LoadScene("Main_Menu");
+            SceneManager.LoadScene("Thank_you");
 
         }
     }
