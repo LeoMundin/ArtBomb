@@ -5,12 +5,16 @@ using UnityEngine.SceneManagement;
 
 public class LoadScene : MonoBehaviour
 {
-    [SerializeField] private string sceneName; 
+    [SerializeField] private string sceneName;
+
+    [SerializeField] private GameObject loadingScreen; //Assign in inspector
 
     public void LoadNewScene()
     {
         SceneManager.LoadScene(sceneName);
         Debug.Log("Scene Loaded: " + sceneName);
+        loadingScreen.SetActive(true);
     }
+
 }
 
