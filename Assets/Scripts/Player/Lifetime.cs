@@ -8,6 +8,12 @@ public class Lifetime : MonoBehaviour
     //Also putting this on the loading screen because it functions the same way
     private void Start()
     {
-        Destroy(gameObject, 1.5f);
+        StartCoroutine(RealTimeDelay());
+    }
+
+    IEnumerator RealTimeDelay()
+    {
+        yield return new WaitForSecondsRealtime(1.5f);
+        Destroy(gameObject);
     }
 }
