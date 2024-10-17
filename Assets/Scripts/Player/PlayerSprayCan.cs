@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
 public class PlayerSprayCan : MonoBehaviour
@@ -16,6 +17,8 @@ public class PlayerSprayCan : MonoBehaviour
 
     [SerializeField] private GameObject sprayEffect;
 
+    [SerializeField] private ScoreManager scoreManager;
+
     #endregion
 
 
@@ -26,7 +29,7 @@ public class PlayerSprayCan : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Confined;
 
-
+        scoreManager = GamaManagerSingleton.Instance.gameObject.GetComponent<ScoreManager>();
     }
 
     private void Update()
@@ -49,6 +52,11 @@ public class PlayerSprayCan : MonoBehaviour
                 transform.LookAt(hit.point);
                 Instantiate(sprayEffect, new Vector3(transform.position.x + -0.5f, transform.position.y + 0.5f, transform.position.z), transform.rotation);
                 Destroy(hit.collider.gameObject, 1);
+
+                // increases the highScore on scoreManager
+                scoreManager.highScore = ScoreObject.addScore(scoreManager.highScore);
+                Debug.Log("score is " + scoreManager.highScore);
+
                 Debug.Log(hit.collider.name);    
 
             }

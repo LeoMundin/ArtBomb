@@ -17,7 +17,7 @@ public class PlayerLocomotion : MonoBehaviour
     private NavMeshAgent agent;
     private PlayerStateManager StateManager;
 
-    [SerializeField] private GameObject movementObjects;
+    [SerializeField] private GameObject waypointMarker;
 
     [Tooltip("GameObject for the players target destidnation")]
     [SerializeField] private Transform tartget;
@@ -54,11 +54,12 @@ public class PlayerLocomotion : MonoBehaviour
 
     private void Update()
     {
-        movementObjects.active = false;
+        waypointMarker.SetActive(false);
 
         if (StateManager.currentState == StateManager.moveState)
         {
-            movementObjects.active = true;
+            
+            waypointMarker.SetActive(true);
 
         }
     }
