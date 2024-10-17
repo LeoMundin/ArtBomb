@@ -12,6 +12,7 @@ public class PlayerLocomotion : MonoBehaviour
 
     #region Variables
 
+    public bool inputPressed;
     private PlayerInput input;
     private NavMeshAgent agent;
     private PlayerStateManager StateManager;
@@ -64,7 +65,19 @@ public class PlayerLocomotion : MonoBehaviour
 
     public void OnMove()
     {
-        
+
+        if (inputPressed)
+        {
+            agent.isStopped = false;
+            if (CalculatePath() < 1)
+            {
+                inputPressed = false;
+                GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>().OnProgressTurnOrder();  
+            }
+
+        }
+
+
 
         Vector3 mousePos = input.Player.Cursor.ReadValue<Vector2>();
 
@@ -72,12 +85,9 @@ public class PlayerLocomotion : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
         RaycastHit hit;
     
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, mask) )
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, mask) && !inputPressed)
         {
 
-            // Keeps the target where the mouse is in the world
-            
-            
             tartget.position = hit.point;
 
             agent.isStopped = true;
@@ -85,18 +95,11 @@ public class PlayerLocomotion : MonoBehaviour
 
             if (CalculatePath() <= maxTravelDistabce)
             {
-
                 targetMat.color = validColour;
 
                 if (input.Player.Select.IsPressed())
                 {
-
-                    agent.isStopped = false;
-
-                    Debug.Log(CalculatePath());
-                    GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>().OnProgressTurnOrder();
-
-
+                    inputPressed = true;    
                 }
             }
             else
@@ -104,12 +107,10 @@ public class PlayerLocomotion : MonoBehaviour
                 targetMat.color = inValidColour;
             }
 
-            float distanceFromDestination = (transform.position - agent.destination).magnitude;
-
-
-
         }
 
+
+  
 
 
     }
