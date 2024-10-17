@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Drawing;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Windows;
@@ -28,8 +29,8 @@ public class PlayerLocomotion : MonoBehaviour
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private float maxTravelDistabce = 15f;
     [SerializeField] private Material targetMat;
-    [SerializeField] private Color validColour;
-    [SerializeField] private Color inValidColour;
+    [SerializeField] private UnityEngine.Color validColour;
+    [SerializeField] private UnityEngine.Color inValidColour;
 
 
     #endregion
@@ -69,19 +70,20 @@ public class PlayerLocomotion : MonoBehaviour
 
         // casts ray from camera near plane, to mouse pos along the cameras frustum (its perspective lines)
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
-
         RaycastHit hit;
-
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, mask))
+    
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, mask) )
         {
 
             // Keeps the target where the mouse is in the world
+            
+            
             tartget.position = hit.point;
 
             agent.isStopped = true;
             agent.SetDestination(hit.point);
 
-            if(CalculatePath() <= maxTravelDistabce)
+            if (CalculatePath() <= maxTravelDistabce)
             {
 
                 targetMat.color = validColour;
@@ -90,7 +92,10 @@ public class PlayerLocomotion : MonoBehaviour
                 {
 
                     agent.isStopped = false;
+
+                    Debug.Log(CalculatePath());
                     GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>().OnProgressTurnOrder();
+
 
                 }
             }
@@ -98,9 +103,19 @@ public class PlayerLocomotion : MonoBehaviour
             {
                 targetMat.color = inValidColour;
             }
+
+            float distanceFromDestination = (transform.position - agent.destination).magnitude;
+
+
+
         }
 
+
+
     }
+
+
+
     private float CalculatePath()
     {
         // creates an array of the calculated path points

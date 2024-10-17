@@ -20,6 +20,9 @@ public class SecurityCamController : MonoBehaviour
         if (turnStateManager.isActive)
         {
             OnScan();
+            // Finnishes turn
+            
+            
         }
     }
 
@@ -27,6 +30,12 @@ public class SecurityCamController : MonoBehaviour
     {
         leosAnimation.SetBool("Trigger", true);
         StartCoroutine(ResetBool(1f));
+        
+    }
+    public void EndTurn()
+    {
+        
+        GamaManagerSingleton.Instance.gameObject.GetComponent<TurnManager>().OnProgressTurnOrder();
     }
 
 
@@ -34,5 +43,6 @@ public class SecurityCamController : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         leosAnimation.SetBool("Trigger", false);
+
     }
 }
