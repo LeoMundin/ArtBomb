@@ -55,7 +55,7 @@ public class PlayerSprayCan : MonoBehaviour
 
                 // increases the highScore on scoreManager
                 scoreManager.highScore = ScoreObject.addScore(scoreManager.highScore);
-                Debug.Log("score is " + scoreManager.highScore);
+
 
                 Debug.Log(hit.collider.name);    
 

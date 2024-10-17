@@ -45,6 +45,7 @@ public class PlayerStateManager : MonoBehaviour
 
     void Update()
     {
+        Debug.Log(turnManager.activeEntity);
 
         if(turnManager.activeEntity == TurnManager.Entity.Player)
         {
