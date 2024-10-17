@@ -6,6 +6,7 @@ public class PlayerIdleState : Player_BaseState
 {
     public override void StartState(PlayerStateManager manager)
     {
+
         // What to do when this entity is active
         Debug.Log("Idle");
     }

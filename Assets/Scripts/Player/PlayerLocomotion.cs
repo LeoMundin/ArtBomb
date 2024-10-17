@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Drawing;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Windows;
@@ -11,6 +12,7 @@ public class PlayerLocomotion : MonoBehaviour
 
     #region Variables
 
+    public bool inputPressed;
     private PlayerInput input;
     private NavMeshAgent agent;
     private PlayerStateManager StateManager;
@@ -28,8 +30,8 @@ public class PlayerLocomotion : MonoBehaviour
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private float maxTravelDistabce = 15f;
     [SerializeField] private Material targetMat;
-    [SerializeField] private Color validColour;
-    [SerializeField] private Color inValidColour;
+    [SerializeField] private UnityEngine.Color validColour;
+    [SerializeField] private UnityEngine.Color inValidColour;
 
 
     #endregion
@@ -63,44 +65,58 @@ public class PlayerLocomotion : MonoBehaviour
 
     public void OnMove()
     {
-        
+
+        if (inputPressed)
+        {
+            agent.isStopped = false;
+            if (CalculatePath() < 1)
+            {
+                inputPressed = false;
+                GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>().OnProgressTurnOrder();  
+            }
+
+        }
+
+
 
         Vector3 mousePos = input.Player.Cursor.ReadValue<Vector2>();
 
         // casts ray from camera near plane, to mouse pos along the cameras frustum (its perspective lines)
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
-
         RaycastHit hit;
-
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, mask))
+    
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, mask) && !inputPressed)
         {
 
-            // Keeps the target where the mouse is in the world
             tartget.position = hit.point;
 
             agent.isStopped = true;
             agent.SetDestination(hit.point);
 
-            if(CalculatePath() <= maxTravelDistabce)
+            if (CalculatePath() <= maxTravelDistabce)
             {
-
                 targetMat.color = validColour;
 
                 if (input.Player.Select.IsPressed())
                 {
-
-                    agent.isStopped = false;
-                    GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>().OnProgressTurnOrder();
-
+                    inputPressed = true;    
                 }
             }
             else
             {
                 targetMat.color = inValidColour;
             }
+
         }
 
+
+  
+
+
     }
+
+
+
     private float CalculatePath()
     {
         // creates an array of the calculated path points
