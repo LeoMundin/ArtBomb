@@ -53,7 +53,7 @@ public class PlayerSprayCan : MonoBehaviour
                 Instantiate(sprayEffect, new Vector3(transform.position.x + -0.5f, transform.position.y + 0.5f, transform.position.z), transform.rotation);
                 Destroy(hit.collider.gameObject, 1);
 
-
+                // increases the highScore on scoreManager
                 scoreManager.highScore = ScoreObject.addScore(scoreManager.highScore);
                 Debug.Log("score is " + scoreManager.highScore);
 
