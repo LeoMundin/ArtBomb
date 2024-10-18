@@ -5,7 +5,7 @@ using UnityEngine.AI;
 using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
-public class PlayerSprayCan : MonoBehaviour
+public class defaceBehaviour : MonoBehaviour
 {
     #region Variables
 
@@ -54,17 +54,11 @@ public class PlayerSprayCan : MonoBehaviour
 
                 // increases the highScore on scoreManager
                 scoreManager.highScore = ScoreObject.addScore(scoreManager.highScore);
-
-
-                Debug.Log(hit.collider.name);    
+                PlayerStateManager.instance.PassTurn();
 
             }
             
         }
-
-        
-
-
     }
 
     void OnDrawGizmosSelected()
