@@ -21,7 +21,7 @@ public class temp_iconManager : MonoBehaviour
                 rattleBorder.SetActive(false);
                 pathBorder.SetActive(true);
                 break;
-            case DefaceState:
+            case PlayerDefaceState:
                 // code block
                 rattleBorder.SetActive(true);
                 pathBorder.SetActive(false);

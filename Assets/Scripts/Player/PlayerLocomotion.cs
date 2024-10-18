@@ -62,6 +62,7 @@ public class PlayerLocomotion : MonoBehaviour
             waypointMarker.SetActive(true);
 
         }
+
     }
 
     public void OnMove()

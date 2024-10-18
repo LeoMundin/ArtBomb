@@ -1232,22 +1232,22 @@ PrefabInstance:
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.89202195
+      value: 0.89202166
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.27079183
+      value: -0.27079242
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.104618944
+      value: -0.10461925
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.3464442
+      value: 0.34644425
       objectReference: {fileID: 0}
     - target: {fileID: 2225598774109619702, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -7698,7 +7698,7 @@ Transform:
   m_GameObject: {fileID: 5083596274963302672}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.07105641, y: 1.5122628, z: -1.0689471}
+  m_LocalPosition: {x: 0.07105641, y: 1.726, z: -1.0689471}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7734,29 +7734,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerObj: {fileID: 0}
---- !u!114 &1858068366756130854
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8637727542596523785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c88a999c7de2a07498cb37b575c43c24, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  inputPressed: 0
-  waypointMarker: {fileID: 1747166363}
-  tartget: {fileID: 7080073905607769782}
-  mask:
-    serializedVersion: 2
-    m_Bits: 64
-  lineRenderer: {fileID: 2018524020120410408}
-  maxTravelDistabce: 15
-  targetMat: {fileID: 2100000, guid: c0d5bc951acf7b349a74f5a1626fce46, type: 2}
-  validColour: {r: 0.1358285, g: 1, b: 0, a: 0.5686275}
-  inValidColour: {r: 1, g: 0.119365565, b: 0, a: 0.5686275}
 --- !u!120 &2018524020120410408
 LineRenderer:
   serializedVersion: 2
@@ -7801,9 +7778,7 @@ LineRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Positions:
-  - {x: 1, y: 1, z: 1}
-  - {x: 10, y: 1, z: 10}
+  m_Positions: []
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 1
@@ -7812,7 +7787,7 @@ LineRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.17692375
+        value: 0.32740593
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -7852,10 +7827,10 @@ LineRenderer:
       m_ColorSpace: 0
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-    numCornerVertices: 0
+    numCornerVertices: 5
     numCapVertices: 0
     alignment: 0
-    textureMode: 0
+    textureMode: 1
     textureScale: {x: 1, y: 1}
     shadowBias: 0.5
     generateLightingData: 0
@@ -8505,12 +8480,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8847180841188381825}
+  - component: {fileID: 1628707925842197848}
   - component: {fileID: 5051879313928258618}
   - component: {fileID: 8847180841188381827}
-  - component: {fileID: 8847180841188381830}
   - component: {fileID: 8847180841188381829}
-  - component: {fileID: 1858068366756130854}
-  - component: {fileID: 1628707925842197848}
+  - component: {fileID: 8847180841188381830}
   m_Layer: 7
   m_Name: Ref_PlayerController
   m_TagString: Player
@@ -8568,7 +8542,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _entityType: 0
   currentState: {fileID: 0}
-  moveState: {fileID: 8847180841188381829}
+  moveState: {fileID: 0}
   defaceState: {fileID: 0}
 --- !u!114 &8847180841188381829
 MonoBehaviour:
@@ -8577,11 +8551,21 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8637727542596523785}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e785b5de1e765054791a9638c8804cd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _destinationMarker: {fileID: 7540161778281670256}
+  _nonNavigableLayer:
+    serializedVersion: 2
+    m_Bits: 2112
+  _inTravelRangeColour: {r: 1, g: 0.72008324, b: 0, a: 0}
+  _outTravelRangeColour: {r: 1, g: 0, b: 0.8408108, a: 0}
+  _pathLineRenderer: {fileID: 2018524020120410408}
+  _pathMaterial: {fileID: 2100000, guid: c0d5bc951acf7b349a74f5a1626fce46, type: 2}
+  _maxTravelRange: 15
+  _pathHeight: 0.5
 --- !u!114 &8847180841188381830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8591,7 +8575,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8637727542596523785}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ec84a531e0804a40ba036e957e40ecc, type: 3}
+  m_Script: {fileID: 11500000, guid: 601612307cef52342a1403f5c5227c9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _defaceableLayer:
@@ -8600,7 +8584,7 @@ MonoBehaviour:
   _sprayEffect: {fileID: 793412829929533324, guid: 49467df5e97e642479f14a4308992c47,
     type: 3}
   _sprayRadius: 3
-  _coolDownTime: 1
+  _coolDownTime: 3
 --- !u!33 &9028113521780478081
 MeshFilter:
   m_ObjectHideFlags: 0

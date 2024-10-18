@@ -13,7 +13,7 @@ public class PlayerStateManager : StateManager
 
     public PlayerMoveState moveState;
     //public PlayerIdleState idleState = new PlayerIdleState();
-    public DefaceState defaceState;
+    public PlayerDefaceState defaceState;
 
     #endregion
 
@@ -24,7 +24,7 @@ public class PlayerStateManager : StateManager
 
         if (!(moveState = this.GetComponent<PlayerMoveState>()))
             Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Move State", this.gameObject.name));
-        if (!(defaceState = this.GetComponent<DefaceState>()))
+        if (!(defaceState = this.GetComponent<PlayerDefaceState>()))
             Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Deface State", this.gameObject.name));
 
 

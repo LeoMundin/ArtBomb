@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Windows;
 
-public class DefaceState : BaseState
+public class PlayerDefaceState : BaseState
 {
     #region Variables
 
