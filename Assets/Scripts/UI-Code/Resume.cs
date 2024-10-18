@@ -8,6 +8,6 @@ public class Resume : MonoBehaviour
    public void ResumeTime()
     {
         Time.timeScale = 1;
-        reanable.enabled =true;
+        reanable.enabled = true;
     }
 }

@@ -22,7 +22,6 @@ public class CameraMoveAndRotateWithCooldown : MonoBehaviour
 
     private void Start()
     {
-        // Bruh
         selectButton.onClick.AddListener(OnMoveButtonClicked);
     }
 
@@ -36,7 +35,7 @@ public class CameraMoveAndRotateWithCooldown : MonoBehaviour
 
 
     /// <summary>
-    /// This is due to the fact that more then one button would get the camera stuck i na endless loop of trying to leave
+    /// This is due to the fact that more then one button would get the camera stuck in an endless loop of trying to leave
     /// </summary>
     /// <returns></returns>
     private IEnumerator MouseCooldown()
