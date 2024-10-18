@@ -13,10 +13,13 @@ public class DefaceState : BaseState
     private PlayerInput input;
     private ScoreManager scoreManager;
 
+    private bool inputPressed;
+
     [Header("Defacing settings")]
     [SerializeField] private LayerMask _defaceableLayer;
     [SerializeField] private GameObject _sprayEffect;
     [SerializeField] private float _sprayRadius = 3f;
+    [SerializeField] private float _coolDownTime = 3f;
 
     #endregion
 
@@ -41,13 +44,15 @@ public class DefaceState : BaseState
 
     public override void UpdateState(StateManager manager)
     {
-
         OnSpray();
+
+
     }
 
-    void OnSpray(InputAction.CallbackContext ctx)
+    void OnSpray()
     {
-        Vector3 mousePos = input.Player.Cursor.ReadValue<Vector2>();
+
+        Vector2 mousePos = input.Player.Cursor.ReadValue<Vector2>();
 
         // casts ray from camera near plane, to mouse pos along the cameras frustum (its perspective lines)
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
@@ -56,13 +61,18 @@ public class DefaceState : BaseState
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, _defaceableLayer))
         {
             Debug.Log("Ray");
-            if (input.Player.Select.IsPressed() && Physics.CheckSphere(transform.position, _sprayRadius, _defaceableLayer))
+            if (!inputPressed && input.Player.Select.IsPressed() && Physics.CheckSphere(transform.position, _sprayRadius, _defaceableLayer))
             {
+                inputPressed = true;
+                StartCoroutine(Cooldown());
+
+                Debug.Log("Pressed");
                 transform.LookAt(hit.point);
                 Instantiate(_sprayEffect, new Vector3(transform.position.x + -0.5f, transform.position.y + 0.5f, transform.position.z), transform.rotation);
                 Destroy(hit.collider.gameObject, 1);
 
                 // increases the highScore on scoreManager
+                Debug.Log("Add Score");
                 scoreManager.highScore = ScoreObject.addScore(scoreManager.highScore);
 
             }
@@ -70,16 +80,20 @@ public class DefaceState : BaseState
         }
     }
 
+    IEnumerator Cooldown()
+    {
+        yield return new WaitForSeconds(_coolDownTime);
+        inputPressed = false;
+    }
+
     private void OnEnable()
     {
         input.Enable();
-        input.Player.Cursor 
     }
 
     private void OnDisable()
     {
         input.Disable();
-
     }
 
 }

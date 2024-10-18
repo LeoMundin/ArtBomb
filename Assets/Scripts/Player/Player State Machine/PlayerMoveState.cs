@@ -9,7 +9,7 @@ public class PlayerMoveState : BaseState
     public override void EnterState(StateManager manager)
     {
         // What to do when this entity is active
-        Debug.Log("Move");
+        //Debug.Log("Move");
     }
 
     public override void UpdateState(StateManager manager)
