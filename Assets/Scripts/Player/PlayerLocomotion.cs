@@ -73,7 +73,7 @@ public class PlayerLocomotion : MonoBehaviour
             if (CalculatePath() < 1)
             {
                 inputPressed = false;
-                GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>().OnProgressTurnOrder();  
+                GameManagerSingleton.Instance.managerObject.GetComponent<TurnManager>().OnProgressTurnOrder();  
             }
 
         }

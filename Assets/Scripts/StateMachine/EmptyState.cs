@@ -13,7 +13,7 @@ public class EmptyState : BaseState
 
     public override void EnterState(StateManager manager)
     {
-        
+        Debug.Log("Empty State");
     }
 
     public override void UpdateState(StateManager manager)

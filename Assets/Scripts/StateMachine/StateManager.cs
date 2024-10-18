@@ -9,47 +9,39 @@ public class StateManager : MonoBehaviour
 
     [SerializeField] protected TurnManager.Entity _entityType;
 
-    [HideInInspector] public static StateManager instance;
-
     protected TurnManager turnManager;
 
     #region States
 
     public BaseState currentState;
 
-    public BaseState emptyState = new EmptyState();
-
     #endregion
-
 
     #endregion
 
     protected void Awake()
     {
-        currentState = emptyState;
-
-        instance = this;
+        currentState = gameObject.AddComponent<EmptyState>();
     }
 
-    protected void Start()
+    protected virtual void Start()
     {
 
-        turnManager = GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>();
+        turnManager = GameManagerSingleton.Instance.managerObject.GetComponent<TurnManager>();
 
         if (turnManager.activeEntity == _entityType)
         {
-            SwitchState(currentState);
+            currentState.EnterState(this);
         }
 
     }
 
 
-    protected void Update()
+    protected virtual void Update()
     {
 
         if (turnManager.activeEntity == _entityType)
-        {
-            Debug.Log(this.name +" entering state" + currentState);
+        { 
             currentState.UpdateState(this);
         }
 
@@ -60,7 +52,6 @@ public class StateManager : MonoBehaviour
     {
         currentState = state;
         currentState.EnterState(this);
-
     }
 
     public void PassTurn()

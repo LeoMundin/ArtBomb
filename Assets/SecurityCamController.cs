@@ -24,7 +24,7 @@ public class SecurityCamController : MonoBehaviour
     public void EndTurn()
     {
         
-        GamaManagerSingleton.Instance.gameObject.GetComponent<TurnManager>().OnProgressTurnOrder();
+        GameManagerSingleton.Instance.gameObject.GetComponent<TurnManager>().OnProgressTurnOrder();
     }
 
 

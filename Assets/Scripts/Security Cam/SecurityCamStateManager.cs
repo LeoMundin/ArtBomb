@@ -15,7 +15,7 @@ public class SecurityCamStateManager : StateManager
 
     #region States
 
-    public SecurityCamScanState scanState = new SecurityCamScanState();
+    public SecurityCamScanState scanState;
 
     #endregion
     #endregion
@@ -23,8 +23,12 @@ public class SecurityCamStateManager : StateManager
 
     private void Awake()
     {
-        currentState = scanState;
 
+        if(!(scanState = this.GetComponent<SecurityCamScanState>()))
+            Debug.LogError(string.Format("{0} is not attached to {1} please add this component.","Scan State", this.gameObject.name));
+        
+
+        currentState = scanState;
 
         _securityCamAnimatior = this.GetComponent<Animator>();
 
@@ -33,7 +37,7 @@ public class SecurityCamStateManager : StateManager
     protected void Start()
     {
 
-        turnManager = GamaManagerSingleton.Instance.managerObject.GetComponent<TurnManager>();
+        turnManager = GameManagerSingleton.Instance.managerObject.GetComponent<TurnManager>();
 
         if (turnManager.activeEntity == _entityType)
         {

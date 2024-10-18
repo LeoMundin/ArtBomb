@@ -7,34 +7,31 @@ public class PlayerStateManager : StateManager
 {
     #region Variables 
 
-    // Sketchy refernece
-    
-
-    [HideInInspector] public PlayerInput input;
-
-    // Behaviours
-    public defaceBehaviour defaceBehaviour;
-
+    private PlayerInput input;
 
     #region States
 
-    public PlayerMoveState moveState = new PlayerMoveState();
-    public PlayerIdleState idleState = new PlayerIdleState();
-    public PlayerDefaceState defaceState = new PlayerDefaceState();
+    public PlayerMoveState moveState;
+    //public PlayerIdleState idleState = new PlayerIdleState();
+    public DefaceState defaceState;
 
     #endregion
 
     #endregion
 
-    private void Awake()
+    protected void Awake()
     {
-        input = new PlayerInput();
+
+        if (!(moveState = this.GetComponent<PlayerMoveState>()))
+            Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Move State", this.gameObject.name));
+        if (!(defaceState = this.GetComponent<DefaceState>()))
+            Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Deface State", this.gameObject.name));
+
 
         currentState = moveState;
 
-        instance = this;
+        input = new PlayerInput();
 
-        if (defaceBehaviour == null) defaceBehaviour = this.GetComponent<defaceBehaviour>();
 
     }
 

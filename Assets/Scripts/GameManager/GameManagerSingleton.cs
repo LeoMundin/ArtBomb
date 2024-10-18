@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GamaManagerSingleton : MonoBehaviour
+public class GameManagerSingleton : MonoBehaviour
 {
-    public static GamaManagerSingleton Instance { get; private set; }
+    public static GameManagerSingleton Instance { get; private set; }
 
     public GameObject managerObject;
 
