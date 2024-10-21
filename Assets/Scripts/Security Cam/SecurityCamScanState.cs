@@ -21,11 +21,8 @@ public class SecurityCamScanState : BaseState
 
     public override void UpdateState(StateManager manager)
     {
-        Debug.Log("Scanning");
         _securityCamAnimatior.SetBool("Trigger", true);
-        StartCoroutine(StopAnimator(manager));
-
-       
+        StartCoroutine(StopAnimator(manager));   
     }
 
     IEnumerator StopAnimator(StateManager manager)

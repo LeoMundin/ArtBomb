@@ -58,7 +58,7 @@ public class StateManager : MonoBehaviour
 
     public void PassTurn()
     {
-        Debug.Log("Passing turn");
+        Debug.Log(gameObject.name + " is passing turn");
         turnManager.OnProgressTurnOrder();
     }
 

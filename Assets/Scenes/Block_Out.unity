@@ -997,7 +997,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1752349185942214238, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
+      propertyPath: _currentEntityUIElement
+      value: 
+      objectReference: {fileID: 1413309839}
+    - target: {fileID: 1752349185942214238, guid: f5ef1a5fd72ece64592da0c763468edf,
+        type: 3}
       propertyPath: 'turnOrder.Array.data[1]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752349185942214238, guid: f5ef1a5fd72ece64592da0c763468edf,
+        type: 3}
+      propertyPath: _entityTypesInScene.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752349185942214238, guid: f5ef1a5fd72ece64592da0c763468edf,
+        type: 3}
+      propertyPath: '_entityTypesInScene.Array.data[1]'
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
@@ -1561,9 +1576,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6ab3f122e64e884083da99c0458a661, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uIElement: {fileID: 248577131}
-  stop: 0.000001
-  stateManager: {fileID: 8847180841188381827}
+  _uiElement: {fileID: 248577131}
 --- !u!65 &546060921
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3417,14 +3430,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _entityType: 1
   currentState: {fileID: 0}
-  _securityCamAnimatior: {fileID: 1169511818}
-  scanState: {fileID: 0}
---- !u!95 &1169511818 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 6015310405334094689, guid: f0f2f216d2854ca48a5b5d2b236e24a4,
-    type: 3}
-  m_PrefabInstance: {fileID: 1015115362}
-  m_PrefabAsset: {fileID: 0}
+  _scanState: {fileID: 0}
 --- !u!114 &1169511821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3437,6 +3443,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9791f4ca140abfa489111d33c2c99da3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _securityCamAnimatior: {fileID: 0}
 --- !u!1 &1210545387
 GameObject:
   m_ObjectHideFlags: 0
@@ -4100,6 +4107,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1316741868}
   m_CullTransparentMesh: 1
+--- !u!114 &1413309839 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4835419071325634614, guid: f5ef1a5fd72ece64592da0c763468edf,
+    type: 3}
+  m_PrefabInstance: {fileID: 330740969}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1440901948
 GameObject:
   m_ObjectHideFlags: 0
@@ -4145,9 +4164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6ab3f122e64e884083da99c0458a661, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uIElement: {fileID: 1301326541}
-  stop: 0.00001
-  stateManager: {fileID: 8847180841188381827}
+  _uiElement: {fileID: 1301326541}
 --- !u!65 &1440901951
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4663,9 +4680,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6ab3f122e64e884083da99c0458a661, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uIElement: {fileID: 860871297}
-  stop: 0.00001
-  stateManager: {fileID: 8847180841188381827}
+  _uiElement: {fileID: 860871297}
 --- !u!65 &1839977101
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4754,9 +4769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6ab3f122e64e884083da99c0458a661, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  uIElement: {fileID: 644956989}
-  stop: 0.00001
-  stateManager: {fileID: 8847180841188381827}
+  _uiElement: {fileID: 644956989}
 --- !u!65 &1851397647
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6491,6 +6504,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e785b5de1e765054791a9638c8804cd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  destinationSelected: 0
   _destinationMarker: {fileID: 7540161778281670256}
   _nonNavigableLayer:
     serializedVersion: 2
