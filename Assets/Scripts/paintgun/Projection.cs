@@ -4,9 +4,8 @@ using UnityEngine.SceneManagement;
 
 public class Projection : MonoBehaviour {
     [SerializeField] private LineRenderer line;
-    [SerializeField] private int maxPhysicsFrameIterations = 100;
+    [SerializeField] private int _maxPhysicsFrameIterations = 100;
     [SerializeField] private Transform obstaclesParent;
-
 
     private Scene simulationScene;
     private PhysicsScene physicsScene;
@@ -16,7 +15,6 @@ public class Projection : MonoBehaviour {
        
         CreatePhysicsScene();
     }
-
     private void CreatePhysicsScene() 
     {
         // create a new scene for simulation with 3D physics
@@ -35,14 +33,12 @@ public class Projection : MonoBehaviour {
             if (!ghostObj.isStatic) spawnedObjects.Add(obj, ghostObj.transform);
         }
     }
-
     private void Update() {
         foreach (var item in spawnedObjects) {
             item.Value.position = item.Key.position;
             item.Value.rotation = item.Key.rotation;
         }
     }
-
     public void SimulateTrajectory(Ball ballPrefab, Vector3 pos, Vector3 velocity) 
     {
         // instantiate a ghost object for the ball at the right position
@@ -53,10 +49,10 @@ public class Projection : MonoBehaviour {
         // gives the ball velocity
         ghostObj.Init(velocity, true);
 
-        line.positionCount = maxPhysicsFrameIterations;
+        line.positionCount = _maxPhysicsFrameIterations;
 
         // simulate the trajectory for the specified number of iterations
-        for (var i = 0; i < maxPhysicsFrameIterations; i++) 
+        for (var i = 0; i < _maxPhysicsFrameIterations; i++) 
         {
             // simulate physics scene for the current frame
             physicsScene.Simulate(Time.fixedDeltaTime);
