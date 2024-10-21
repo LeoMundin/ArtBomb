@@ -1,12 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI; //Used for collecting exturnal data on buttons
+using UnityEngine.UI; //Used for collecting external data on buttons
 
 public class MuteAllSounds : MonoBehaviour
 {
 
-    [SerializeField] Button button; //this gets the current selected button its privite leo
+    [SerializeField] Button button; //this gets the current selected button
 
     void Start()
     {
@@ -19,7 +19,7 @@ public class MuteAllSounds : MonoBehaviour
 
     public void MuteSounds()
     {
-        AudioListener.volume = 0f; //"mute Sounds" Mutes the audio listener
+        AudioListener.volume = 0f; //"muteSounds" Mutes the audio listener
         Debug.Log("Muted ):");
     }
 
