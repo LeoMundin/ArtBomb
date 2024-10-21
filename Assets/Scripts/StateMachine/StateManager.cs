@@ -7,7 +7,7 @@ public class StateManager : MonoBehaviour
 {
     #region Variables 
 
-    [SerializeField] protected TurnManager.Entity _entityType;
+    public TurnManager.Entity _entityType;
 
     protected TurnManager turnManager;
 
@@ -29,7 +29,9 @@ public class StateManager : MonoBehaviour
 
         turnManager = GameManagerSingleton.Instance.managerObject.GetComponent<TurnManager>();
 
-        if (turnManager.activeEntity == _entityType)
+        turnManager.IncrementEntityTypeTurns(_entityType);
+
+        if (turnManager._activeEntity == _entityType)
         {
             currentState.EnterState(this);
         }
@@ -40,7 +42,7 @@ public class StateManager : MonoBehaviour
     protected virtual void Update()
     {
 
-        if (turnManager.activeEntity == _entityType)
+        if (turnManager._activeEntity == _entityType)
         { 
             currentState.UpdateState(this);
         }
