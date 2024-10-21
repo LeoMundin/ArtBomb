@@ -68,7 +68,8 @@ public class PlayerDefaceState : BaseState
 
                 Debug.Log("Pressed");
                 transform.LookAt(hit.point);
-                Instantiate(_sprayEffect, new Vector3(transform.position.x + -0.5f, transform.position.y + 0.5f, transform.position.z), transform.rotation);
+                GameObject sprayInstance = Instantiate(_sprayEffect, new Vector3(transform.position.x + -0.5f, transform.position.y + 0.5f, transform.position.z), transform.rotation);
+                Destroy(sprayInstance, 1.5f );
                 Destroy(hit.collider.gameObject, 1);
 
                 // increases the highScore on scoreManager

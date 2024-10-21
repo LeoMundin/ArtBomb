@@ -11,9 +11,9 @@ public class LoadScene : MonoBehaviour
 
     public void LoadNewScene()
     {
+        loadingScreen.SetActive(true);
         SceneManager.LoadScene(sceneName);
         Debug.Log("Scene Loaded: " + sceneName);
-        loadingScreen.SetActive(true);
     }
 
 }

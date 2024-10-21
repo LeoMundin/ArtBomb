@@ -15,6 +15,5 @@ public class EscapeAndPauseTime : MonoBehaviour
             Pause.SetActive(true);
             Time.timeScale = tIME;
         }
-        
     }
 }

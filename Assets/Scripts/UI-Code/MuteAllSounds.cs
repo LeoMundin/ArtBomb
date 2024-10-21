@@ -6,21 +6,16 @@ using UnityEngine.UI; //Used for collecting external data on buttons
 public class MuteAllSounds : MonoBehaviour
 {
 
-    [SerializeField] Button button; //this gets the current selected button
-
-    void Start()
-    {
-        button = GetComponent<Button>();
-        if (button != null)
-        {
-            button.onClick.AddListener(MuteSounds); //gets unity audio listener (its attached to camera)
-        }
-    }
-
     public void MuteSounds()
     {
-        AudioListener.volume = 0f; //"muteSounds" Mutes the audio listener
-        Debug.Log("Muted ):");
+        AudioListener.volume = 0f; //0 = Muted | 1 = Unmuted
+        //Debug.Log("Muted ):");
+    }
+
+    public void UnmuteSounds()
+    {
+        AudioListener.volume = 1f;
+        //Debug.Log("Unmuted (: ");
     }
 
 }
