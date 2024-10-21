@@ -19,9 +19,9 @@ public class PlayerStateManager : StateManager
 
     #endregion
 
-    protected void Awake()
+    void Awake()
     {
-
+        // Error checking for if the states have not been added
         if (!(moveState = this.GetComponent<PlayerMoveState>()))
             Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Move State", this.gameObject.name));
         if (!(defaceState = this.GetComponent<PlayerDefaceState>()))

@@ -11,8 +11,8 @@ public class PlayerMoveState : BaseState
     private PlayerInput input;
     private NavMeshAgent agent;
     private PlayerStateManager StateManager;
-    
-    private bool inputPressed;
+
+    public bool destinationSelected;
 
     [Header("Waypoint")]
     [SerializeField] private GameObject _destinationMarker; [Tooltip("GameObject for the players target destidnation")]
@@ -62,27 +62,22 @@ public class PlayerMoveState : BaseState
 
         }
 
-
-        OnMove();
+        
+        OnMove(manager);
 
     }
 
 
-    public void OnMove()
+    public void OnMove(StateManager manager)
     {
 
-        if (inputPressed)
+        if (CalculatePath() < 1 && destinationSelected)
         {
-            agent.isStopped = false;
-            if (CalculatePath() < 1)
-            {
-                inputPressed = false;
-                GameManagerSingleton.Instance.managerObject.GetComponent<TurnManager>().OnProgressTurnOrder();
-            }
+            destinationSelected = false;
+            manager.PassTurn();
+
 
         }
-
-
 
         Vector3 mousePos = input.Player.Cursor.ReadValue<Vector2>();
 
@@ -90,7 +85,7 @@ public class PlayerMoveState : BaseState
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, _nonNavigableLayer) && !inputPressed)
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, _nonNavigableLayer) && !destinationSelected)
         {
 
             _destinationMarker.transform.position = hit.point;
@@ -104,7 +99,8 @@ public class PlayerMoveState : BaseState
 
                 if (input.Player.Select.IsPressed())
                 {
-                    inputPressed = true;
+                    destinationSelected = true;
+                    agent.isStopped = false;
                 }
             }
             else
@@ -113,14 +109,7 @@ public class PlayerMoveState : BaseState
             }
 
         }
-
-
-
-
-
     }
-
-
 
     private float CalculatePath()
     {
@@ -134,12 +123,13 @@ public class PlayerMoveState : BaseState
 
         for (int i = 1; i < corners.Length; i++)
         {
-            _pathLineRenderer.SetPosition(i, (corners[i]+ new Vector3(0, _pathHeight, 0)));
+            _pathLineRenderer.SetPosition(i, (corners[i] + new Vector3(0, _pathHeight, 0)));
             fullDistance += Vector3.Distance(corners[i - 1], corners[i]);
         }
 
         // returns the collated path length
         return fullDistance;
+
     }
 
 
