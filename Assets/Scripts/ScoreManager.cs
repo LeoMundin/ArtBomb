@@ -5,16 +5,12 @@ using UnityEngine.UI;
 
 public class ScoreManager : MonoBehaviour
 {
-
     [SerializeField] private Text scoreUI;
-
     // Sets the score to 0
-    public int highScore = 0;
-
+    [HideInInspector] public int highScore = 0;
     private void LateUpdate()
     { 
         // Updates UI
         scoreUI.text = highScore.ToString();
-
     }
 }

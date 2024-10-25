@@ -9,7 +9,6 @@ public class paintAngle : MonoBehaviour
     private PhysicsScene _physicsScene;
     [SerializeField] private Transform _obstaclesParent;
 
-
     private void Start()
     {
         CreatePhysicsScene();
@@ -27,8 +26,6 @@ public class paintAngle : MonoBehaviour
             SceneManager.MoveGameObjectToScene(ghostObj, _simulationScene);
         }
     }
-
-
 
     // Update is called once per frame
     void Update()
