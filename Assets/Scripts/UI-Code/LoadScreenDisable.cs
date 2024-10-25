@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LoadScreenDestroy : MonoBehaviour
+public class LoadScreenDisable : MonoBehaviour
 {
     private void Start()
     {
@@ -12,6 +12,6 @@ public class LoadScreenDestroy : MonoBehaviour
     IEnumerator RealTimeDelay()
     {
         yield return new WaitForSecondsRealtime(1.5f);
-        Destroy(gameObject);
+        gameObject.SetActive(false);
     }
 }
