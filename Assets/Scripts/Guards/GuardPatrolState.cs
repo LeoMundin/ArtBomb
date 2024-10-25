@@ -11,30 +11,28 @@ using UnityEngine.Splines;
 public class GuardPatrolState : BaseState
 {
 
-    /// Tests
 
-    public bool checkingLastKnownPosition;
-    public bool onRoute = false;
+    private Vector3 positionOnPatrolPath;
+    private Vector3 lastKnownPlayerPosition;
+    private Vector3 targetPosition;
 
-    ///
+    private bool checkingLastKnownPosition;
 
-
-    public Vector3 lastPositionOnPatrolRoute;
-
-    private Transform lastKnownPlayerTransfrom;
     private SplineAnimate splineAnimator;
     private NavMeshAgent navMeshAgent;
 
 
     private void Awake()
     {
+
         navMeshAgent = GetComponent<NavMeshAgent>();
         splineAnimator = GetComponent<SplineAnimate>();
 
         splineAnimator.MaxSpeed = navMeshAgent.speed / 3;
 
         // Error checking if no path is attached to spline animator
-        if (splineAnimator.splineContainer == null) Debug.LogError(string.Format("{0} has no spline attached to its Spline Animator. Attach a spline container", gameObject.name));
+        if (splineAnimator.splineContainer == null) 
+            Debug.LogError(string.Format("{0} has no spline attached to its Spline Animator. Attach a spline container", gameObject.name));
 
     }
 
@@ -47,42 +45,39 @@ public class GuardPatrolState : BaseState
     public override void UpdateState(StateManager manager)
     {
 
-    
+        navMeshAgent.SetDestination(targetPosition);
 
-        if (onRoute) 
+        float Distance = (transform.position - targetPosition).magnitude;
+
+        if (Distance <= 0.5f)
         {
 
-            navMeshAgent.SetDestination(lastPositionOnPatrolRoute);
-
-            float Distance = (transform.position - lastPositionOnPatrolRoute).magnitude;
-
-            if ( Distance <= 2)
+            if (checkingLastKnownPosition)
             {
-                splineAnimator.Play();
+                Debug.Log("Position checked");
                 checkingLastKnownPosition = false;
-                onRoute = false;
+            }
+            else
+            {
+                manager.PassTurn();
+                splineAnimator.Play();
             }
 
         }
 
     }
 
-
+    // Called when the FOV code detects the player
     public void OnCheckLastKnownPosition()
     {
-        
-        if (!checkingLastKnownPosition)
-        {
-            Debug.Log("Checking");
-            lastKnownPlayerTransfrom = PlayerSingleton.Instance.transform;  
-            checkingLastKnownPosition = true;
-        }
 
         splineAnimator.Pause();
-        lastPositionOnPatrolRoute = transform.position;
+        positionOnPatrolPath = transform.position;
 
-        navMeshAgent.SetDestination(lastKnownPlayerTransfrom.position);
+        lastKnownPlayerPosition = PlayerSingleton.Instance.transform.position;
+        targetPosition = lastKnownPlayerPosition;
 
+        checkingLastKnownPosition = true;
 
     }
 
