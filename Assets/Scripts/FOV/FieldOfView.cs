@@ -11,8 +11,6 @@ public class FieldOfView : MonoBehaviour
 
     public UnityEvent OnDetected;
 
-    
-
     public float viewRadius;
     [Range(0, 360)]
     public float viewAngle;
@@ -27,7 +25,7 @@ public class FieldOfView : MonoBehaviour
     [Tooltip("obstruct mask is put on the walls and blocks the fov")]
     [SerializeField] private LayerMask obstacleMask;
 
-    [HideInInspector] public bool canSeePlayer;
+    private bool playerSpotted;
 
 
     [Header("Visualization")]
@@ -86,49 +84,38 @@ public class FieldOfView : MonoBehaviour
         // Check for colliders within the view radius that match the target mask
         Collider[] rangeChecks = Physics.OverlapSphere(transform.position, viewRadius, targetMask);
 
-        // If any targets are found
+        // checks if any targets are in range
         if (rangeChecks.Length != 0)
         {
+            
             Transform target = rangeChecks[0].transform;
             Vector3 directionToTarget = (target.position - transform.position).normalized;
+            float distanceToTarget = Vector3.Distance(transform.position, target.position);
 
-            // Check if the target is within the FOV angle
-            if (Vector3.Angle(transform.forward, directionToTarget) < viewAngle / 2)
+            // Check if the target is within the FOV angle and check if there are no obstacles blocking the view
+            if (Vector3.Angle(transform.forward, directionToTarget) < viewAngle / 2 && 
+                !Physics.Raycast(transform.position, directionToTarget, distanceToTarget, obstacleMask))
             {
-                float distanceToTarget = Vector3.Distance(transform.position, target.position);
 
-                // Check if there are no obstacles blocking the view
-                if (!Physics.Raycast(transform.position, directionToTarget, distanceToTarget, obstacleMask))
+                if (!playerSpotted)
                 {
-                    canSeePlayer = true; // Player is visible
+                    playerSpotted = true;
+
                     Debug.Log("Player Spotted!");
 
-
-
-
-
-
-
                     OnDetected.Invoke();
+                }
+     
 
-                    StartCoroutine(DeathDelay());
-                }
-                else
-                {
-                    // Player is not visible due to obstruction
-                    canSeePlayer = false; 
-                }
             }
-            else canSeePlayer = false; // Player is not in the FOV angle
+            else playerSpotted = false;
+
         }
-        else if (canSeePlayer) canSeePlayer = false; // No targets found, update visibility
+        else playerSpotted = false;
+       
     }
 
-    IEnumerator DeathDelay()
-    {
-        yield return new WaitForSeconds(0.7f);
-        SceneManager.LoadScene("DeathScene");
-    }
+
 
     #region FOV Visualization
 

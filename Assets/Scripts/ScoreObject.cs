@@ -4,7 +4,13 @@ using UnityEngine;
 
 public class ScoreObject : MonoBehaviour
 { 
-    static int scoreValue = 5;
+    static int scoreValue;
+    [SerializeField] private int _score = 5;
+
+    private void Awake()
+    {
+        scoreValue = _score;
+    }
 
     public static int addScore(int score)
     {
