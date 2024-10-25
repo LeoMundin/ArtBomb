@@ -8,44 +8,40 @@ public class Cannon : MonoBehaviour
     {
         HandleControls();
         // follows the barrel to make sure the trajectory is correct
-        projection.SimulateTrajectory(ballPrefab, ballSpawn.position, ballSpawn.forward * _force);
+        projection.SimulateTrajectory(_ballPrefab, _ballSpawn.position, _ballSpawn.forward * _force);
     }
 
     #region Handle Controls
 
     // all the referemces that need to be changed on the cannon in unity
-    [SerializeField] private Ball ballPrefab;
+    [SerializeField] private Ball _ballPrefab;
     [SerializeField] private float _force = 20;
-    [SerializeField] private Transform ballSpawn;
-    [SerializeField] private Transform barrelPivot;
+    [SerializeField] private Transform _ballSpawn;
+    [SerializeField] private Transform _barrelPivot;
     [SerializeField] private float _rotateSpeed = 30;
-    [SerializeField] private Transform leftWheel, rightWheel;
-    [SerializeField] private ParticleSystem launchParticles;
+    [SerializeField] private ParticleSystem _launchParticles;
 
     /// <summary>
     /// maths to be able to pivot and rotate the barrle
     /// most likely will be changed in futre
     /// </summary>
     private void HandleControls() {
-        if (Input.GetKey(KeyCode.S)) barrelPivot.Rotate(Vector3.right * _rotateSpeed * Time.deltaTime);
-        else if (Input.GetKey(KeyCode.W)) barrelPivot.Rotate(Vector3.left * _rotateSpeed * Time.deltaTime);
+        if (Input.GetKey(KeyCode.S)) _barrelPivot.Rotate(Vector3.right * _rotateSpeed * Time.deltaTime);
+        else if (Input.GetKey(KeyCode.W)) _barrelPivot.Rotate(Vector3.left * _rotateSpeed * Time.deltaTime);
 
         if (Input.GetKey(KeyCode.A)) {
             transform.Rotate(Vector3.down * _rotateSpeed * Time.deltaTime);
-            leftWheel.Rotate(Vector3.forward * _rotateSpeed * Time.deltaTime);
-            rightWheel.Rotate(Vector3.back * _rotateSpeed * Time.deltaTime);
         }
         else if (Input.GetKey(KeyCode.D)) {
             transform.Rotate(Vector3.up * _rotateSpeed * Time.deltaTime);
-            leftWheel.Rotate(Vector3.back * _rotateSpeed * 1.5f * Time.deltaTime);
-            rightWheel.Rotate(Vector3.forward * _rotateSpeed * 1.5f * Time.deltaTime);
         }
 
-        if (Input.GetKeyDown(KeyCode.Space)) {
-            var spawned = Instantiate(ballPrefab, ballSpawn.position, ballSpawn.rotation);
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            var spawned = Instantiate(_ballPrefab, _ballSpawn.position, _ballSpawn.rotation);
 
-            spawned.Init(ballSpawn.forward * _force, false);
-            launchParticles.Play();
+            spawned.Init(_ballSpawn.forward * _force, false);
+            _launchParticles.Play();
         }
     }
 
