@@ -111,7 +111,6 @@ public class FieldOfView : MonoBehaviour
 
                     OnDetected.Invoke();
 
-                    StartCoroutine(DeathDelay());
                 }
                 else
                 {
@@ -124,11 +123,6 @@ public class FieldOfView : MonoBehaviour
         else if (canSeePlayer) canSeePlayer = false; // No targets found, update visibility
     }
 
-    IEnumerator DeathDelay()
-    {
-        yield return new WaitForSeconds(0.7f);
-        SceneManager.LoadScene("DeathScene");
-    }
 
     #region FOV Visualization
 

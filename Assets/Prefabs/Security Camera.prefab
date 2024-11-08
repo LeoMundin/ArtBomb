@@ -180,10 +180,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8285853718249292543}
   - component: {fileID: 6137953692390415946}
-  - component: {fileID: 4428881789598284278}
-  - component: {fileID: 5395732602632077708}
   - component: {fileID: 6015310405334094689}
   - component: {fileID: 5973431100388069635}
+  - component: {fileID: 4075046331073909857}
   m_Layer: 0
   m_Name: Security Camera
   m_TagString: Untagged
@@ -222,7 +221,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   OnDetected:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4075046331073909857}
+        m_TargetAssemblyTypeName: KillPlayer, Assembly-CSharp
+        m_MethodName: KillThePlayer
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   viewRadius: 6.06
   viewAngle: 87
   playerRef: {fileID: 0}
@@ -237,33 +248,6 @@ MonoBehaviour:
   edgeDstThreshold: 0.5
   edgeResolveIterations: 4
   viewMeshFilter: {fileID: 8904173924844999167}
---- !u!114 &4428881789598284278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1634037676076727357}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7768a2c1589ef2d459b5bdf6161d283c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  entityType: 1
-  isActive: 0
---- !u!114 &5395732602632077708
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1634037676076727357}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 12727a86677c4d441a6ef64cec3414c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  leosAnimation: {fileID: 6015310405334094689}
 --- !u!95 &6015310405334094689
 Animator:
   serializedVersion: 7
@@ -307,6 +291,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 2.379034, z: 1.1059287}
   m_Center: {x: 0, y: 0.6895169, z: -0.45414674}
+--- !u!114 &4075046331073909857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634037676076727357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66cf8468fbd8d224098315757dd85604, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2131267544441730676
 GameObject:
   m_ObjectHideFlags: 0
