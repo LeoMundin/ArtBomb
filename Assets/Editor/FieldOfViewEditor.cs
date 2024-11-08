@@ -25,12 +25,12 @@ public class NewBehaviourScript : Editor
         Handles.DrawLine(fov.transform.position, fov.transform.position + viewAngle01 * fov.viewRadius);
         Handles.DrawLine(fov.transform.position, fov.transform.position + viewAngle02 * fov.viewRadius);
 
-        if (fov.canSeePlayer)
-        {
-            // draws the line from the enemy to the player when the player is seend
-            Handles.color = Color.white;
-            Handles.DrawLine(fov.transform.position, fov.playerRef.transform.position);
-        }
+        //if (fov.canSeePlayer)
+        //{
+        //    // draws the line from the enemy to the player when the player is seend
+        //    Handles.color = Color.white;
+        //    Handles.DrawLine(fov.transform.position, fov.playerRef.transform.position);
+        //}
     }
 
     // finds the veiwing angle to the player
