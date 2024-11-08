@@ -9,8 +9,8 @@ public class ScoreManager : MonoBehaviour
     // Sets the score to 0
     [HideInInspector] public int highScore = 0;
     private void LateUpdate()
-    { 
+    {
         // Updates UI
-        scoreUI.text = highScore.ToString();
+        scoreUI.text = "Score: " + highScore.ToString();
     }
 }
