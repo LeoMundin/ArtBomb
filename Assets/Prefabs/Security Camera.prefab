@@ -179,10 +179,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8285853718249292543}
-  - component: {fileID: 6137953692390415946}
-  - component: {fileID: 6015310405334094689}
   - component: {fileID: 5973431100388069635}
+  - component: {fileID: 6137953692390415946}
   - component: {fileID: 4075046331073909857}
+  - component: {fileID: 6015310405334094689}
   m_Layer: 0
   m_Name: Security Camera
   m_TagString: Untagged
@@ -207,6 +207,27 @@ Transform:
   - {fileID: 5783669941947431792}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &5973431100388069635
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634037676076727357}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2.379034, z: 1.1059287}
+  m_Center: {x: 0, y: 0.6895169, z: -0.45414674}
 --- !u!114 &6137953692390415946
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248,6 +269,18 @@ MonoBehaviour:
   edgeDstThreshold: 0.5
   edgeResolveIterations: 4
   viewMeshFilter: {fileID: 8904173924844999167}
+--- !u!114 &4075046331073909857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634037676076727357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66cf8468fbd8d224098315757dd85604, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!95 &6015310405334094689
 Animator:
   serializedVersion: 7
@@ -270,39 +303,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!65 &5973431100388069635
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1634037676076727357}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 2.379034, z: 1.1059287}
-  m_Center: {x: 0, y: 0.6895169, z: -0.45414674}
---- !u!114 &4075046331073909857
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1634037676076727357}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 66cf8468fbd8d224098315757dd85604, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2131267544441730676
 GameObject:
   m_ObjectHideFlags: 0
