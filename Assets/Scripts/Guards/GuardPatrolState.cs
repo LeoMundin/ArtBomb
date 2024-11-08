@@ -13,10 +13,14 @@ public class GuardPatrolState : BaseState
 
     #region Variables
 
-    private Vector3 positionOnPatrolPath;
+    [SerializeField] private float _patrolDuration = 3f;
+
+    private Vector3 lastPositionOnPatrolPath;
 
     private SplineAnimate splineAnimator;
     private NavMeshAgent navMeshAgent;
+    public bool hasLeftPath;
+    public bool patrolling;
 
     #endregion
 
@@ -25,29 +29,74 @@ public class GuardPatrolState : BaseState
     {
         // instantiate variables
         navMeshAgent = GetComponent<NavMeshAgent>();
+        splineAnimator = GetComponent<SplineAnimate>();
 
+        // slow walk speed while on patrol
+        splineAnimator.MaxSpeed = navMeshAgent.speed / 3;
+
+        // Error checking if no path is attached to spline animator
+        if (splineAnimator.splineContainer == null) 
+            Debug.LogError(string.Format("{0} has no spline attached to its Spline Animator. Attach a spline container", gameObject.name));
 
     }
 
     public override void EnterState(StateManager manager) 
     {
 
-
     }
 
     public override void UpdateState(StateManager manager)
     {
 
-        navMeshAgent.SetDestination(positionOnPatrolPath);
+     
 
-        float Distance = (transform.position - positionOnPatrolPath).magnitude;
-
-        if (Distance <= 0.5f)
+        // if not currently on the path. enemy moves to the path and follows it
+        if (hasLeftPath)
         {
-            manager.PassTurn();
-            splineAnimator.Play();
+
+            navMeshAgent.SetDestination(lastPositionOnPatrolPath);
+
+            float distanceFromPath = (transform.position - lastPositionOnPatrolPath).magnitude;
+
+            if (distanceFromPath <= 0.5f)
+            {
+
+                hasLeftPath = false;
+                manager.PassTurn();
+
+            }
+        }
+        // if already on patrol path, patrols for a set time before passing turn
+        else if (!hasLeftPath && !patrolling) 
+        {
+        
+            patrolling = true;
+
+            
+            Debug.Log("Patrolling");
+                
+            StartCoroutine(Patrol(manager));
+        }
+        else
+        {
+            splineAnimator.Pause();
         }
 
+
+    }
+
+
+    IEnumerator Patrol(StateManager manager)
+    {
+        splineAnimator.Play();
+
+        yield return new WaitForSeconds(_patrolDuration);
+
+        manager.PassTurn();
+
+        patrolling = false;
+
+        yield break;
     }
 
     // When player is detected by FOV, current position on path is saved and switches to search state.
@@ -55,7 +104,8 @@ public class GuardPatrolState : BaseState
     {
 
         splineAnimator.Pause();
-        positionOnPatrolPath = transform.position;
+        lastPositionOnPatrolPath = transform.position;
+        hasLeftPath = true;
 
         manager.SwitchState(manager.searchState);
 

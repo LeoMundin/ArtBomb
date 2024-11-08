@@ -45,11 +45,7 @@ public class PlayerMoveState : BaseState
 
     }
 
-    public override void EnterState(StateManager manager)
-    {
-        // What to do when this entity is active
-        //Debug.Log("Move");
-    }
+    public override void EnterState(StateManager manager) { }
 
     public override void UpdateState(StateManager manager)
     {
@@ -62,8 +58,23 @@ public class PlayerMoveState : BaseState
 
         }
 
-        
-        OnMove(manager);
+
+        float distanceFromTargetDestination = (transform.position - agent.destination).magnitude;
+
+        if (distanceFromTargetDestination <= 0.5f && destinationSelected)
+        {
+
+            manager.PassTurn();
+            agent.isStopped = true;
+            destinationSelected = false;
+
+        }
+        else if (!destinationSelected)
+        {
+            OnMove(manager);
+
+        }
+
 
     }
 
@@ -71,13 +82,10 @@ public class PlayerMoveState : BaseState
     public void OnMove(StateManager manager)
     {
 
-        if (CalculatePath() < 1 && destinationSelected)
-        {
-            destinationSelected = false;
-            manager.PassTurn();
+      
 
-
-        }
+        // Draws the player path
+        OnDrawPath();
 
         Vector3 mousePos = input.Player.Cursor.ReadValue<Vector2>();
 
@@ -85,30 +93,24 @@ public class PlayerMoveState : BaseState
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, _nonNavigableLayer) && !destinationSelected)
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, _nonNavigableLayer))
         {
 
-            _destinationMarker.transform.position = hit.point;
-
             agent.isStopped = true;
+
+            _destinationMarker.transform.position = hit.point;
             agent.SetDestination(hit.point);
 
-            if (CalculatePath() <= _maxTravelRange)
+            if (CalculatePath() <= _maxTravelRange && input.Player.Select.IsPressed())
             {
-                _pathMaterial.color = _inTravelRangeColour;
-
-                if (input.Player.Select.IsPressed())
-                {
-                    destinationSelected = true;
-                    agent.isStopped = false;
-                }
+                destinationSelected = true;
+                agent.isStopped = false;
             }
-            else
-            {
-                _pathMaterial.color = _outTravelRangeColour;
-            }
-
         }
+
+
+
+
     }
 
     private float CalculatePath()
@@ -127,9 +129,22 @@ public class PlayerMoveState : BaseState
             fullDistance += Vector3.Distance(corners[i - 1], corners[i]);
         }
 
+
         // returns the collated path length
         return fullDistance;
 
+    }
+
+    void OnDrawPath()
+    {
+        if (CalculatePath() <= _maxTravelRange)
+        {
+            _pathMaterial.color = _inTravelRangeColour;
+        }
+        else
+        {
+            _pathMaterial.color = _outTravelRangeColour;
+        }
     }
 
 
