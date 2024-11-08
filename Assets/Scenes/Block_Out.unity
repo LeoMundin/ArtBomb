@@ -1145,22 +1145,22 @@ PrefabInstance:
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.89202166
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.27079242
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.10461925
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.34644425
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2225598774109619702, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -1562,6 +1562,7 @@ Transform:
   - {fileID: 3616859670714549175}
   - {fileID: 1251170695}
   - {fileID: 814528488}
+  - {fileID: 1730857742}
   m_Father: {fileID: 701895686}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &523902472
@@ -4803,6 +4804,7 @@ GameObject:
   - component: {fileID: 1444465855}
   - component: {fileID: 1444465853}
   - component: {fileID: 1444465854}
+  - component: {fileID: 1444465857}
   m_Layer: 0
   m_Name: Guard
   m_TagString: Untagged
@@ -4864,6 +4866,7 @@ MonoBehaviour:
   _entityType: 1
   currentState: {fileID: 0}
   patrolState: {fileID: 0}
+  searchState: {fileID: 0}
 --- !u!114 &1444465854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4876,9 +4879,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac703bc8a8dbb6e48a6033cbdd4be8f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  checkingLastKnownPosition: 0
-  onRoute: 0
-  lastPositionOnPatrolRoute: {x: 0, y: 0, z: 0}
 --- !u!114 &1444465855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4919,11 +4919,11 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1444465854}
         m_TargetAssemblyTypeName: GuardPatrolState, Assembly-CSharp
-        m_MethodName: OnCheckLastKnownPosition
-        m_Mode: 1
+        m_MethodName: PlayerDetected
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 1444465853}
+          m_ObjectArgumentAssemblyTypeName: StateManager, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -4942,6 +4942,18 @@ MonoBehaviour:
   edgeDstThreshold: 0.5
   edgeResolveIterations: 4
   viewMeshFilter: {fileID: 527856010}
+--- !u!114 &1444465857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1444465850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b64bbd1a4807f34286aa365b349cc2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1453456097
 GameObject:
   m_ObjectHideFlags: 0
@@ -6888,6 +6900,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b314ccce0711e194ba5afcd4e3c815b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _score: 5
 --- !u!33 &3674548646218894036
 MeshFilter:
   m_ObjectHideFlags: 0

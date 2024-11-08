@@ -11,28 +11,21 @@ using UnityEngine.Splines;
 public class GuardPatrolState : BaseState
 {
 
+    #region Variables
 
     private Vector3 positionOnPatrolPath;
-    private Vector3 lastKnownPlayerPosition;
-    private Vector3 targetPosition;
-
-    private bool checkingLastKnownPosition;
 
     private SplineAnimate splineAnimator;
     private NavMeshAgent navMeshAgent;
 
+    #endregion
+
 
     private void Awake()
     {
-
+        // instantiate variables
         navMeshAgent = GetComponent<NavMeshAgent>();
-        splineAnimator = GetComponent<SplineAnimate>();
 
-        splineAnimator.MaxSpeed = navMeshAgent.speed / 3;
-
-        // Error checking if no path is attached to spline animator
-        if (splineAnimator.splineContainer == null) 
-            Debug.LogError(string.Format("{0} has no spline attached to its Spline Animator. Attach a spline container", gameObject.name));
 
     }
 
@@ -45,40 +38,28 @@ public class GuardPatrolState : BaseState
     public override void UpdateState(StateManager manager)
     {
 
-        navMeshAgent.SetDestination(targetPosition);
+        navMeshAgent.SetDestination(positionOnPatrolPath);
 
-        float Distance = (transform.position - targetPosition).magnitude;
+        float Distance = (transform.position - positionOnPatrolPath).magnitude;
 
         if (Distance <= 0.5f)
         {
-
-            if (checkingLastKnownPosition)
-            {
-                Debug.Log("Position checked");
-                checkingLastKnownPosition = false;
-            }
-            else
-            {
-                manager.PassTurn();
-                splineAnimator.Play();
-            }
-
+            manager.PassTurn();
+            splineAnimator.Play();
         }
 
     }
 
-    // Called when the FOV code detects the player
-    public void OnCheckLastKnownPosition()
+    // When player is detected by FOV, current position on path is saved and switches to search state.
+    public void PlayerDetected(GuardStateManager manager)
     {
 
         splineAnimator.Pause();
         positionOnPatrolPath = transform.position;
 
-        lastKnownPlayerPosition = PlayerSingleton.Instance.transform.position;
-        targetPosition = lastKnownPlayerPosition;
-
-        checkingLastKnownPosition = true;
+        manager.SwitchState(manager.searchState);
 
     }
+
 
 }

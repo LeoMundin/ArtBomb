@@ -11,6 +11,7 @@ public class GuardStateManager : StateManager
     #region States
 
     public GuardPatrolState patrolState;
+    public GuardSearchState searchState;
 
     #endregion
 
@@ -21,7 +22,9 @@ public class GuardStateManager : StateManager
 
         // Error checking for if the states have not been added
         if (!(patrolState = this.GetComponent<GuardPatrolState>()))
-            Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Move State", this.gameObject.name));
+            Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Patrol State", this.gameObject.name));
+        if (!(searchState = this.GetComponent<GuardSearchState>()))
+            Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Search State", this.gameObject.name));
 
         currentState = patrolState;
 
