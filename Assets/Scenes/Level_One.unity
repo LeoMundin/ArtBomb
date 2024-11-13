@@ -742,6 +742,11 @@ PrefabInstance:
       propertyPath: viewRadius
       value: 5.24
       objectReference: {fileID: 0}
+    - target: {fileID: 6792875679078227907, guid: f0f2f216d2854ca48a5b5d2b236e24a4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 8285853718249292543, guid: f0f2f216d2854ca48a5b5d2b236e24a4,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1855,7 +1860,6 @@ GameObject:
   - component: {fileID: 1176804316}
   - component: {fileID: 1176804315}
   - component: {fileID: 1176804318}
-  - component: {fileID: 1176804319}
   m_Layer: 6
   m_Name: Divider (1)
   m_TagString: Untagged
@@ -1967,28 +1971,6 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
---- !u!64 &1176804319
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1176804313}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1190726652
 GameObject:
   m_ObjectHideFlags: 0
@@ -2669,7 +2651,6 @@ GameObject:
   - component: {fileID: 1509068896}
   - component: {fileID: 1509068895}
   - component: {fileID: 1509068898}
-  - component: {fileID: 1509068899}
   m_Layer: 6
   m_Name: Divider (2)
   m_TagString: Untagged
@@ -2781,28 +2762,6 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
---- !u!64 &1509068899
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1509068893}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1542950830 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5602104983233574521, guid: f5ef1a5fd72ece64592da0c763468edf,
@@ -3075,6 +3034,11 @@ PrefabInstance:
         type: 3}
       propertyPath: viewRadius
       value: 4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6792875679078227907, guid: f0f2f216d2854ca48a5b5d2b236e24a4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.278
       objectReference: {fileID: 0}
     - target: {fileID: 8285853718249292543, guid: f0f2f216d2854ca48a5b5d2b236e24a4,
         type: 3}
@@ -4967,8 +4931,8 @@ GameObject:
   - component: {fileID: 8038298137126868321}
   - component: {fileID: 8728413128756282128}
   - component: {fileID: 3347393853605238474}
-  - component: {fileID: 8728413128756282129}
   - component: {fileID: 8728413128756282130}
+  - component: {fileID: 8728413128756282129}
   m_Layer: 0
   m_Name: floor
   m_TagString: Untagged
