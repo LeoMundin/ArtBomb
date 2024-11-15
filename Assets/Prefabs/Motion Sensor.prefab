@@ -304,7 +304,6 @@ GameObject:
   - component: {fileID: 1051904908023614147}
   - component: {fileID: 2399433224417257921}
   - component: {fileID: 940609609041874006}
-  - component: {fileID: 6736333199895017916}
   - component: {fileID: 1774048744041981795}
   m_Layer: 0
   m_Name: Motion Sensor
@@ -387,7 +386,6 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 64
-  canSeePlayer: 0
   meshResolution: 1
   edgeDstThreshold: 0.5
   edgeResolveIterations: 4
@@ -405,28 +403,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   detectedSound: {fileID: 0}
---- !u!95 &6736333199895017916
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3548185729582646715}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 0b9c934c9fe9d63468828a8c6111182c, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!82 &1774048744041981795
 AudioSource:
   m_ObjectHideFlags: 0
