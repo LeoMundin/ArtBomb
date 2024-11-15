@@ -15,6 +15,7 @@ public class PlayerStateManager : StateManager
     //public PlayerIdleState idleState = new PlayerIdleState();
     public PlayerDefaceState defaceState;
 
+    public PlayerBombState bombState;
     #endregion
 
     #endregion
@@ -26,6 +27,8 @@ public class PlayerStateManager : StateManager
             Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Move State", this.gameObject.name));
         if (!(defaceState = this.GetComponent<PlayerDefaceState>()))
             Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Deface State", this.gameObject.name));
+        if (!(bombState = this.GetComponent<PlayerBombState>()))
+            Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Bomb State", this.gameObject.name));
 
 
         currentState = moveState;
@@ -41,6 +44,7 @@ public class PlayerStateManager : StateManager
         input.Enable();
         input.Player.Move.performed += ctx => currentState = moveState;
         input.Player.SprayCan.performed += ctx => currentState = defaceState;
+        input.Player.Bomb.performed += ctx => currentState = bombState;
     }
 
     private void OnDisable()
@@ -48,6 +52,7 @@ public class PlayerStateManager : StateManager
         input.Disable();
         input.Player.Move.performed -= ctx => currentState = moveState;
         input.Player.SprayCan.performed -= ctx => currentState = defaceState;
+        input.Player.Bomb.performed -= ctx => currentState = bombState;
 
 
     }
