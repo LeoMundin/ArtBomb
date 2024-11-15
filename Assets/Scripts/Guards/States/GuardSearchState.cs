@@ -62,6 +62,9 @@ public class GuardSearchState : GuardBaseState
     private void CheckPlayerPosition(GuardStateManager manager)
     {
 
+        // Pause the path patrolling
+        manager._splineAnimator.Pause();
+
         // Save current position on patrol path.
         lastPosOnPatrolPath = manager.transform.position;
 

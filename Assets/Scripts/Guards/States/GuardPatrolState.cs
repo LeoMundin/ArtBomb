@@ -19,6 +19,7 @@ public class GuardPatrolState : GuardBaseState
 
     public override void EnterState(GuardStateManager manager) 
     {
+        // Set the spline animation speed to half the ai movement speed. Then play animator.
         manager._splineAnimator.MaxSpeed = manager._navAgent.speed / 2;
         manager._splineAnimator.Play();
 
