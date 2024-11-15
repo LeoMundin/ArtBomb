@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class GuardBaseState : MonoBehaviour
+public abstract class GuardBaseState
 {
     public abstract void UpdateState(GuardStateManager manager);
 

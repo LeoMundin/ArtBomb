@@ -7,8 +7,6 @@ public class CamStateManager : MonoBehaviour
 {
     #region Variables 
 
-    // Bit sketch
-    [HideInInspector] public static CamStateManager instance = new CamStateManager();
 
 
     #region States

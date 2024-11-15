@@ -1,46 +1,74 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.Splines;
 using UnityEngine.Windows;
 
+[RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(SplineAnimate))]
 public class GuardStateManager : MonoBehaviour
 {
     #region Variables 
 
+    public NavMeshAgent _navAgent;
+
+    //[Header("Search State")]
+
+    [Header("Patrol State")]
+    public SplineAnimate _splineAnimator;
+
 
     #region States
 
-    public GuardBaseState currentState;
+    private GuardBaseState currentState;
 
-    public GuardPatrolState patrolState;
-    public GuardSearchState searchState;
-
-    #endregion
+    [HideInInspector] public GuardPatrolState patrolState = new GuardPatrolState();
+    [HideInInspector] public GuardSearchState searchState = new GuardSearchState();
 
     #endregion
 
+    #endregion
 
-    void Awake()
+
+    private void Awake()
     {
-
-
+        // Sets the initial state to patroling
         currentState = patrolState;
 
+        // Instantiate Variables
+        _navAgent = GetComponent<NavMeshAgent>();
+        _splineAnimator = GetComponent<SplineAnimate>();
+
     }
 
-
-    protected virtual void Update()
+    private void Start()
     {
+        currentState.EnterState(this);
+        
+    }
+
+    private void Update()
+    {
+        // Every frame, pass context to the current state from this state manager
         currentState.UpdateState(this);
-
-
     }
 
 
+    /// <summary>
+    /// Sets the current state to the new state being passed
+    /// </summary>
+    /// <param name="state"> The state being swaped to </param>
     public void SwitchState(GuardBaseState state)
     {
         currentState = state;
         currentState.EnterState(this);
+    }
+
+    // Called by FOV detection.
+    public void OnPlayerDetection()
+    {
+        SwitchState(searchState);
     }
 
 

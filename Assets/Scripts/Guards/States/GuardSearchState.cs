@@ -6,53 +6,78 @@ using UnityEngine.Splines;
 using UnityEngine.Rendering.PostProcessing;
 
 [RequireComponent(typeof(SplineAnimate))]
-[RequireComponent(typeof(NavMeshAgent))]
 public class GuardSearchState : GuardBaseState
 {
 
+    #region Variables
 
-    private Vector3 lastKnownPlayerPosition;
-    private Vector3 targetPosition;
+    private Vector3 lastPosOnPatrolPath;
+    private Vector3 lastKnownPlayerPos;
+    private Vector3 navTarget;
 
-    private bool checkingLastKnownPosition;
+    private bool searchingForPlayer;
 
-    private NavMeshAgent navMeshAgent;
+    private float minDistanceFromDestination = 0.5f;
 
-    private void Awake()
-    {
+    #endregion
 
-        navMeshAgent = GetComponent<NavMeshAgent>();
-
-    }
 
     public override void EnterState(GuardStateManager manager)
     {
-        Debug.Log("Searching");
-        OnCheckLastKnownPosition();
+
+        CheckPlayerPosition(manager);
+
     }
 
     public override void UpdateState(GuardStateManager manager)
     {
-        // moves ai to the target destination
-        navMeshAgent.SetDestination(targetPosition);
+        // Sets the current nav target as the ai destination.
+        manager._navAgent.SetDestination(navTarget);
 
-        float Distance = (transform.position - targetPosition).magnitude;
+        float distanceFromNavTarget = (manager.transform.position - navTarget).magnitude;
 
-        if (Distance <= 0.5f)
+        // Move to target destination until within the minimum distance range.
+        if (distanceFromNavTarget <= minDistanceFromDestination)
         {
-            //manager.PassTurn(); TODO SWITCH STATE
+            // If searching for a player, then seach the detination area. Otherwise return to patrol
+            if (searchingForPlayer)
+            {
+
+                SearchArea();
+                searchingForPlayer = false;
+                navTarget = lastPosOnPatrolPath;
+
+            }
+            else
+            {
+
+                manager.SwitchState(manager.patrolState);
+
+            }
 
         }
 
     }
 
-    // Called when the FOV code detects the player
-    public void OnCheckLastKnownPosition()
+    private void CheckPlayerPosition(GuardStateManager manager)
     {
 
-        lastKnownPlayerPosition = PlayerSingleton.Instance.transform.position;
-        targetPosition = lastKnownPlayerPosition;
+        // Save current position on patrol path.
+        lastPosOnPatrolPath = manager.transform.position;
 
+        // Save the current pos of the player and set that as the navigation target.
+        lastKnownPlayerPos = PlayerSingleton.Instance.transform.position;
+        navTarget = lastKnownPlayerPos;
+
+        searchingForPlayer = true;
+
+    }
+
+    private void SearchArea()
+    {
+
+        Debug.Log("Searching Area");
+        // TODO
     }
 
 }
