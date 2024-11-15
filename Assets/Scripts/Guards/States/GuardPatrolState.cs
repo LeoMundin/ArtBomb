@@ -8,7 +8,7 @@ using UnityEngine.Splines;
 
 [RequireComponent(typeof(SplineAnimate))]
 [RequireComponent(typeof(NavMeshAgent))]
-public class GuardPatrolState : BaseState
+public class GuardPatrolState : GuardBaseState
 {
 
     #region Variables
@@ -40,12 +40,12 @@ public class GuardPatrolState : BaseState
 
     }
 
-    public override void EnterState(StateManager manager) 
+    public override void EnterState(GuardStateManager manager) 
     {
 
     }
 
-    public override void UpdateState(StateManager manager)
+    public override void UpdateState(GuardStateManager manager)
     {
 
      
@@ -62,7 +62,7 @@ public class GuardPatrolState : BaseState
             {
 
                 hasLeftPath = false;
-                manager.PassTurn();
+                //manager.PassTurn(); TODO - SWITCH STATE
 
             }
         }
@@ -86,13 +86,13 @@ public class GuardPatrolState : BaseState
     }
 
 
-    IEnumerator Patrol(StateManager manager)
+    IEnumerator Patrol(GuardStateManager manager)
     {
         splineAnimator.Play();
 
         yield return new WaitForSeconds(_patrolDuration);
 
-        manager.PassTurn();
+        //manager.PassTurn();  TODO - SWITCH STATE
 
         patrolling = false;
 

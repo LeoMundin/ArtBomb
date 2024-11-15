@@ -3,7 +3,7 @@ using UnityEngine.AI;
 
 
 [RequireComponent(typeof(NavMeshAgent))]
-public class PlayerMoveState : BaseState
+public class PlayerMoveState : PlayerBaseState
 {
 
     #region Variables
@@ -45,9 +45,9 @@ public class PlayerMoveState : BaseState
 
     }
 
-    public override void EnterState(StateManager manager) { }
+    public override void EnterState(PlayerStateManager manager) { }
 
-    public override void UpdateState(StateManager manager)
+    public override void UpdateState(PlayerStateManager manager)
     {
         _destinationMarker.SetActive(false);
 
@@ -64,7 +64,7 @@ public class PlayerMoveState : BaseState
         if (distanceFromTargetDestination <= 0.5f && destinationSelected)
         {
 
-            manager.PassTurn();
+            //manager.PassTurn(); TODO - SWITCH STATE
             agent.isStopped = true;
             destinationSelected = false;
 
@@ -79,7 +79,7 @@ public class PlayerMoveState : BaseState
     }
 
 
-    public void OnMove(StateManager manager)
+    public void OnMove(PlayerStateManager manager)
     {
 
       

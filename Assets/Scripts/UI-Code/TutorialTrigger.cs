@@ -29,7 +29,7 @@ public class TutorialTrigger : MonoBehaviour
             _uiElement.SetActive(true);
             Time.timeScale = stopTime;
 
-            PlayerSingleton.Instance.gameObject.GetComponent<StateManager>().enabled = false;
+            PlayerSingleton.Instance.gameObject.GetComponent<PlayerStateManager>().enabled = false;
 
 
             Destroy(gameObject);

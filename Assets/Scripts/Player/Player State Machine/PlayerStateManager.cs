@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Windows;
 
-public class PlayerStateManager : StateManager
+public class PlayerStateManager : MonoBehaviour
 {
     #region Variables 
 
@@ -11,11 +11,14 @@ public class PlayerStateManager : StateManager
 
     #region States
 
+
+    public PlayerBaseState currentState;
+
     public PlayerMoveState moveState;
     //public PlayerIdleState idleState = new PlayerIdleState();
     public PlayerDefaceState defaceState;
-
     public PlayerBombState bombState;
+
     #endregion
 
     #endregion
@@ -38,6 +41,20 @@ public class PlayerStateManager : StateManager
 
     }
 
+
+    protected virtual void Update()
+    {
+        currentState.UpdateState(this);
+
+
+    }
+
+
+    public void SwitchState(PlayerBaseState state)
+    {
+        currentState = state;
+        currentState.EnterState(this);
+    }
 
     private void OnEnable()
     {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class PlayerBombState : BaseState
+public class PlayerBombState : PlayerBaseState
 {
 
     #region Variables
@@ -30,12 +30,12 @@ public class PlayerBombState : BaseState
         StateManager = GetComponent<PlayerStateManager>();
     }
 
-    public override void EnterState(StateManager manager)
+    public override void EnterState(PlayerStateManager manager)
     {
 
     }
 
-    public override void UpdateState(StateManager manager)
+    public override void UpdateState(PlayerStateManager manager)
     {
         HandleControls();
         // follows the barrel to make sure the trajectory is correct

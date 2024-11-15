@@ -7,7 +7,7 @@ using UnityEngine.Rendering.PostProcessing;
 
 [RequireComponent(typeof(SplineAnimate))]
 [RequireComponent(typeof(NavMeshAgent))]
-public class GuardSearchState : BaseState
+public class GuardSearchState : GuardBaseState
 {
 
 
@@ -25,12 +25,12 @@ public class GuardSearchState : BaseState
 
     }
 
-    public override void EnterState(StateManager manager)
+    public override void EnterState(GuardStateManager manager)
     {
         OnCheckLastKnownPosition();
     }
 
-    public override void UpdateState(StateManager manager)
+    public override void UpdateState(GuardStateManager manager)
     {
         // moves ai to the target destination
         navMeshAgent.SetDestination(targetPosition);
@@ -39,7 +39,7 @@ public class GuardSearchState : BaseState
 
         if (Distance <= 0.5f)
         {
-            manager.PassTurn();
+            //manager.PassTurn(); TODO SWITCH STATE
 
         }
 

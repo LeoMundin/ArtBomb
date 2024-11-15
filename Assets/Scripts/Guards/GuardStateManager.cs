@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Windows;
 
-public class GuardStateManager : StateManager
+public class GuardStateManager : MonoBehaviour
 {
     #region Variables 
 
 
     #region States
+
+    public GuardBaseState currentState;
 
     public GuardPatrolState patrolState;
     public GuardSearchState searchState;
@@ -17,17 +19,29 @@ public class GuardStateManager : StateManager
 
     #endregion
 
+
     void Awake()
     {
 
-        // Error checking for if the states have not been added
-        if (!(patrolState = this.GetComponent<GuardPatrolState>()))
-            Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Patrol State", this.gameObject.name));
-        if (!(searchState = this.GetComponent<GuardSearchState>()))
-            Debug.LogError(string.Format("{0} is not attached to {1} please add this component.", "Search State", this.gameObject.name));
 
         currentState = patrolState;
 
     }
+
+
+    protected virtual void Update()
+    {
+        currentState.UpdateState(this);
+
+
+    }
+
+
+    public void SwitchState(GuardBaseState state)
+    {
+        currentState = state;
+        currentState.EnterState(this);
+    }
+
 
 }

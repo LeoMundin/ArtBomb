@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Windows;
 
-public class PlayerDefaceState : BaseState
+public class PlayerDefaceState : PlayerBaseState
 {
     #region Variables
 
@@ -36,13 +36,13 @@ public class PlayerDefaceState : BaseState
         scoreManager = GameManagerSingleton.Instance.gameObject.GetComponent<ScoreManager>();
     }
 
-    public override void EnterState(StateManager manager)
+    public override void EnterState(PlayerStateManager manager)
     {
         // What to do when this entity is active
         Debug.Log("Spray can");
     }   
 
-    public override void UpdateState(StateManager manager)
+    public override void UpdateState(PlayerStateManager manager)
     {
         OnSpray();
 
