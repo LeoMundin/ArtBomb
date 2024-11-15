@@ -27,6 +27,7 @@ public class GuardSearchState : GuardBaseState
 
     public override void EnterState(GuardStateManager manager)
     {
+        Debug.Log("Searching");
         OnCheckLastKnownPosition();
     }
 

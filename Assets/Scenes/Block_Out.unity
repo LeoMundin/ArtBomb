@@ -1117,6 +1117,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 707972100765657757, guid: f5ef1a5fd72ece64592da0c763468edf,
+        type: 3}
+      propertyPath: m_Name
+      value: Ref_UI
+      objectReference: {fileID: 0}
     - target: {fileID: 1380131680155336757, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1186,7 +1191,7 @@ PrefabInstance:
         type: 3}
       propertyPath: _currentEntityUIElement
       value: 
-      objectReference: {fileID: 1413309839}
+      objectReference: {fileID: 0}
     - target: {fileID: 1752349185942214238, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: 'turnOrder.Array.data[1]'
@@ -1502,10 +1507,12 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 5148409740037536552, guid: f5ef1a5fd72ece64592da0c763468edf, type: 3}
     - {fileID: 1614547440949960042, guid: f5ef1a5fd72ece64592da0c763468edf, type: 3}
+    - {fileID: 3352417719119680357, guid: f5ef1a5fd72ece64592da0c763468edf, type: 3}
+    - {fileID: 4564191524544219324, guid: f5ef1a5fd72ece64592da0c763468edf, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2944174200332898644, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
-      insertIndex: 1
+      insertIndex: -1
       addedObject: {fileID: 836229895}
     - targetCorrespondingSourceObject: {fileID: 2944174200332898644, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -4214,7 +4221,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c65794eaeb7750641b99ab182b6ec669, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _entityType: 1
   currentState: {fileID: 0}
   _scanState: {fileID: 0}
 --- !u!114 &1169511821
@@ -5027,18 +5033,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1316741868}
   m_CullTransparentMesh: 1
---- !u!114 &1413309839 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4835419071325634614, guid: f5ef1a5fd72ece64592da0c763468edf,
-    type: 3}
-  m_PrefabInstance: {fileID: 330740969}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1426519713
 GameObject:
   m_ObjectHideFlags: 0
@@ -5150,6 +5144,7 @@ GameObject:
   - component: {fileID: 1444465856}
   - component: {fileID: 1444465855}
   - component: {fileID: 1444465853}
+  - component: {fileID: 1444465857}
   - component: {fileID: 1444465854}
   m_Layer: 0
   m_Name: Guard
@@ -5209,9 +5204,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9eef1066db11af408e1487c03cc57be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _entityType: 1
   currentState: {fileID: 0}
-  patrolState: {fileID: 0}
+  patrolState: {fileID: 1444465854}
+  searchState: {fileID: 1444465857}
 --- !u!114 &1444465854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5224,6 +5219,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac703bc8a8dbb6e48a6033cbdd4be8f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _patrolDuration: 3
+  hasLeftPath: 0
+  patrolling: 0
 --- !u!114 &1444465855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5262,13 +5260,13 @@ MonoBehaviour:
   OnDetected:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1444465854}
-        m_TargetAssemblyTypeName: GuardPatrolState, Assembly-CSharp
-        m_MethodName: OnCheckLastKnownPosition
-        m_Mode: 1
+      - m_Target: {fileID: 1444465853}
+        m_TargetAssemblyTypeName: GuardStateManager, Assembly-CSharp
+        m_MethodName: SwitchState
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 1444465857}
+          m_ObjectArgumentAssemblyTypeName: GuardBaseState, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -5287,6 +5285,18 @@ MonoBehaviour:
   edgeDstThreshold: 0.5
   edgeResolveIterations: 4
   viewMeshFilter: {fileID: 527856010}
+--- !u!114 &1444465857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1444465850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b64bbd1a4807f34286aa365b349cc2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1453456097
 GameObject:
   m_ObjectHideFlags: 0
@@ -8092,7 +8102,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba22c5a14d89b642948f0ff6d600abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _entityType: 0
   currentState: {fileID: 0}
   moveState: {fileID: 0}
   defaceState: {fileID: 0}

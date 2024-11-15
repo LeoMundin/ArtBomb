@@ -71,9 +71,6 @@ public class GuardPatrolState : GuardBaseState
         {
         
             patrolling = true;
-
-            
-            Debug.Log("Patrolling");
                 
             StartCoroutine(Patrol(manager));
         }
