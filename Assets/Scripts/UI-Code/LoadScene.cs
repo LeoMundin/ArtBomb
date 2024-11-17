@@ -9,10 +9,11 @@ public class LoadScene : MonoBehaviour
 
     [SerializeField] private GameObject loadingScreen;
 
-    private void Start()
+    private void Awake()
     {
         loadingScreen = GameObject.FindGameObjectWithTag("LoadScreen");
     }
+
 
     public void LoadNewScene()
     {
