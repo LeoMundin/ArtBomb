@@ -43,7 +43,9 @@ public class PlayerBombState : PlayerBaseState
     {
         // Reads aim input and rotates the barel pivot
         Vector2 aimInput = pm.input.Player.Aim.ReadValue<Vector2>();
-        pm._barrelPivot.Rotate(-aimInput * pm._rotateSpeed * Time.deltaTime);
+        // flips the axis so up goes up ect
+        Vector2 realInput = new Vector2(aimInput.y, -aimInput.x);
+        pm._barrelPivot.Rotate(-realInput * pm._rotateSpeed * Time.deltaTime);
 
         if (pm.input.Player.Fire.WasReleasedThisFrame()) OnFire();
     }
