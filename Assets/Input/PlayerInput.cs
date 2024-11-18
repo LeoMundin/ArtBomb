@@ -396,6 +396,15 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PaintGun"",
+                    ""type"": ""Button"",
+                    ""id"": ""f15a5b9d-260c-468f-8f67-1fc3a47b3772"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -431,6 +440,17 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""action"": ""PaintBomb"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""93e11109-8de9-4e47-b5f1-bead5bf05111"",
+                    ""path"": ""<Keyboard>/4"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PaintGun"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -453,6 +473,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_Abilities_Move = m_Abilities.FindAction("Move", throwIfNotFound: true);
         m_Abilities_Deface = m_Abilities.FindAction("Deface", throwIfNotFound: true);
         m_Abilities_PaintBomb = m_Abilities.FindAction("PaintBomb", throwIfNotFound: true);
+        m_Abilities_PaintGun = m_Abilities.FindAction("PaintGun", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -649,6 +670,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Abilities_Move;
     private readonly InputAction m_Abilities_Deface;
     private readonly InputAction m_Abilities_PaintBomb;
+    private readonly InputAction m_Abilities_PaintGun;
     public struct AbilitiesActions
     {
         private @PlayerInput m_Wrapper;
@@ -656,6 +678,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         public InputAction @Move => m_Wrapper.m_Abilities_Move;
         public InputAction @Deface => m_Wrapper.m_Abilities_Deface;
         public InputAction @PaintBomb => m_Wrapper.m_Abilities_PaintBomb;
+        public InputAction @PaintGun => m_Wrapper.m_Abilities_PaintGun;
         public InputActionMap Get() { return m_Wrapper.m_Abilities; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -674,6 +697,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @PaintBomb.started += instance.OnPaintBomb;
             @PaintBomb.performed += instance.OnPaintBomb;
             @PaintBomb.canceled += instance.OnPaintBomb;
+            @PaintGun.started += instance.OnPaintGun;
+            @PaintGun.performed += instance.OnPaintGun;
+            @PaintGun.canceled += instance.OnPaintGun;
         }
 
         private void UnregisterCallbacks(IAbilitiesActions instance)
@@ -687,6 +713,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @PaintBomb.started -= instance.OnPaintBomb;
             @PaintBomb.performed -= instance.OnPaintBomb;
             @PaintBomb.canceled -= instance.OnPaintBomb;
+            @PaintGun.started -= instance.OnPaintGun;
+            @PaintGun.performed -= instance.OnPaintGun;
+            @PaintGun.canceled -= instance.OnPaintGun;
         }
 
         public void RemoveCallbacks(IAbilitiesActions instance)
@@ -722,5 +751,6 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         void OnMove(InputAction.CallbackContext context);
         void OnDeface(InputAction.CallbackContext context);
         void OnPaintBomb(InputAction.CallbackContext context);
+        void OnPaintGun(InputAction.CallbackContext context);
     }
 }

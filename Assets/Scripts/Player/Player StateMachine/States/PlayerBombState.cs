@@ -45,7 +45,7 @@ public class PlayerBombState : PlayerBaseState
         Vector2 aimInput = pm.input.Player.Aim.ReadValue<Vector2>();
         pm._barrelPivot.Rotate(-aimInput * pm._rotateSpeed * Time.deltaTime);
 
-        if (pm.input.Player.Fire.IsPressed()) OnFire();
+        if (pm.input.Player.Fire.WasReleasedThisFrame()) OnFire();
     }
 
     // TODO - THIS NEEDS COMMENTING

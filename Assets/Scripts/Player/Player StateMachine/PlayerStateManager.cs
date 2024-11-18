@@ -51,6 +51,7 @@ public class PlayerStateManager : MonoBehaviour
     [HideInInspector] public PlayerMoveState moveState = new PlayerMoveState();
     [HideInInspector] public PlayerBombState bombState = new PlayerBombState();
     [HideInInspector] public PlayerIdleState idleState = new PlayerIdleState();
+    [HideInInspector] public PlayerGunState gunState = new PlayerGunState();
 
     #endregion
 
@@ -102,6 +103,7 @@ public class PlayerStateManager : MonoBehaviour
         input.Enable();
         input.Abilities.PaintBomb.performed += ctx => SwitchState(bombState);
         input.Abilities.Deface.performed += ctx => SwitchState(defaceState);
+        input.Abilities.PaintGun.performed += ctx => SwitchState(gunState);
         input.Abilities.Move.performed += ctx => SwitchState(moveState);
     }
 
@@ -110,6 +112,7 @@ public class PlayerStateManager : MonoBehaviour
         input.Disable();
         input.Abilities.PaintBomb.performed -= ctx => SwitchState(bombState);
         input.Abilities.Deface.performed -= ctx => SwitchState(defaceState);
+        input.Abilities.PaintGun.performed -= ctx => SwitchState(gunState);
         input.Abilities.Move.performed -= ctx => SwitchState(moveState);
     }
 
