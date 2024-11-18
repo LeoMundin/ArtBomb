@@ -25,9 +25,7 @@ public class PlayerMoveState : PlayerBaseState
     private float maxTravelRange = 15f;
     private float pathHeight = 0.5f;
 
-
     #endregion
-
 
 
     public override void EnterState(PlayerStateManager manager) 
@@ -35,6 +33,8 @@ public class PlayerMoveState : PlayerBaseState
 
         pm = manager;
 
+        // Store references to variables on the state manager 
+        // THIS IF FOR READABILITY NOT FUNCTIONALITY
         destinationMarker = pm._destinationMarker;
         nonNavigableLayer = pm._nonNavigableLayer;
 

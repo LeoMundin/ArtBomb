@@ -36,6 +36,13 @@ public class PlayerStateManager : MonoBehaviour
     public float _pathHeight = 0.5f;
 
 
+    [Header("Defacing settings")]
+    public LayerMask _defaceableLayer;
+    public GameObject _sprayEffect;
+    public float _sprayRadius = 3f;
+    public float _coolDownTime = 3f;
+
+
     #region States
 
     public PlayerBaseState currentState;

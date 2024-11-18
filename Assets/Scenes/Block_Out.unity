@@ -1118,22 +1118,22 @@ PrefabInstance:
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.8920218
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.27079257
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.104619235
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.346444
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2225598774109619702, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -7211,7 +7211,7 @@ Transform:
   m_GameObject: {fileID: 5820973056296526968}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.3, y: 2.71, z: 6.78}
+  m_LocalPosition: {x: -12.12, y: 2.71, z: 7.41}
   m_LocalScale: {x: 1, y: 1.777, z: 2.3046}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7976,9 +7976,6 @@ GameObject:
   - component: {fileID: 1628707925842197848}
   - component: {fileID: 5051879313928258618}
   - component: {fileID: 8847180841188381827}
-  - component: {fileID: 8847180841188381829}
-  - component: {fileID: 8847180841188381830}
-  - component: {fileID: 8847180841188381831}
   - component: {fileID: 8847180841188381832}
   - component: {fileID: 8847180841188381833}
   m_Layer: 7
@@ -8038,45 +8035,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba22c5a14d89b642948f0ff6d600abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentState: {fileID: 0}
-  moveState: {fileID: 0}
-  defaceState: {fileID: 0}
-  bombState: {fileID: 0}
---- !u!114 &8847180841188381829
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8637727542596523785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e785b5de1e765054791a9638c8804cd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  destinationSelected: 0
+  navAgent: {fileID: 0}
+  projection: {fileID: 0}
+  _ballPrefab: {fileID: 1255438652}
+  _barrelPivot: {fileID: 342353063}
+  _ballSpawn: {fileID: 342353063}
+  _launchParticles: {fileID: 0}
+  _force: 20
+  _rotateSpeed: 30
   _destinationMarker: {fileID: 7540161778281670256}
   _nonNavigableLayer:
     serializedVersion: 2
-    m_Bits: 6208
-  _inTravelRangeColour: {r: 1, g: 0.72008324, b: 0, a: 0}
-  _outTravelRangeColour: {r: 1, g: 0, b: 0.8408108, a: 0}
+    m_Bits: 64
+  _inTravelRangeColour: {r: 0.59523076, g: 1, b: 0.4292453, a: 0}
+  _outTravelRangeColour: {r: 1, g: 0.3160377, b: 0.3160377, a: 0}
   _pathLineRenderer: {fileID: 2018524020120410408}
   _pathMaterial: {fileID: 2100000, guid: c0d5bc951acf7b349a74f5a1626fce46, type: 2}
   _maxTravelRange: 15
-  _pathHeight: 0.5
---- !u!114 &8847180841188381830
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8637727542596523785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601612307cef52342a1403f5c5227c9c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  _pathHeight: 0.2
   _defaceableLayer:
     serializedVersion: 2
     m_Bits: 2048
@@ -8084,27 +8060,6 @@ MonoBehaviour:
     type: 3}
   _sprayRadius: 3
   _coolDownTime: 3
---- !u!114 &8847180841188381831
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8637727542596523785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb9001ad8025cad49b04213e08ae9b04, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  destinationSelected: 0
-  projection: {fileID: 8847180841188381832}
-  _ballPrefab: {fileID: 1255438652}
-  _force: 20
-  _ballSpawn: {fileID: 342353063}
-  _barrelPivot: {fileID: 342353063}
-  _rotateSpeed: 30
-  _launchParticles: {fileID: 8594719492684771778, guid: b396cbfd633b7404abd8e38b79cacd36,
-    type: 3}
 --- !u!114 &8847180841188381832
 MonoBehaviour:
   m_ObjectHideFlags: 0

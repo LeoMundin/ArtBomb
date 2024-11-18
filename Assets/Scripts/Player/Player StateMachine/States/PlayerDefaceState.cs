@@ -10,67 +10,63 @@ public class PlayerDefaceState : PlayerBaseState
 {
     #region Variables
 
-    private PlayerInput input;
+    private PlayerStateManager pm;
     private ScoreManager scoreManager;
-
     private bool inputPressed;
 
     [Header("Defacing settings")]
-    [SerializeField] private LayerMask _defaceableLayer;
-    [SerializeField] private GameObject _sprayEffect;
-    [SerializeField] private float _sprayRadius = 3f;
-    [SerializeField] private float _coolDownTime = 3f;
+    private LayerMask defaceableLayer;
+    private GameObject sprayEffect;
+    private float sprayRadius;
+    private float coolDownTime;
 
     #endregion
 
 
-    void Awake()
-    {
-        input = new PlayerInput();
-
-        Cursor.lockState = CursorLockMode.Confined;
-    }
-
-    private void Start()
-    {
-        scoreManager = GameManagerSingleton.Instance.gameObject.GetComponent<ScoreManager>();
-    }
-
     public override void EnterState(PlayerStateManager manager)
     {
-        // What to do when this entity is active
-        Debug.Log("Spray can");
+
+        scoreManager = GameManagerSingleton.Instance.gameObject.GetComponent<ScoreManager>();
+
+        pm = manager;
+
+        // Store references to variables on the state manager 
+        // THIS IF FOR READABILITY NOT FUNCTIONALITY
+        defaceableLayer = pm._defaceableLayer;
+        sprayEffect = pm._sprayEffect;
+        sprayRadius = pm._sprayRadius;
+        coolDownTime = pm._coolDownTime;
+
     }   
 
     public override void UpdateState(PlayerStateManager manager)
     {
-        OnSpray();
 
+        OnDeface();
 
     }
 
-    void OnSpray()
+    void OnDeface()
     {
 
-        Vector2 mousePos = input.Player.Cursor.ReadValue<Vector2>();
+        Vector2 mousePos = pm.input.Player.Cursor.ReadValue<Vector2>();
 
         // casts ray from camera near plane, to mouse pos along the cameras frustum (its perspective lines)
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, _defaceableLayer))
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer))
         {
-            Debug.Log("Ray");
-            if (!inputPressed && input.Player.Select.IsPressed() && Physics.CheckSphere(transform.position, _sprayRadius, _defaceableLayer))
+            if (!inputPressed && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer))
             {
                 inputPressed = true;
-                StartCoroutine(Cooldown());
+                pm.StartCoroutine(Cooldown());
 
                 Debug.Log("Pressed");
-                transform.LookAt(hit.point);
-                GameObject sprayInstance = Instantiate(_sprayEffect, new Vector3(transform.position.x + -0.5f, transform.position.y + 0.5f, transform.position.z), transform.rotation);
-                Destroy(sprayInstance, 1.5f );
-                Destroy(hit.collider.gameObject, 1);
+                pm.transform.LookAt(hit.point);
+                GameObject sprayInstance = Object.Instantiate(sprayEffect, new Vector3(pm.transform.position.x + -0.5f, pm.transform.position.y + 0.5f, pm.transform.position.z), pm.transform.rotation);
+                Object.Destroy(sprayInstance, 1.5f );
+                Object.Destroy(hit.collider.gameObject, 1);
 
                 // increases the highScore on scoreManager
                 Debug.Log("Add Score");
@@ -83,18 +79,9 @@ public class PlayerDefaceState : PlayerBaseState
 
     IEnumerator Cooldown()
     {
-        yield return new WaitForSeconds(_coolDownTime);
+        yield return new WaitForSeconds(coolDownTime);
         inputPressed = false;
     }
 
-    private void OnEnable()
-    {
-        input.Enable();
-    }
-
-    private void OnDisable()
-    {
-        input.Disable();
-    }
 
 }
