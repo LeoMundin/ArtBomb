@@ -131,6 +131,18 @@ Rigidbody:
     type: 3}
   m_PrefabInstance: {fileID: 2072075178}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &209273886 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2070736219207284147, guid: d1ea2e9ccaee212479d0ee7b9b93dacd,
+    type: 3}
+  m_PrefabInstance: {fileID: 2072075178}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0099c783e7437da49af842d120630a69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &287841599
 GameObject:
   m_ObjectHideFlags: 0
@@ -277,11 +289,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a24bc7e8573847adbdf1198360b3c794, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_References:
-    m_Keys:
-    - 42faf7d198fefb349bb65f1dbd846f46
-    m_Values:
-    - {fileID: 900106995}
 --- !u!4 &621166145
 Transform:
   m_ObjectHideFlags: 1
@@ -6168,10 +6175,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   projection: {fileID: 4419424240363092399}
-  _ballPrefab: {fileID: 0}
+  _ballPrefab: {fileID: 209273886}
   _force: 20
-  _ballSpawn: {fileID: 0}
-  _barrelPivot: {fileID: 0}
+  _ballSpawn: {fileID: 8148648750419904884}
+  _barrelPivot: {fileID: 4419424240428958191}
   _rotateSpeed: 30
   _launchParticles: {fileID: 4419424238565478108}
 --- !u!114 &4419424240363092399
