@@ -1,0 +1,111 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.Windows;
+
+[RequireComponent(typeof(Projection))]
+public class PlayerStateManager : MonoBehaviour
+{
+
+    #region Variables 
+
+    [HideInInspector] public PlayerInput input;
+    [HideInInspector] public NavMeshAgent navAgent;
+
+    [Header("Paint Bomb Settings")]
+    [HideInInspector] public Projection projection;
+    public Ball _ballPrefab;
+    public Transform _barrelPivot;
+    public Transform _ballSpawn;
+    public ParticleSystem _launchParticles;
+    public float _force = 20;
+    public float _rotateSpeed = 30;
+
+
+    [Header("Movement Settings")]
+    [Header(" - Waypoint")]
+    public GameObject _destinationMarker; [Tooltip("GameObject for the players target destidnation")]
+    public LayerMask _nonNavigableLayer; [Tooltip("Mask for any walls or objects that the player does not want to walk on")]
+    [Header(" - Path")]
+    public UnityEngine.Color _inTravelRangeColour;
+    public UnityEngine.Color _outTravelRangeColour;
+    public LineRenderer _pathLineRenderer;
+    public Material _pathMaterial;
+    public float _maxTravelRange = 15f;
+    public float _pathHeight = 0.5f;
+
+
+    #region States
+
+    public PlayerBaseState currentState;
+
+    [HideInInspector] public PlayerDefaceState defaceState = new PlayerDefaceState();
+    [HideInInspector] public PlayerMoveState moveState = new PlayerMoveState();
+    [HideInInspector] public PlayerBombState bombState = new PlayerBombState();
+    [HideInInspector] public PlayerIdleState idleState = new PlayerIdleState();
+
+    #endregion
+
+    #endregion
+
+    void Awake()
+    {
+
+        // Sets intital state to movement
+        currentState = moveState;
+
+        input = new PlayerInput();
+
+        // Instantiate Variables
+        projection = this.GetComponent<Projection>();
+        navAgent = GetComponent<NavMeshAgent>();
+
+    }
+
+    private void Start()
+    {
+        currentState.EnterState(this);
+    }
+
+    protected virtual void Update()
+    {
+        // Every frame, pass context to the current state from this state manager
+        currentState.UpdateState(this);
+    }
+
+    /// <summary>
+    /// Sets the current state to the new state being passed
+    /// </summary>
+    /// <param name="state"> The state being swaped to </param>
+    public void SwitchState(PlayerBaseState state)
+    {
+        currentState = state;
+        currentState.EnterState(this);
+    }
+
+
+    #region Input Enable/Disable
+
+    /// <summary>
+    /// Subscribes abilities to inputs and switches the players state based on which input is pressed.
+    /// </summary>
+    private void OnEnable()
+    {
+        input.Enable();
+        input.Abilities.PaintBomb.performed += ctx => SwitchState(bombState);
+        input.Abilities.Deface.performed += ctx => SwitchState(defaceState);
+        input.Abilities.Move.performed += ctx => SwitchState(moveState);
+    }
+
+    private void OnDisable()
+    {
+        input.Disable();
+        input.Abilities.PaintBomb.performed -= ctx => SwitchState(bombState);
+        input.Abilities.Deface.performed -= ctx => SwitchState(defaceState);
+        input.Abilities.Move.performed -= ctx => SwitchState(moveState);
+    }
+
+    #endregion
+
+}

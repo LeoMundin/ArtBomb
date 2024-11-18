@@ -9,6 +9,7 @@ using UnityEngine.Windows;
 [RequireComponent(typeof(SplineAnimate))]
 public class GuardStateManager : MonoBehaviour
 {
+
     #region Variables 
 
     public NavMeshAgent _navAgent;
@@ -29,7 +30,6 @@ public class GuardStateManager : MonoBehaviour
     #endregion
 
     #endregion
-
 
     private void Awake()
     {

@@ -1,0 +1,62 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+
+public class PlayerBombState : PlayerBaseState
+{
+
+    #region Variables
+
+    private PlayerStateManager pm;
+
+    #endregion
+
+
+    public override void EnterState(PlayerStateManager manager)
+    {
+
+        // Saves a reference to the player state manager
+        pm = manager;
+
+    }
+
+    public override void UpdateState(PlayerStateManager manager)
+    {
+
+        // Error checking prevents function calls if the is no refernece to the state manager
+        if (pm != null) 
+        {
+
+            HandleInput();
+
+            // follows the barrel to make sure the trajectory is correct
+            pm.projection.SimulateTrajectory(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.forward * pm._force);
+
+        }
+
+    }
+
+
+
+    private void HandleInput()
+    {
+        // Reads aim input and rotates the barel pivot
+        Vector2 aimInput = pm.input.Player.Aim.ReadValue<Vector2>();
+        pm._barrelPivot.Rotate(-aimInput * pm._rotateSpeed * Time.deltaTime);
+
+        if (pm.input.Player.Fire.IsPressed()) OnFire();
+    }
+
+    // TODO - THIS NEEDS COMMENTING
+    private void OnFire() 
+    {
+
+        var spawned = Object.Instantiate(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.rotation);
+
+        spawned.Init(pm._ballSpawn.forward * pm._force, false);
+        pm._launchParticles.Play();
+
+    }
+
+}

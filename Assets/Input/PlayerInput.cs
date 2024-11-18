@@ -273,33 +273,6 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Move"",
-                    ""type"": ""Button"",
-                    ""id"": ""d431611a-5a7f-4709-9332-71872e46e3ad"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""SprayCan"",
-                    ""type"": ""Button"",
-                    ""id"": ""5eb9dc0a-6d8f-4be2-9489-995edbd0d856"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Bomb"",
-                    ""type"": ""Button"",
-                    ""id"": ""a7a0b394-3381-4e73-8754-584aa2375409"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -322,28 +295,6 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Cursor"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""155bfedb-5d95-4aad-8fd9-6f1c00b76a6c"",
-                    ""path"": ""<Keyboard>/1"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Move"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""5d15aeda-9ad7-4f93-b1fb-8954617121e9"",
-                    ""path"": ""<Keyboard>/2"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""SprayCan"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -412,15 +363,72 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""action"": ""Aim"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                }
+            ]
+        },
+        {
+            ""name"": ""Abilities"",
+            ""id"": ""5de7ae68-124d-4a6b-a709-244a620ed9e5"",
+            ""actions"": [
+                {
+                    ""name"": ""Move"",
+                    ""type"": ""Button"",
+                    ""id"": ""734c1223-6227-4475-a871-11a7d3b9e0f4"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Deface"",
+                    ""type"": ""Button"",
+                    ""id"": ""e4f80af8-1777-44ef-aa10-963e8ce4e5e2"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PaintBomb"",
+                    ""type"": ""Button"",
+                    ""id"": ""586a3fc8-c1b5-4587-98d1-058c19f767f4"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""da829786-4b81-4ddd-9c1a-daf99c43584c"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
-                    ""id"": ""b7632122-ea5c-474a-aa71-3086e1e3ae5d"",
+                    ""id"": ""3bc472b4-6fd9-429b-a8f0-5b7811585331"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Deface"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3f514525-ca40-472b-9853-245bdcf431a1"",
                     ""path"": ""<Keyboard>/3"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Bomb"",
+                    ""action"": ""PaintBomb"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -440,9 +448,11 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_Player_Aim = m_Player.FindAction("Aim", throwIfNotFound: true);
         m_Player_Fire = m_Player.FindAction("Fire", throwIfNotFound: true);
         m_Player_Cursor = m_Player.FindAction("Cursor", throwIfNotFound: true);
-        m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
-        m_Player_SprayCan = m_Player.FindAction("SprayCan", throwIfNotFound: true);
-        m_Player_Bomb = m_Player.FindAction("Bomb", throwIfNotFound: true);
+        // Abilities
+        m_Abilities = asset.FindActionMap("Abilities", throwIfNotFound: true);
+        m_Abilities_Move = m_Abilities.FindAction("Move", throwIfNotFound: true);
+        m_Abilities_Deface = m_Abilities.FindAction("Deface", throwIfNotFound: true);
+        m_Abilities_PaintBomb = m_Abilities.FindAction("PaintBomb", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -570,9 +580,6 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Aim;
     private readonly InputAction m_Player_Fire;
     private readonly InputAction m_Player_Cursor;
-    private readonly InputAction m_Player_Move;
-    private readonly InputAction m_Player_SprayCan;
-    private readonly InputAction m_Player_Bomb;
     public struct PlayerActions
     {
         private @PlayerInput m_Wrapper;
@@ -581,9 +588,6 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         public InputAction @Aim => m_Wrapper.m_Player_Aim;
         public InputAction @Fire => m_Wrapper.m_Player_Fire;
         public InputAction @Cursor => m_Wrapper.m_Player_Cursor;
-        public InputAction @Move => m_Wrapper.m_Player_Move;
-        public InputAction @SprayCan => m_Wrapper.m_Player_SprayCan;
-        public InputAction @Bomb => m_Wrapper.m_Player_Bomb;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -605,15 +609,6 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Cursor.started += instance.OnCursor;
             @Cursor.performed += instance.OnCursor;
             @Cursor.canceled += instance.OnCursor;
-            @Move.started += instance.OnMove;
-            @Move.performed += instance.OnMove;
-            @Move.canceled += instance.OnMove;
-            @SprayCan.started += instance.OnSprayCan;
-            @SprayCan.performed += instance.OnSprayCan;
-            @SprayCan.canceled += instance.OnSprayCan;
-            @Bomb.started += instance.OnBomb;
-            @Bomb.performed += instance.OnBomb;
-            @Bomb.canceled += instance.OnBomb;
         }
 
         private void UnregisterCallbacks(IPlayerActions instance)
@@ -630,15 +625,6 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Cursor.started -= instance.OnCursor;
             @Cursor.performed -= instance.OnCursor;
             @Cursor.canceled -= instance.OnCursor;
-            @Move.started -= instance.OnMove;
-            @Move.performed -= instance.OnMove;
-            @Move.canceled -= instance.OnMove;
-            @SprayCan.started -= instance.OnSprayCan;
-            @SprayCan.performed -= instance.OnSprayCan;
-            @SprayCan.canceled -= instance.OnSprayCan;
-            @Bomb.started -= instance.OnBomb;
-            @Bomb.performed -= instance.OnBomb;
-            @Bomb.canceled -= instance.OnBomb;
         }
 
         public void RemoveCallbacks(IPlayerActions instance)
@@ -656,6 +642,68 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         }
     }
     public PlayerActions @Player => new PlayerActions(this);
+
+    // Abilities
+    private readonly InputActionMap m_Abilities;
+    private List<IAbilitiesActions> m_AbilitiesActionsCallbackInterfaces = new List<IAbilitiesActions>();
+    private readonly InputAction m_Abilities_Move;
+    private readonly InputAction m_Abilities_Deface;
+    private readonly InputAction m_Abilities_PaintBomb;
+    public struct AbilitiesActions
+    {
+        private @PlayerInput m_Wrapper;
+        public AbilitiesActions(@PlayerInput wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Move => m_Wrapper.m_Abilities_Move;
+        public InputAction @Deface => m_Wrapper.m_Abilities_Deface;
+        public InputAction @PaintBomb => m_Wrapper.m_Abilities_PaintBomb;
+        public InputActionMap Get() { return m_Wrapper.m_Abilities; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(AbilitiesActions set) { return set.Get(); }
+        public void AddCallbacks(IAbilitiesActions instance)
+        {
+            if (instance == null || m_Wrapper.m_AbilitiesActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_AbilitiesActionsCallbackInterfaces.Add(instance);
+            @Move.started += instance.OnMove;
+            @Move.performed += instance.OnMove;
+            @Move.canceled += instance.OnMove;
+            @Deface.started += instance.OnDeface;
+            @Deface.performed += instance.OnDeface;
+            @Deface.canceled += instance.OnDeface;
+            @PaintBomb.started += instance.OnPaintBomb;
+            @PaintBomb.performed += instance.OnPaintBomb;
+            @PaintBomb.canceled += instance.OnPaintBomb;
+        }
+
+        private void UnregisterCallbacks(IAbilitiesActions instance)
+        {
+            @Move.started -= instance.OnMove;
+            @Move.performed -= instance.OnMove;
+            @Move.canceled -= instance.OnMove;
+            @Deface.started -= instance.OnDeface;
+            @Deface.performed -= instance.OnDeface;
+            @Deface.canceled -= instance.OnDeface;
+            @PaintBomb.started -= instance.OnPaintBomb;
+            @PaintBomb.performed -= instance.OnPaintBomb;
+            @PaintBomb.canceled -= instance.OnPaintBomb;
+        }
+
+        public void RemoveCallbacks(IAbilitiesActions instance)
+        {
+            if (m_Wrapper.m_AbilitiesActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(IAbilitiesActions instance)
+        {
+            foreach (var item in m_Wrapper.m_AbilitiesActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_AbilitiesActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public AbilitiesActions @Abilities => new AbilitiesActions(this);
     public interface ICameraActions
     {
         void OnLook(InputAction.CallbackContext context);
@@ -668,8 +716,11 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         void OnAim(InputAction.CallbackContext context);
         void OnFire(InputAction.CallbackContext context);
         void OnCursor(InputAction.CallbackContext context);
+    }
+    public interface IAbilitiesActions
+    {
         void OnMove(InputAction.CallbackContext context);
-        void OnSprayCan(InputAction.CallbackContext context);
-        void OnBomb(InputAction.CallbackContext context);
+        void OnDeface(InputAction.CallbackContext context);
+        void OnPaintBomb(InputAction.CallbackContext context);
     }
 }
