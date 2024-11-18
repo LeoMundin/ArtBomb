@@ -40,13 +40,14 @@ public class PlayerBombState : PlayerBaseState
         HandleControls();
         // follows the barrel to make sure the trajectory is correct
         projection.SimulateTrajectory(_ballPrefab, _ballSpawn.position, _ballSpawn.forward * _force);
-
     }
+
     private void HandleControls()
     {
         Vector2 aimInput = input.Player.Aim.ReadValue<Vector2>();
-
-         _barrelPivot.Rotate(-aimInput * _rotateSpeed * Time.deltaTime);
+        // flips the axis so up goes up ect
+        Vector2 realInput = new Vector2(aimInput.y, -aimInput.x);
+        _barrelPivot.Rotate(-realInput * _rotateSpeed * Time.deltaTime);
     }
 
     public void OnFire() 
