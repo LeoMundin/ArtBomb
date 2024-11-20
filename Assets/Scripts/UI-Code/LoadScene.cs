@@ -9,15 +9,16 @@ public class LoadScene : MonoBehaviour
 
     [SerializeField] private GameObject loadingScreen;
 
-    private void Awake()
-    {
-        loadingScreen = GameObject.FindGameObjectWithTag("LoadScreen");
-    }
+    //private void Awake()
+    //{
+    //    loadingScreen = GameObject.FindGameObjectWithTag("LoadScreen");
+    //}
 
 
     public void LoadNewScene()
     {
-        loadingScreen.SetActive(true);
+        //loadingScreen.SetActive(true);
+        Debug.Log("It works?");
         SceneManager.LoadScene(sceneName);
         Debug.Log("Scene Loaded: " + sceneName);
     }
