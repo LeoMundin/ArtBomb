@@ -46,6 +46,11 @@ public class PlayerDefaceState : PlayerBaseState
 
     }
 
+    public override void ExitState(PlayerStateManager manager)
+    {
+        Debug.Log("Exit State");
+    }
+
     void OnDeface()
     {
 
