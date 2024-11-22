@@ -42,6 +42,8 @@ public class PlayerStateManager : MonoBehaviour
     public float _sprayRadius = 3f;
     public float _coolDownTime = 3f;
 
+    [Header("Paint Gun Settings")]
+    public Transform _playerTransform;
 
     #region States
 

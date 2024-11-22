@@ -1641,10 +1641,7 @@ Transform:
   m_LocalPosition: {x: 7.104111, y: -4.8715525, z: -5.287039}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1251170695}
-  - {fileID: 814528488}
-  - {fileID: 1730857742}
+  m_Children: []
   m_Father: {fileID: 2034824825}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!120 &492322750
@@ -3282,11 +3279,11 @@ Transform:
   m_GameObject: {fileID: 814528483}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -16.36, y: 2.52, z: -11.73}
+  m_LocalPosition: {x: -9.25589, y: -2.3515525, z: -17.017038}
   m_LocalScale: {x: 1, y: 2.0073, z: 2.9644}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 492322749}
+  m_Father: {fileID: 2034824825}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &836229895 stripped
 RectTransform:
@@ -4663,11 +4660,11 @@ Transform:
   m_GameObject: {fileID: 1251170690}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.7, y: 2.71, z: 6.78}
+  m_LocalPosition: {x: 6.4041114, y: -2.1615524, z: 1.4929614}
   m_LocalScale: {x: 1, y: 1.777, z: 2.3046}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 492322749}
+  m_Father: {fileID: 2034824825}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1255438651 stripped
 GameObject:
@@ -5226,7 +5223,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!195 &1444465851
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -5953,11 +5950,11 @@ Transform:
   m_GameObject: {fileID: 1730857737}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.3, y: 2.71, z: 6.78}
+  m_LocalPosition: {x: 3.8041112, y: -2.1615524, z: 1.4929614}
   m_LocalScale: {x: 1, y: 1.777, z: 2.3046}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 492322749}
+  m_Father: {fileID: 2034824825}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1747166363
 GameObject:
@@ -6683,8 +6680,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 492322749}
   - {fileID: 8259680225189376634}
+  - {fileID: 1251170695}
+  - {fileID: 814528488}
+  - {fileID: 1730857742}
+  - {fileID: 492322749}
   m_Father: {fileID: 701895686}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2048339878
@@ -8132,13 +8132,13 @@ MonoBehaviour:
   _destinationMarker: {fileID: 7540161778281670256}
   _nonNavigableLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 2112
   _inTravelRangeColour: {r: 0.59523076, g: 1, b: 0.4292453, a: 0}
   _outTravelRangeColour: {r: 1, g: 0.3160377, b: 0.3160377, a: 0}
   _pathLineRenderer: {fileID: 2018524020120410408}
   _pathMaterial: {fileID: 2100000, guid: c0d5bc951acf7b349a74f5a1626fce46, type: 2}
   _maxTravelRange: 15
-  _pathHeight: 0.2
+  _pathHeight: 0.08
   _defaceableLayer:
     serializedVersion: 2
     m_Bits: 2048
@@ -8146,6 +8146,7 @@ MonoBehaviour:
     type: 3}
   _sprayRadius: 3
   _coolDownTime: 3
+  _playerTransform: {fileID: 8847180841188381825}
 --- !u!114 &8847180841188381832
 MonoBehaviour:
   m_ObjectHideFlags: 0
