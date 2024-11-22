@@ -43,8 +43,10 @@ public class PlayerStateManager : MonoBehaviour
     public float _coolDownTime = 3f;
 
     [Header("Paint Gun Settings")]
+    public int _bulletSpeed;
     public Transform _playerTransform;
     public LineRenderer _gunLineRenderer;
+    public GameObject _bulletPrefab;
 
     #region States
 

@@ -39,7 +39,7 @@ public class PlayerBombState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager manager)
     {
-        Debug.Log("Exit State");
+        Debug.Log("Exit state");
     }
 
     private void HandleInput()
