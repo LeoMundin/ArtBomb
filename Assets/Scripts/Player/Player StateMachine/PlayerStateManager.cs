@@ -80,6 +80,8 @@ public class PlayerStateManager : MonoBehaviour
     {
         // Every frame, pass context to the current state from this state manager
         currentState.UpdateState(this);
+
+
     }
 
     /// <summary>

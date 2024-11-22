@@ -10,7 +10,6 @@ public class Projection : MonoBehaviour {
     private Scene simulationScene;
     private PhysicsScene physicsScene;
     private readonly Dictionary<Transform, Transform> spawnedObjects = new Dictionary<Transform, Transform>();
-
     private void Start() {
        
         CreatePhysicsScene();

@@ -3548,7 +3548,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 916570440}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 8c7d7313ce5851848af77c7e477869fb, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -7752,7 +7752,7 @@ PrefabInstance:
     - target: {fileID: 8394454747310213636, guid: 077cd0abce4f6aa458e0595f860d49aa,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.425
       objectReference: {fileID: 0}
     - target: {fileID: 8394454747310213636, guid: 077cd0abce4f6aa458e0595f860d49aa,
         type: 3}
@@ -7793,6 +7793,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8504998745693237948, guid: 077cd0abce4f6aa458e0595f860d49aa,
+        type: 3}
+      propertyPath: m_Material
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8127,8 +8132,8 @@ MonoBehaviour:
   _barrelPivot: {fileID: 342353063}
   _ballSpawn: {fileID: 342353063}
   _launchParticles: {fileID: 0}
-  _force: 20
-  _rotateSpeed: 30
+  _force: 12
+  _rotateSpeed: 60
   _destinationMarker: {fileID: 7540161778281670256}
   _nonNavigableLayer:
     serializedVersion: 2
