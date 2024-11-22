@@ -15,7 +15,7 @@ public class PlayerStateManager : MonoBehaviour
 
     [Header("Paint Bomb Settings")]
     [HideInInspector] public Projection projection;
-    public Ball _ballPrefab;
+    public GameObject _ballPrefab;
     public Transform _barrelPivot;
     public Transform _ballSpawn;
     public ParticleSystem _launchParticles;
