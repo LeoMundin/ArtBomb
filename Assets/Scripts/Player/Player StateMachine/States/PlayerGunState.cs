@@ -37,8 +37,10 @@ public class PlayerGunState : PlayerBaseState
         {
             //Add in projectile that travels towards hit.point
             GameObject bullet = GameObject.Instantiate(pm._bulletPrefab, pm._playerTransform);
+            Rigidbody rb = bullet.GetComponent<Rigidbody>();
             bullet.transform.position = pm._playerTransform.position;
-            bullet.transform.Translate(hit.point);
+            rb.velocity = hit.point * pm._bulletSpeed;
+            //bullet.transform.Translate(hit.point);
 
             CheckDefaceable();
             //GameObject.Destroy(bullet);
