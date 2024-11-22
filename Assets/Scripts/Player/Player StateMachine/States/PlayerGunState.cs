@@ -1,10 +1,5 @@
-using Mono.Cecil.Cil;
-using System.Collections;
-using System.Collections.Generic;
+using Cinemachine.Utility;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
-using UnityEngine.SceneManagement;
-using UnityEngine.Splines;
 
 public class PlayerGunState : PlayerBaseState
 {
@@ -35,12 +30,11 @@ public class PlayerGunState : PlayerBaseState
 
         if(Input.GetMouseButtonDown(0))
         {
-            //Add in projectile that travels towards hit.point
+            //Instantiate projectile that travels towards hit.point
             GameObject bullet = GameObject.Instantiate(pm._bulletPrefab, pm._playerTransform);
             Rigidbody rb = bullet.GetComponent<Rigidbody>();
             bullet.transform.position = pm._playerTransform.position;
-            rb.velocity = hit.point * pm._bulletSpeed;
-            //bullet.transform.Translate(hit.point);
+            rb.velocity = (hit.point * pm._bulletSpeed);
 
             CheckDefaceable();
             //GameObject.Destroy(bullet);
