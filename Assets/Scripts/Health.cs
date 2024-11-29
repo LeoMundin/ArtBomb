@@ -5,7 +5,7 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     public float currentHealth { get; private set; }
-    [SerializeField] private float maxHealth = 5f;
+    [SerializeField] private float maxHealth = 3f;
 
     private void Awake()
     {
