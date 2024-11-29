@@ -8,16 +8,18 @@ public class Bomb_Smoke : Bomb
 
     public override void Expload()
     {
-        this.GetComponent<SphereCollider>().radius = _smokeRadius;
+        SphereCollider bombRadius = this.gameObject.AddComponent<SphereCollider>();
+        bombRadius.radius = _smokeRadius;
     }
+
 
     void OnDrawGizmosSelected()
     {
-        //if (smokeCollider != null) 
-        //{
-        //    // Draw a yellow sphere at the transform's position
-        //    Gizmos.color = Color.yellow;
-        //    Gizmos.DrawSphere(transform.position, _smokeRadius);
-        //}
+        if (smokeCollider != null)
+        {
+            // Draw a yellow sphere at the transform's position
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawSphere(transform.position, _smokeRadius);
+        }
     }
 }
