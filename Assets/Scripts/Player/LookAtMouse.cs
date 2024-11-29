@@ -9,15 +9,18 @@ public class LookAtMouse : MonoBehaviour
 {
     Vector3 mousePos;
     Vector3 worldPosition;
-    Vector3 playerForward;
+
+    [SerializeField] int speed;
 
     void Update()
     {
         mousePos = Input.mousePosition;
-        worldPosition = Camera.main.ScreenToWorldPoint(mousePos);
-        Debug.Log(mousePos);
-        
-        //rotate from current forward to mouse vector
+        mousePos.z = mousePos.y;
+        mousePos.y = 0;
 
+        worldPosition = Camera.main.ScreenToWorldPoint(mousePos);
+
+        Vector3 lookDirection = Vector3.RotateTowards(transform.forward, mousePos, speed * Time.deltaTime, 0);
+        transform.rotation = Quaternion.LookRotation(lookDirection);
     }
 }
