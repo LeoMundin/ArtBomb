@@ -9,6 +9,9 @@ public class PlayerBombState : PlayerBaseState
     #region Variables
 
     private PlayerStateManager pm;
+    private bool onCooldown = false;
+    [SerializeField] private float _timer_cooldown = 1f;
+    private float timer = 0f;
 
     #endregion
 
@@ -18,11 +21,25 @@ public class PlayerBombState : PlayerBaseState
 
         // Saves a reference to the player state manager
         pm = manager;
-
+        timer = _timer_cooldown;
     }
 
     public override void UpdateState(PlayerStateManager manager)
     {
+
+        if (onCooldown == true)
+        {
+            timer -= Time.deltaTime;
+
+            if (timer <= 0)
+            {
+                timer = _timer_cooldown;
+                onCooldown = false;
+
+                // a delayed action could be called from here
+                // once the lock-out period expires
+            }
+        }
 
         // Error checking prevents function calls if the is no refernece to the state manager
         if (pm != null) 
@@ -37,8 +54,6 @@ public class PlayerBombState : PlayerBaseState
 
     }
 
-
-
     private void HandleInput()
     {
         // Reads aim input and rotates the barel pivot
@@ -46,19 +61,24 @@ public class PlayerBombState : PlayerBaseState
         // flips the axis so up goes up ect
         Vector2 realInput = new Vector2(aimInput.y, -aimInput.x);
         pm._barrelPivot.Rotate(-realInput * pm._rotateSpeed * Time.deltaTime);
+        
 
-        if (pm.input.Player.Fire.WasReleasedThisFrame()) OnFire();
+        if (pm.input.Player.Fire.WasReleasedThisFrame() && !onCooldown)
+        {
+            onCooldown = true;
+            OnFire();
+        }
+
     }
 
     // TODO - THIS NEEDS COMMENTING
     private void OnFire() 
     {
-
+   
         var spawned = Object.Instantiate(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.rotation);
 
         spawned.Init(pm._ballSpawn.forward * pm._force, false);
         pm._launchParticles.Play();
-
     }
 
 }
