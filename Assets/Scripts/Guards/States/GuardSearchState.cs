@@ -39,8 +39,15 @@ public class GuardSearchState : GuardBaseState
         // Move to target destination until within the minimum distance range.
         if (distanceFromNavTarget <= minDistanceFromDestination)
         {
+
+            float distanceFromPlayer = (manager.transform.position - PlayerSingleton.Instance.transform.position).magnitude;
+
             // If searching for a player, then seach the detination area. Otherwise return to patrol
-            if (searchingForPlayer)
+            if (searchingForPlayer && distanceFromPlayer < manager._attackRange)
+            {
+                manager.SwitchState(manager.attackState);
+            }
+            else if (searchingForPlayer)
             {
 
                 SearchArea();
@@ -48,6 +55,7 @@ public class GuardSearchState : GuardBaseState
                 navTarget = lastPosOnPatrolPath;
 
             }
+            
             else
             {
 
@@ -73,6 +81,11 @@ public class GuardSearchState : GuardBaseState
         navTarget = lastKnownPlayerPos;
 
         searchingForPlayer = true;
+
+    }
+
+    public override void ExitState(GuardStateManager manager)
+    {
 
     }
 

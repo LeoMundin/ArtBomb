@@ -31,4 +31,9 @@ public class GuardPatrolState : GuardBaseState
 
     }
 
+    public override void ExitState(GuardStateManager manager)
+    {
+
+    }
+
 }

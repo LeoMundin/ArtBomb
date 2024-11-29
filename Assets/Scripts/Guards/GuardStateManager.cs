@@ -19,6 +19,10 @@ public class GuardStateManager : MonoBehaviour
     [Header("Patrol State")]
     public SplineAnimate _splineAnimator;
 
+    [Header("Attack State")]
+    public float _attackCooldown = 5f;
+    public float _attackRange = 3f;
+    public GameObject _fovVisualization;
 
     #region States
 
@@ -26,6 +30,8 @@ public class GuardStateManager : MonoBehaviour
 
     [HideInInspector] public GuardPatrolState patrolState = new GuardPatrolState();
     [HideInInspector] public GuardSearchState searchState = new GuardSearchState();
+    [HideInInspector] public GuardAttackState attackState = new GuardAttackState();
+
 
     #endregion
 
@@ -61,10 +67,12 @@ public class GuardStateManager : MonoBehaviour
     /// <param name="state"> The state being swaped to </param>
     public void SwitchState(GuardBaseState state)
     {
+        currentState.ExitState(this);
         currentState = state;
         currentState.EnterState(this);
     }
 
+    
     // Called by FOV detection.
     public void OnPlayerDetection()
     {

@@ -4,15 +4,55 @@ using UnityEngine;
 
 public class GuardAttackState : GuardBaseState
 {
-    // Start is called before the first frame update
-    void Start()
+
+    private float timer;
+    private bool onCooldown;
+
+    public override void EnterState(GuardStateManager manager)
     {
-        
+        manager._fovVisualization.SetActive(false);
     }
 
-    // Update is called once per frame
-    void Update()
+    public override void UpdateState(GuardStateManager manager)
     {
-        
+
+        CooldownTimer(manager);
+
+        float distanceFromPlayer = (manager.transform.position - PlayerSingleton.Instance.transform.position).magnitude;
+      
+        if (distanceFromPlayer <= manager._attackRange && !onCooldown)
+        {
+            onCooldown = true;
+            Debug.Log("Attacking");
+            // Play Tazer Animation
+            // Damage Player
+        }
+        else
+        {
+            manager.SwitchState(manager.searchState);
+        }
+
+
     }
+
+    private void CooldownTimer(GuardStateManager manager)
+    {
+        if (onCooldown == true)
+        {
+            timer -= Time.deltaTime;
+
+            if (timer <= 0)
+            {
+                timer = manager._attackCooldown;
+                onCooldown = false;
+
+            }
+        }
+    }
+
+    public override void ExitState(GuardStateManager manager)
+    {
+        manager._fovVisualization.SetActive(true);
+    }
+
 }
