@@ -9,7 +9,6 @@ public class PlayerGunState : PlayerBaseState
     private PlayerStateManager pm;
     private Ray ray;
     private RaycastHit hit;
-
     #endregion
 
     public override void EnterState(PlayerStateManager manager)
@@ -30,15 +29,17 @@ public class PlayerGunState : PlayerBaseState
 
         if(Input.GetMouseButtonDown(0))
         {
-            //Instantiate projectile that travels towards hit.point
-            GameObject bullet = GameObject.Instantiate(pm._bulletPrefab, pm._playerTransform);
-            Rigidbody rb = bullet.GetComponent<Rigidbody>();
-            bullet.transform.position = pm._playerTransform.position;
-            rb.velocity = (hit.point * pm._bulletSpeed);
-
+            Shoot();
             CheckDefaceable();
-            //GameObject.Destroy(bullet);
         }
+    }
+
+    private void Shoot()
+    {
+        //Instantiate projectile that travels towards hit.point
+        GameObject bullet = GameObject.Instantiate(pm._bulletPrefab, pm._bulletSpawn.position, pm._bulletSpawn.rotation);
+        Rigidbody rb = bullet.GetComponent<Rigidbody>();
+        rb.AddForce(pm._bulletSpawn.forward * pm._bulletSpeed, ForceMode.Impulse);
     }
 
     public override void ExitState(PlayerStateManager manager)

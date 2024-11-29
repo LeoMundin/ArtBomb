@@ -47,6 +47,7 @@ public class PlayerStateManager : MonoBehaviour
     public Transform _playerTransform;
     public LineRenderer _gunLineRenderer;
     public GameObject _bulletPrefab;
+    public Transform _bulletSpawn;
 
     #region States
 
