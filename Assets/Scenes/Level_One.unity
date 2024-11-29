@@ -426,8 +426,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0099c783e7437da49af842d120630a69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rb: {fileID: 184237789}
-  _delay: 4
 --- !u!1001 &188184040
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1041,6 +1039,7 @@ GameObject:
   - component: {fileID: 421051783}
   - component: {fileID: 421051786}
   - component: {fileID: 421051785}
+  - component: {fileID: 421051789}
   m_Layer: 7
   m_Name: Ref_PlayerController
   m_TagString: Player
@@ -1258,6 +1257,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerObj: {fileID: 0}
+--- !u!114 &421051789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421051782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22b8528f47525304b8db4760a49bd216, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _interactorSource: {fileID: 1753453108}
+  _interactRange: 10
 --- !u!1001 &423480049
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5673,6 +5686,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2252308167794327643}
   - component: {fileID: 2450592417544388826}
+  - component: {fileID: 7013394260995699548}
   - component: {fileID: 7013394260995699547}
   m_Layer: 6
   m_Name: Box008
@@ -5804,6 +5818,18 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7013394260995699548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5804495688201683864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e857132b1aff5374eb6d4c23ce8a10a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &7644994242898875865
 Transform:
   m_ObjectHideFlags: 0
