@@ -1226,22 +1226,22 @@ PrefabInstance:
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.8920218
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0.27079245
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0.10461917
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: 0.34644398
       objectReference: {fileID: 0}
     - target: {fileID: 2225598774109619702, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -1266,22 +1266,22 @@ PrefabInstance:
     - target: {fileID: 2607591004352167770, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.8869485
+      value: 0.8869487
       objectReference: {fileID: 0}
     - target: {fileID: 2607591004352167770, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.28697318
+      value: -0.28697315
       objectReference: {fileID: 0}
     - target: {fileID: 2607591004352167770, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.11090357
+      value: -0.110903464
       objectReference: {fileID: 0}
     - target: {fileID: 2607591004352167770, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.34448388
+      value: 0.34448364
       objectReference: {fileID: 0}
     - target: {fileID: 2961651975773284697, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -1321,22 +1321,22 @@ PrefabInstance:
     - target: {fileID: 4394431816306880250, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.8815965
+      value: 0.88159657
       objectReference: {fileID: 0}
     - target: {fileID: 4394431816306880250, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.30301633
+      value: -0.3030165
       objectReference: {fileID: 0}
     - target: {fileID: 4394431816306880250, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.11713471
+      value: -0.117134675
       objectReference: {fileID: 0}
     - target: {fileID: 4394431816306880250, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.34241527
+      value: 0.342415
       objectReference: {fileID: 0}
     - target: {fileID: 4835419071325634614, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -4562,6 +4562,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: guard_placeholder
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 911d00c64eb61ba49beda0db70a63ca7,
+        type: 3}
+      propertyPath: m_TagString
+      value: Sentur-E
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5545,7 +5550,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Target: {fileID: 1506602897}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_LoopMode: 1
   m_Method: 1
   m_Duration: 0.27662528
@@ -5569,19 +5574,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   OnDetected:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1444465857}
-        m_TargetAssemblyTypeName: GuardStateManager, Assembly-CSharp
-        m_MethodName: OnPlayerDetection
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   viewRadius: 6.06
   viewAngle: 87
   playerRef: {fileID: 0}
@@ -5591,6 +5584,8 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 64
+  targetSpotted: 0
+  targetTag: 
   meshResolution: 1
   edgeDstThreshold: 0.5
   edgeResolveIterations: 4
@@ -5608,7 +5603,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _navAgent: {fileID: 0}
+  _targetSpotted: 0
+  _targetTag: 
+  hasSpawned: 0
   _splineAnimator: {fileID: 0}
+  lastPosOnPatrolPath: {x: 0, y: 0, z: 0}
+  hasLeftPatrol: 0
   _attackCooldown: 5
   _attackRange: 10
   _fovVisualization: {fileID: 527856007}
@@ -7408,7 +7408,7 @@ GameObject:
   - component: {fileID: 2928009863721901637}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

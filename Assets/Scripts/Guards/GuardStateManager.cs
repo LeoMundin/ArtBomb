@@ -7,17 +7,25 @@ using UnityEngine.Windows;
 
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(SplineAnimate))]
+[RequireComponent(typeof(FieldOfView))]
 public class GuardStateManager : MonoBehaviour
 {
 
     #region Variables 
 
+    private FieldOfView fieldOfView;
     public NavMeshAgent _navAgent;
+    public bool _targetSpotted;
+    public string _targetTag;
+    public bool hasSpawned = false;
 
     //[Header("Search State")]
 
     [Header("Patrol State")]
     public SplineAnimate _splineAnimator;
+    public Vector3 lastPosOnPatrolPath;
+    public bool hasLeftPatrol;
+
 
     [Header("Attack State")]
     public float _attackCooldown = 5f;
@@ -45,6 +53,7 @@ public class GuardStateManager : MonoBehaviour
         // Instantiate Variables
         _navAgent = GetComponent<NavMeshAgent>();
         _splineAnimator = GetComponent<SplineAnimate>();
+        fieldOfView = GetComponent<FieldOfView>();
 
     }
 
@@ -56,6 +65,9 @@ public class GuardStateManager : MonoBehaviour
 
     private void Update()
     {
+
+        _targetSpotted = fieldOfView.targetSpotted;
+
         // Every frame, pass context to the current state from this state manager
         currentState.UpdateState(this);
     }
@@ -71,13 +83,5 @@ public class GuardStateManager : MonoBehaviour
         currentState = state;
         currentState.EnterState(this);
     }
-
-    
-    // Called by FOV detection.
-    public void OnPlayerDetection()
-    {
-        SwitchState(searchState);
-    }
-
 
 }

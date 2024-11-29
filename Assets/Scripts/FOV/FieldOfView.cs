@@ -25,7 +25,8 @@ public class FieldOfView : MonoBehaviour
     [Tooltip("obstruct mask is put on the walls and blocks the fov")]
     [SerializeField] private LayerMask obstacleMask;
 
-    private bool playerSpotted;
+    public bool targetSpotted;
+    public string targetTag;
 
 
     [Header("Visualization")]
@@ -92,14 +93,16 @@ public class FieldOfView : MonoBehaviour
             Vector3 directionToTarget = (target.position - transform.position).normalized;
             float distanceToTarget = Vector3.Distance(transform.position, target.position);
 
+            RaycastHit hit;
             // Check if the target is within the FOV angle and check if there are no obstacles blocking the view
             if (Vector3.Angle(transform.forward, directionToTarget) < viewAngle / 2 && 
-                !Physics.Raycast(transform.position, directionToTarget, distanceToTarget, obstacleMask))
+                !Physics.Raycast(transform.position, directionToTarget,out hit, distanceToTarget, obstacleMask))
             {
-
-                if (!playerSpotted)
+                Debug.Log(hit.transform.gameObject.tag);
+                if (!targetSpotted)
                 {
-                    playerSpotted = true;
+                    targetSpotted = true;
+                    targetTag = hit.transform.gameObject.tag;
 
                     Debug.Log("Player Spotted!");
 
@@ -108,10 +111,10 @@ public class FieldOfView : MonoBehaviour
      
 
             }
-            else playerSpotted = false;
+            else targetSpotted = false;
 
         }
-        else playerSpotted = false;
+        else targetSpotted = false;
        
     }
 
