@@ -38,15 +38,18 @@ public class Projection : MonoBehaviour {
             item.Value.rotation = item.Key.rotation;
         }
     }
-    public void SimulateTrajectory(Ball ballPrefab, Vector3 pos, Vector3 velocity) 
+    public void SimulateTrajectory(GameObject ballPrefab, Vector3 pos, Vector3 velocity) 
     {
+
+
+
         // instantiate a ghost object for the ball at the right position
         var ghostObj = Instantiate(ballPrefab, pos, Quaternion.identity);
         // moves the ball to simulation scene
         SceneManager.MoveGameObjectToScene(ghostObj.gameObject, simulationScene);
 
         // gives the ball velocity
-        ghostObj.Init(velocity, true);
+        ghostObj.GetComponent<Bomb>().Init(velocity, true);
 
         line.positionCount = _maxPhysicsFrameIterations;
 

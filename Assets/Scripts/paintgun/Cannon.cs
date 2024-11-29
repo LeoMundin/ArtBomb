@@ -14,7 +14,7 @@ public class Cannon : MonoBehaviour
     #region Handle Controls
 
     // all the referemces that need to be changed on the cannon in unity
-    [SerializeField] private Ball _ballPrefab;
+    [SerializeField] private GameObject _ballPrefab;
     [SerializeField] private float _force = 20;
     [SerializeField] private Transform _ballSpawn;
     [SerializeField] private Transform _barrelPivot;
@@ -40,7 +40,7 @@ public class Cannon : MonoBehaviour
         {
             var spawned = Instantiate(_ballPrefab, _ballSpawn.position, _ballSpawn.rotation);
 
-            spawned.Init(_ballSpawn.forward * _force, false);
+            spawned.GetComponent<Bomb>().Init(_ballSpawn.forward * _force, false);
             _launchParticles.Play();
         }
     }
