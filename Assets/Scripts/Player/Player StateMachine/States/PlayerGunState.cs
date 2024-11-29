@@ -30,7 +30,7 @@ public class PlayerGunState : PlayerBaseState
         if(Input.GetMouseButtonDown(0))
         {
             Shoot();
-            CheckDefaceable();
+            //CheckDefaceable();
         }
     }
 
@@ -48,11 +48,11 @@ public class PlayerGunState : PlayerBaseState
     }
 
     //Checks if the shot hits an object that can be destroyed and destroys it
-    private void CheckDefaceable()
-    {
-        if(Physics.Raycast(ray, out hit, Mathf.Infinity, pm._defaceableLayer))
-        {
-            Object.Destroy(hit.collider.gameObject);
-        }
-    }
+    //private void CheckDefaceable()
+    //{
+    //    if(Physics.Raycast(ray, out hit, Mathf.Infinity, pm._defaceableLayer))
+    //    {
+    //        Object.Destroy(hit.collider.gameObject);
+    //    }
+    //}
 }
