@@ -1,30 +1,58 @@
-using Mono.Cecil.Cil;
-using System.Collections;
-using System.Collections.Generic;
+using Cinemachine.Utility;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayerGunState : PlayerBaseState
 {
+    #region Variables
 
-    // put variables that need to be accessed from the inspector on the player state manager and store a reference to that in here
+    // put variables that need to be accessed from the inspector on the player state manager and store a refernence to that in here
     private PlayerStateManager pm;
-
+    private Ray ray;
+    private RaycastHit hit;
+    #endregion
 
     public override void EnterState(PlayerStateManager manager)
     {
-
-        // Code that that goes on start
-        Debug.Log("Gun State");
         pm = manager;
-
+        pm._gunLineRenderer.enabled = true;
     }
 
     public override void UpdateState(PlayerStateManager manager)
     {
-        // Code for update
-        Vector2 mousePos = pm.input.Player.Cursor.ReadValue<Vector2>();
-        Ray ray = Camera.main.ScreenPointToRay(mousePos);
-        Debug.DrawRay(pm._playerTransform.position, ray.direction, Color.red);
+        //Casts a ray to the current mouse position
+        ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Physics.Raycast(ray, out hit);
+        
+        //Sets the start of the line renderer to the player position and the end to the cursor position
+        pm._gunLineRenderer.SetPosition(0, pm._playerTransform.position);
+        pm._gunLineRenderer.SetPosition(1, hit.point);
+
+        if(Input.GetMouseButtonDown(0))
+        {
+            Shoot();
+            //CheckDefaceable();
+        }
     }
+
+    private void Shoot()
+    {
+        //Instantiate projectile that travels towards hit.point
+        GameObject bullet = GameObject.Instantiate(pm._bulletPrefab, pm._bulletSpawn.position, pm._bulletSpawn.rotation);
+        Rigidbody rb = bullet.GetComponent<Rigidbody>();
+        rb.AddForce(pm._bulletSpawn.forward * pm._bulletSpeed, ForceMode.Impulse);
+    }
+
+    public override void ExitState(PlayerStateManager manager)
+    {
+        pm._gunLineRenderer.enabled = false;
+    }
+
+    //Checks if the shot hits an object that can be destroyed and destroys it
+    //private void CheckDefaceable()
+    //{
+    //    if(Physics.Raycast(ray, out hit, Mathf.Infinity, pm._defaceableLayer))
+    //    {
+    //        Object.Destroy(hit.collider.gameObject);
+    //    }
+    //}
 }

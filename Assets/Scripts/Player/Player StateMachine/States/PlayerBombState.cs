@@ -54,6 +54,11 @@ public class PlayerBombState : PlayerBaseState
 
     }
 
+    public override void ExitState(PlayerStateManager manager)
+    {
+        Debug.Log("Exit state");
+    }
+
     private void HandleInput()
     {
         // Reads aim input and rotates the barel pivot

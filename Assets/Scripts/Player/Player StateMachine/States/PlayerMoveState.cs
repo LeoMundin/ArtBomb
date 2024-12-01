@@ -48,6 +48,8 @@ public class PlayerMoveState : PlayerBaseState
 
         // excludes all layers except the chosen layer
         nonNavigableLayer = ~nonNavigableLayer;
+
+        pathLineRenderer.enabled = true;
     }
 
     public override void UpdateState(PlayerStateManager manager)
@@ -81,6 +83,11 @@ public class PlayerMoveState : PlayerBaseState
 
     }
 
+    public override void ExitState(PlayerStateManager manager)
+    {
+        destinationMarker.SetActive(false);
+        pathLineRenderer.enabled = false;
+    }
 
     public void OnMove(PlayerStateManager manager)
     {

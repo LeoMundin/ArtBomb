@@ -44,7 +44,11 @@ public class PlayerStateManager : MonoBehaviour
     public float _coolDownTime = 3f;
 
     [Header("Paint Gun Settings")]
+    public int _bulletSpeed;
     public Transform _playerTransform;
+    public LineRenderer _gunLineRenderer;
+    public GameObject _bulletPrefab;
+    public Transform _bulletSpawn;
 
     #region States
 
@@ -92,6 +96,7 @@ public class PlayerStateManager : MonoBehaviour
     /// <param name="state"> The state being swaped to </param>
     public void SwitchState(PlayerBaseState state)
     {
+        currentState.ExitState(this);
         currentState = state;
         currentState.EnterState(this);
     }
