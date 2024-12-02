@@ -19,6 +19,9 @@ public class GuardPatrolState : GuardBaseState
 
     public override void EnterState(GuardStateManager manager) 
     {
+
+        Debug.Log("Patrol");
+
         if (!manager.hasSpawned)
         {
             manager.hasSpawned = true;
@@ -36,23 +39,26 @@ public class GuardPatrolState : GuardBaseState
         }
 
         // If guard has left patrol, moves them back to their last position on patrol before starting patrol spline
-        if (manager.hasLeftPatrol)
+        if (manager._hasLeftPatrol)
         {
 
             manager._navAgent.SetDestination(manager.lastPosOnPatrolPath);
 
             float distanceFromPatrol = (manager.transform.position - manager.lastPosOnPatrolPath).magnitude;
-
+            
             if (distanceFromPatrol <= minDistanceFromDestination)
             {
 
-                manager.hasLeftPatrol = false;
-
+                
                 // Set the spline animation speed to half the ai movement speed. Then play animator.
+                manager._splineAnimator.enabled = true;
                 manager._splineAnimator.MaxSpeed = manager._navAgent.speed / 2;
                 manager._splineAnimator.Play();
 
-            } 
+                //manager._hasLeftPatrol = false;
+
+
+            }
 
         }
 
@@ -61,10 +67,12 @@ public class GuardPatrolState : GuardBaseState
 
     public override void ExitState(GuardStateManager manager)
     {
+
         // Stops spline and saves current position for later
-        manager._splineAnimator.Pause();
+        manager._hasLeftPatrol = true;
+        manager._splineAnimator.enabled = false;
         manager.lastPosOnPatrolPath = manager.transform.position;
-        manager.hasLeftPatrol = true;
+        Debug.Log("Exiting Patrol");
     }
 
 }

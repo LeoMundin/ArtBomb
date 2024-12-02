@@ -24,7 +24,7 @@ public class GuardStateManager : MonoBehaviour
     [Header("Patrol State")]
     public SplineAnimate _splineAnimator;
     public Vector3 lastPosOnPatrolPath;
-    public bool hasLeftPatrol;
+    public bool _hasLeftPatrol;
 
 
     [Header("Attack State")]
@@ -67,6 +67,7 @@ public class GuardStateManager : MonoBehaviour
     {
 
         _targetSpotted = fieldOfView.targetSpotted;
+        _targetTag = fieldOfView.targetTag;
 
         // Every frame, pass context to the current state from this state manager
         currentState.UpdateState(this);

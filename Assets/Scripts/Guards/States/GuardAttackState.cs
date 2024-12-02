@@ -10,6 +10,8 @@ public class GuardAttackState : GuardBaseState
 
     public override void EnterState(GuardStateManager manager)
     {
+        Debug.Log("Attacking");
+
         manager._fovVisualization.SetActive(false);
     }
 
