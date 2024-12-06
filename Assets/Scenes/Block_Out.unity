@@ -7448,6 +7448,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Security Camera
       objectReference: {fileID: 0}
+    - target: {fileID: 1634037676076727357, guid: f0f2f216d2854ca48a5b5d2b236e24a4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8285853718249292543, guid: f0f2f216d2854ca48a5b5d2b236e24a4,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -8643,7 +8648,6 @@ GameObject:
   - component: {fileID: 8847180841188381827}
   - component: {fileID: 8847180841188381832}
   - component: {fileID: 8847180841188381833}
-  - component: {fileID: 8847180841188381834}
   m_Layer: 7
   m_Name: Ref_PlayerController
   m_TagString: Player
@@ -8862,20 +8866,6 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
---- !u!114 &8847180841188381834
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8637727542596523785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1d1ff67b11e0b3d4885f390471aec9e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MousePoint: {fileID: 0}
-  speed: 0
 --- !u!33 &9028113521780478081
 MeshFilter:
   m_ObjectHideFlags: 0

@@ -68,7 +68,6 @@ public class PlayerDefaceState : PlayerBaseState
                 pm.StartCoroutine(Cooldown());
 
                 Debug.Log("Pressed");
-                pm.transform.LookAt(hit.point);
                 GameObject sprayInstance = Object.Instantiate(sprayEffect, new Vector3(pm.transform.position.x + -0.5f, pm.transform.position.y + 0.5f, pm.transform.position.z), pm.transform.rotation);
                 Object.Destroy(sprayInstance, 1.5f );
                 Object.Destroy(hit.collider.gameObject, 1);
