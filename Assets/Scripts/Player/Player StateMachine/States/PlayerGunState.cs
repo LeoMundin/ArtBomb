@@ -30,7 +30,6 @@ public class PlayerGunState : PlayerBaseState
         if(Input.GetMouseButtonDown(0))
         {
             Shoot();
-            //CheckDefaceable();
         }
     }
 
@@ -44,15 +43,7 @@ public class PlayerGunState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager manager)
     {
+        //Disable line renderer when not in use
         pm._gunLineRenderer.enabled = false;
     }
-
-    //Checks if the shot hits an object that can be destroyed and destroys it
-    //private void CheckDefaceable()
-    //{
-    //    if(Physics.Raycast(ray, out hit, Mathf.Infinity, pm._defaceableLayer))
-    //    {
-    //        Object.Destroy(hit.collider.gameObject);
-    //    }
-    //}
 }
