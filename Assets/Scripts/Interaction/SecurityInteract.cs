@@ -2,10 +2,22 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SecurityInteract : MonoBehaviour, IInteractable
+public class SecurityInteract : MonoBehaviour
 {
+    CameraMaster camfov;
+    private void Start()
+    {
+        camfov = FindFirstObjectByType<CameraMaster>();
+    }
     public void Interact()
     {
-        Debug.Log(Random.Range(0, 100));
+        for (int i = 0; i < camfov.Cameras.Length;)
+        {
+            Debug.Log("start");
+            camfov.Cameras[i].enabled = false;
+            i++;
+            Debug.Log("up");
+        }
+
     }
 }
