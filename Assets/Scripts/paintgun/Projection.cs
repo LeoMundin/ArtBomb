@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class Projection : MonoBehaviour {
-    [SerializeField] private LineRenderer line;
+    [SerializeField] public LineRenderer line;
     [SerializeField] private int _maxPhysicsFrameIterations = 100;
     [SerializeField] private Transform obstaclesParent;
 

@@ -56,7 +56,7 @@ public class PlayerBombState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager manager)
     {
-        Debug.Log("Exit state");
+        pm.projection.line.positionCount = 0;
     }
 
     private void HandleInput()
