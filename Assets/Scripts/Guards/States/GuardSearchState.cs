@@ -15,7 +15,7 @@ public class GuardSearchState : GuardBaseState
 
     private bool searchingForPlayer;
 
-    private float minDistanceFromDestination = 0.5f;
+    private float minDistanceFromDestination = 1f;
 
 
     #endregion
@@ -34,6 +34,7 @@ public class GuardSearchState : GuardBaseState
                 
                 // Save the current pos of the player and set that as the navigation target.
                 searchTargetPos = PlayerSingleton.Instance.playerObj.transform.position;
+                
                 break;
 
         }
@@ -41,12 +42,15 @@ public class GuardSearchState : GuardBaseState
 
     public override void UpdateState(GuardStateManager manager)
     {
-   
+
+
+        
+
         // If the player comes close enough to be attacked and can be seen, then the guard will attack.
         float distanceFromPlayer = (manager.transform.position - PlayerSingleton.Instance.transform.position).magnitude;
         if (distanceFromPlayer <= manager._attackRange && manager._targetSpotted && manager._targetTag == "Player")
         {
-            //manager.SwitchState(manager.attackState);
+            manager.SwitchState(manager.attackState);
         }
 
        
@@ -59,16 +63,14 @@ public class GuardSearchState : GuardBaseState
 
         float distanceFromNavTarget = (manager.transform.position - searchTargetPos).magnitude;
 
-
         // Move to target destination until within the minimum distance range.
         if (distanceFromNavTarget <= minDistanceFromDestination)
         {
-            Debug.Log("searching");
 
             // TODO
             SearchArea(manager);
-            
-            
+
+            Debug.Log("finished search");
            
         }
 
@@ -88,6 +90,7 @@ public class GuardSearchState : GuardBaseState
 
         // if the search was unsuccesful, return to patrol
         manager.SwitchState(manager.patrolState);
+
 
     }
 

@@ -19,24 +19,20 @@ public class GuardPatrolState : GuardBaseState
 
     public override void EnterState(GuardStateManager manager) 
     {
+        manager._splineAnimator.Play();
 
-        Debug.Log("Patrol");
 
         if (!manager.hasSpawned)
         {
-            manager.hasSpawned = true;
+            Debug.Log("Patrol");
             manager._splineAnimator.MaxSpeed = manager._navAgent.speed / 2;
-            manager._splineAnimator.Play();
+            
+            manager.hasSpawned = true;
         }
     }
 
     public override void UpdateState(GuardStateManager manager)
     {
-
-        if (manager._targetSpotted)
-        {
-            manager.SwitchState(manager.searchState);
-        }
 
         // If guard has left patrol, moves them back to their last position on patrol before starting patrol spline
         if (manager._hasLeftPatrol)
@@ -55,11 +51,17 @@ public class GuardPatrolState : GuardBaseState
                 manager._splineAnimator.MaxSpeed = manager._navAgent.speed / 2;
                 manager._splineAnimator.Play();
 
-                //manager._hasLeftPatrol = false;
+                manager._hasLeftPatrol = false;
 
-
+                Debug.Log("Reset patrol pos");
             }
 
+        }
+
+        if (manager._targetSpotted)
+        {
+            Debug.Log("switching state");
+            manager.SwitchState(manager.searchState);
         }
 
 
