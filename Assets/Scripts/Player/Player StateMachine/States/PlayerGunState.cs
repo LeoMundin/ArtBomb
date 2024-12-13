@@ -1,5 +1,7 @@
 using Cinemachine.Utility;
+using System.Collections;
 using UnityEngine;
+//using UnityEngine.UI;
 
 public class PlayerGunState : PlayerBaseState
 {
@@ -15,6 +17,9 @@ public class PlayerGunState : PlayerBaseState
     {
         pm = manager;
         pm._gunLineRenderer.enabled = true;
+        pm._shootCooldown = false;
+        pm._ammoCountText.enabled = true;
+        pm._ammoCountText.text = "Ammo: " + pm._ammoCount.ToString();
     }
 
     public override void UpdateState(PlayerStateManager manager)
@@ -27,9 +32,16 @@ public class PlayerGunState : PlayerBaseState
         pm._gunLineRenderer.SetPosition(0, pm._playerTransform.position);
         pm._gunLineRenderer.SetPosition(1, hit.point);
 
-        if(Input.GetMouseButtonDown(0))
+        if(Input.GetMouseButtonDown(0) && !pm._shootCooldown && pm._ammoCount > 0)
         {
+            pm._shootCooldown = true;
             Shoot();
+            pm._ammoCountText.text = "Ammo: " + pm._ammoCount.ToString();
+            pm.EngageCooldown();
+        }
+        else if (Input.GetMouseButtonDown(0) && pm._ammoCount <= 0)
+        {
+            //Play click sound to communicate that the player is out of ammo
         }
     }
 
@@ -39,11 +51,15 @@ public class PlayerGunState : PlayerBaseState
         GameObject bullet = GameObject.Instantiate(pm._bulletPrefab, pm._bulletSpawn.position, pm._bulletSpawn.rotation);
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
         rb.AddForce(pm._bulletSpawn.forward * pm._bulletSpeed, ForceMode.Impulse);
+        pm._ammoCount -= 1;
     }
 
     public override void ExitState(PlayerStateManager manager)
     {
         //Disable line renderer when not in use
         pm._gunLineRenderer.enabled = false;
+        pm._ammoCountText.enabled = false;
     }
+
+    
 }

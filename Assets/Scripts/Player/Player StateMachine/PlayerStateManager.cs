@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 using UnityEngine.Windows;
 
 [RequireComponent(typeof(Projection))]
@@ -49,6 +50,10 @@ public class PlayerStateManager : MonoBehaviour
     public LineRenderer _gunLineRenderer;
     public GameObject _bulletPrefab;
     public Transform _bulletSpawn;
+    [HideInInspector] public bool _shootCooldown;
+    public float _cooldownLength;
+    public int _ammoCount;
+    public Text _ammoCountText;
 
     #region States
 
@@ -127,4 +132,16 @@ public class PlayerStateManager : MonoBehaviour
 
     #endregion
 
+    #region Gun Cooldown
+    private IEnumerator cooldown()
+    {
+        yield return new WaitForSeconds(_cooldownLength);
+        _shootCooldown = false;
+    }
+
+    public void EngageCooldown()
+    {
+        StartCoroutine(cooldown());
+    }
+    #endregion
 }
