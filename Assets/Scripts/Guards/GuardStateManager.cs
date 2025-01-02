@@ -7,18 +7,30 @@ using UnityEngine.Windows;
 
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(SplineAnimate))]
+[RequireComponent(typeof(FieldOfView))]
 public class GuardStateManager : MonoBehaviour
 {
 
     #region Variables 
 
+    private FieldOfView fieldOfView;
     public NavMeshAgent _navAgent;
+    public bool _targetSpotted;
+    public string _targetTag;
+    public bool hasSpawned = false;
 
     //[Header("Search State")]
 
     [Header("Patrol State")]
     public SplineAnimate _splineAnimator;
+    public Vector3 lastPosOnPatrolPath;
+    public bool _hasLeftPatrol;
 
+
+    [Header("Attack State")]
+    public float _attackCooldown = 5f;
+    public float _attackRange = 3f;
+    public GameObject _fovVisualization;
 
     #region States
 
@@ -26,6 +38,8 @@ public class GuardStateManager : MonoBehaviour
 
     [HideInInspector] public GuardPatrolState patrolState = new GuardPatrolState();
     [HideInInspector] public GuardSearchState searchState = new GuardSearchState();
+    [HideInInspector] public GuardAttackState attackState = new GuardAttackState();
+
 
     #endregion
 
@@ -39,6 +53,7 @@ public class GuardStateManager : MonoBehaviour
         // Instantiate Variables
         _navAgent = GetComponent<NavMeshAgent>();
         _splineAnimator = GetComponent<SplineAnimate>();
+        fieldOfView = GetComponent<FieldOfView>();
 
     }
 
@@ -50,6 +65,10 @@ public class GuardStateManager : MonoBehaviour
 
     private void Update()
     {
+
+        _targetSpotted = fieldOfView.targetSpotted;
+        _targetTag = fieldOfView.targetTag;
+
         // Every frame, pass context to the current state from this state manager
         currentState.UpdateState(this);
     }
@@ -61,15 +80,9 @@ public class GuardStateManager : MonoBehaviour
     /// <param name="state"> The state being swaped to </param>
     public void SwitchState(GuardBaseState state)
     {
+        currentState.ExitState(this);
         currentState = state;
         currentState.EnterState(this);
     }
-
-    // Called by FOV detection.
-    public void OnPlayerDetection()
-    {
-        SwitchState(searchState);
-    }
-
 
 }
