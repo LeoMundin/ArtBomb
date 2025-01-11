@@ -83,7 +83,7 @@ public class PlayerBombState : PlayerBaseState
         var spawned = Object.Instantiate(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.rotation);
 
         spawned.GetComponent<Bomb>().Init(pm._ballSpawn.forward * pm._force, false);
-        pm._launchParticles.Play();
+        //pm._launchParticles.Play(); TODO
     }
 
 }

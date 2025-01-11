@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class ScoreObject : MonoBehaviour
@@ -10,6 +11,7 @@ public class ScoreObject : MonoBehaviour
     private void Awake()
     {
         scoreValue = _score;
+        
     }
 
     public static int addScore(int score)

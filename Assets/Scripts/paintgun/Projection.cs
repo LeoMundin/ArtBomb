@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class Projection : MonoBehaviour {
+
     [SerializeField] public LineRenderer line;
     [SerializeField] private int _maxPhysicsFrameIterations = 100;
     [SerializeField] private Transform obstaclesParent;
@@ -32,11 +33,18 @@ public class Projection : MonoBehaviour {
             if (!ghostObj.isStatic) spawnedObjects.Add(obj, ghostObj.transform);
         }
     }
-    private void Update() {
-        foreach (var item in spawnedObjects) {
-            item.Value.position = item.Key.position;
-            item.Value.rotation = item.Key.rotation;
-        }
+    private void Update() 
+    {
+
+        //if (spawnedObjects != null) 
+        //{
+        //    foreach (var item in spawnedObjects)
+        //    {
+        //        item.Value.position = item.Key.position;
+        //        item.Value.rotation = item.Key.rotation;
+        //    }
+        //}
+   
     }
     public void SimulateTrajectory(GameObject ballPrefab, Vector3 pos, Vector3 velocity) 
     {

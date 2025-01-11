@@ -5,10 +5,13 @@ using UnityEngine.SceneManagement;
 
 public class PlayerHealth : Health
 {
+
+    [SerializeField] private string deathSceneName = "DEATH_SCENE";
+
     public override void OnDie()
     {
         base.OnDie();
 
-        SceneManager.LoadScene("DeathScene");
+        SceneManager.LoadScene(deathSceneName);
     }
 }
