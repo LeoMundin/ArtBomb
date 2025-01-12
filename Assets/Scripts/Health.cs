@@ -6,6 +6,7 @@ public class Health : MonoBehaviour
 {
     public float currentHealth { get; private set; }
     [SerializeField] protected float maxHealth = 3f;
+    private bool isDead = false;
 
     private void Awake()
     {
@@ -15,8 +16,9 @@ public class Health : MonoBehaviour
     public virtual void TakeDamage(float damage)
     {
         currentHealth -= damage;
-        if (currentHealth <= 0)
+        if (currentHealth <= 0 && !isDead)
         {
+            isDead = true;
             OnDie();
         }
     }

@@ -19,15 +19,12 @@ public class PlayerDefaceState : PlayerBaseState
     private GameObject sprayEffect;
     private float sprayRadius;
     private float coolDownTime;
-
+    private float sprayDamage;
     #endregion
 
 
     public override void EnterState(PlayerStateManager manager)
     {
-
-        scoreManager = GameManagerSingleton.Instance.gameObject.GetComponent<ScoreManager>();
-
         pm = manager;
 
         // Store references to variables on the state manager 
@@ -35,14 +32,14 @@ public class PlayerDefaceState : PlayerBaseState
         defaceableLayer = pm._defaceableLayer;
         sprayEffect = pm._sprayEffect;
         sprayRadius = pm._sprayRadius;
-        coolDownTime = pm._coolDownTime;
+        sprayDamage = pm._sprayDamage;
 
     }   
 
     public override void UpdateState(PlayerStateManager manager)
     {
 
-        OnDeface();
+        OnSpray();
 
     }
 
@@ -51,39 +48,49 @@ public class PlayerDefaceState : PlayerBaseState
         Debug.Log("Exit State");
     }
 
-    void OnDeface()
+    void OnSpray()
     {
 
         Vector2 mousePos = pm.input.Player.Cursor.ReadValue<Vector2>();
 
-        // casts ray from camera near plane, to mouse pos along the cameras frustum (its perspective lines)
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer))
+        // if the mouse hits a defaceable objct,the player has provided input, adn the object is in range
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer))
         {
-            if (!inputPressed && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer))
-            {
-                inputPressed = true;
-                pm.StartCoroutine(Cooldown());
 
-                Debug.Log("Pressed");
-                GameObject sprayInstance = Object.Instantiate(sprayEffect, new Vector3(pm.transform.position.x + -0.5f, pm.transform.position.y + 0.5f, pm.transform.position.z), pm.transform.rotation);
-                Object.Destroy(sprayInstance, 1.5f );
-                Object.Destroy(hit.collider.gameObject, 1);
+            if (inputPressed) return;
 
-                // increases the highScore on scoreManager
-                Debug.Log("Add Score");
-                scoreManager.highScore = ScoreObject.addScore(scoreManager.highScore);
+            Health targetHealth = hit.collider.GetComponent<Health>();
+            SprayTarget(targetHealth);
 
-            }
+            pm.StartCoroutine(Cooldown());
 
         }
     }
 
+    private void SprayTarget(Health targetHealth)
+    {
+  
+        // Launches spray particle
+        GameObject sprayInstance = Object.Instantiate(sprayEffect, new Vector3(pm.transform.position.x + -0.5f, pm.transform.position.y + 0.5f, pm.transform.position.z), pm.transform.rotation);
+        Object.Destroy(sprayInstance, 1.5f);
+
+        // Deals damage to target
+        if (targetHealth != null)
+        {
+            targetHealth.TakeDamage(sprayDamage);
+        }
+
+    }
+
     IEnumerator Cooldown()
     {
+        inputPressed = true;
+
         yield return new WaitForSeconds(coolDownTime);
+
         inputPressed = false;
     }
 

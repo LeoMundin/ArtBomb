@@ -14,7 +14,7 @@ public class ScoreObject : MonoBehaviour
         
     }
 
-    public static int addScore(int score)
+    public int addScore(int score)
     {
         // adds the scoreValuse to score
         score += scoreValue;

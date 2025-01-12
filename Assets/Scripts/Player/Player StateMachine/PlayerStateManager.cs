@@ -43,6 +43,7 @@ public class PlayerStateManager : MonoBehaviour
     public GameObject _sprayEffect;
     public float _sprayRadius = 3f;
     public float _coolDownTime = 3f;
+    public float _sprayDamage = 1f;
 
     [Header("Paint Gun Settings")]
     public int _bulletSpeed;
