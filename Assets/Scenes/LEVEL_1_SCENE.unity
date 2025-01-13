@@ -4307,7 +4307,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1192913356}
-  - component: {fileID: 1192913357}
   m_Layer: 0
   m_Name: Cameras
   m_TagString: Untagged
@@ -4332,18 +4331,6 @@ Transform:
   - {fileID: 1325569913}
   m_Father: {fileID: 569006302}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1192913357
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1192913355}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d422dccce23f937489833baf5de0e549, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1203126084
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6451,21 +6438,6 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 145808787935691395, guid: bafa8edb6ffda3e4291bbd1a25505806,
         type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.06937966
-      objectReference: {fileID: 0}
-    - target: {fileID: 145808787935691395, guid: bafa8edb6ffda3e4291bbd1a25505806,
-        type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.06666667
-      objectReference: {fileID: 0}
-    - target: {fileID: 145808787935691395, guid: bafa8edb6ffda3e4291bbd1a25505806,
-        type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.06666667
-      objectReference: {fileID: 0}
-    - target: {fileID: 145808787935691395, guid: bafa8edb6ffda3e4291bbd1a25505806,
-        type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.3787334
       objectReference: {fileID: 0}
@@ -6518,16 +6490,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: door_exit
-      objectReference: {fileID: 0}
-    - target: {fileID: 6482896364775024438, guid: bafa8edb6ffda3e4291bbd1a25505806,
-        type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6854971890435728130, guid: bafa8edb6ffda3e4291bbd1a25505806,
-        type: 3}
-      propertyPath: m_Layer
-      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6787,26 +6749,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: bench_cubist
-      objectReference: {fileID: 0}
-    - target: {fileID: 2820241390648677065, guid: 8d45cedc58d8c0a459817b9cc5cbc83e,
-        type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3199897929892989043, guid: 8d45cedc58d8c0a459817b9cc5cbc83e,
-        type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.053333335
-      objectReference: {fileID: 0}
-    - target: {fileID: 3199897929892989043, guid: 8d45cedc58d8c0a459817b9cc5cbc83e,
-        type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.05333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 3199897929892989043, guid: 8d45cedc58d8c0a459817b9cc5cbc83e,
-        type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.053333335
       objectReference: {fileID: 0}
     - target: {fileID: 3199897929892989043, guid: 8d45cedc58d8c0a459817b9cc5cbc83e,
         type: 3}
@@ -7876,26 +7818,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: bench_stripe (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 6101717113382110877, guid: 442d107750e3f70469140d11f37f20ed,
-        type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6910342407001234471, guid: 442d107750e3f70469140d11f37f20ed,
-        type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.053333335
-      objectReference: {fileID: 0}
-    - target: {fileID: 6910342407001234471, guid: 442d107750e3f70469140d11f37f20ed,
-        type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.05333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 6910342407001234471, guid: 442d107750e3f70469140d11f37f20ed,
-        type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.053333335
       objectReference: {fileID: 0}
     - target: {fileID: 6910342407001234471, guid: 442d107750e3f70469140d11f37f20ed,
         type: 3}
@@ -9078,6 +9000,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
+      propertyPath: _bulletSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
       propertyPath: _ammoCountText
       value: 
       objectReference: {fileID: 1954945372}
@@ -9165,7 +9092,7 @@ GameObject:
   - component: {fileID: 7013394260995699547}
   - component: {fileID: 7013394260995699549}
   - component: {fileID: 7013394260995699550}
-  m_Layer: 13
+  m_Layer: 15
   m_Name: Box008
   m_TagString: Untagged
   m_Icon: {fileID: 0}
