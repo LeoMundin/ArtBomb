@@ -58,7 +58,7 @@ public class GuardSearchState : GuardBaseState
     private void OnPlayerFound(GuardStateManager manager)
     {
         // If the player comes close enough to be attacked and can be seen, then the guard will attack.
-        float distanceFromPlayer = (manager.transform.position - PlayerSingleton.Instance.transform.position).magnitude;
+        float distanceFromPlayer = Vector3.Distance(manager.transform.position, PlayerSingleton.Instance.transform.position);
         if (distanceFromPlayer <= manager._attackRange && manager._targetSpotted && manager._targetTag == "Player")
         {
             manager.SwitchState(manager.attackState);
@@ -92,23 +92,19 @@ public class GuardSearchState : GuardBaseState
     {
         
         List<Vector3> locationsToSearch = new List<Vector3>();
-        
-        // TODO
 
-        NavMeshHit hit;
-        if (NavMesh.SamplePosition(manager.transform.position, out hit, 4.0f, NavMesh.AllAreas) && locationsToSearch.Count == 0)
+        // Gets a position to search in all directions arround the guard
+        locationsToSearch.Add(FindSearchPos(manager.transform.forward, manager));
+        locationsToSearch.Add(FindSearchPos(-manager.transform.forward, manager));
+        locationsToSearch.Add(FindSearchPos(manager.transform.right, manager));
+        locationsToSearch.Add(FindSearchPos(-manager.transform.right, manager));
+
+        foreach (var location in locationsToSearch) 
         {
-            
-            locationsToSearch.Add(hit.position);
-            
-            locationsToSearch = FindSearchPos(locationsToSearch,manager);
-
-            
-
+            Debug.Log(location);
         }
 
-       
-
+        Debug.Log(locationsToSearch.Count);
 
         // if the search was unsuccesful, return to patrol
         manager.SwitchState(manager.patrolState);
@@ -117,30 +113,18 @@ public class GuardSearchState : GuardBaseState
     }
 
 
-    private List<Vector3> FindSearchPos(List<Vector3> currentPos, GuardStateManager manager)
+    private Vector3 FindSearchPos(Vector3 direction, GuardStateManager manager)
     {
-        
-        NavMeshHit hit;
-        if (NavMesh.SamplePosition(manager.transform.position, out hit, 4.0f, NavMesh.AllAreas) && currentPos.Count < 4)
+        for (int i = 0; i < 30; i++)
         {
-            Debug.Log(currentPos.Count);
-            foreach (Vector3 location in currentPos)
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(randomPoint, out hit, 1.0f, NavMesh.AllAreas))
             {
-                if (Vector3.Distance(location, hit.position) > 1)
-                {
-                    currentPos.Add(location);
-                    FindSearchPos(currentPos, manager);
-
-                }
+                result = hit.position;
+                return true;
             }
         }
-        else if (currentPos.Count >= 4)
-        {
-            return currentPos;
-        }
 
-        return null;
     }
-
 
 }
