@@ -14,7 +14,7 @@ public class KillPlayer : MonoBehaviour
     IEnumerator DeathDelay()
     {
         yield return new WaitForSeconds(0.7f);
-        SceneManager.LoadScene("DeathScene");
+        SceneManager.LoadScene("DEATH_SCENE");
     }
 
 }
