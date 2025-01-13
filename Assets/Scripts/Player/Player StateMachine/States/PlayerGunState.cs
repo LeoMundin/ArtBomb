@@ -11,6 +11,7 @@ public class PlayerGunState : PlayerBaseState
     private PlayerStateManager pm;
     private Ray ray;
     private RaycastHit hit;
+    private LayerMask mask;
     #endregion
 
     public override void EnterState(PlayerStateManager manager)
@@ -20,17 +21,19 @@ public class PlayerGunState : PlayerBaseState
         pm._shootCooldown = false;
         pm._ammoCountText.enabled = true;
         pm._ammoCountText.text = "Ammo: " + pm._ammoCount.ToString();
+
+        mask = LayerMask.GetMask("Floor");
     }
 
     public override void UpdateState(PlayerStateManager manager)
     {
         //Casts a ray to the current mouse position
         ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        Physics.Raycast(ray, out hit);
+        Physics.Raycast(ray, out hit, mask);
         
         //Sets the start of the line renderer to the player position and the end to the cursor position
         pm._gunLineRenderer.SetPosition(0, pm._playerTransform.position);
-        pm._gunLineRenderer.SetPosition(1, hit.point);
+        pm._gunLineRenderer.SetPosition(1, new Vector3(hit.point.x, 1f, hit.point.z));
 
         if(Input.GetMouseButtonDown(0) && !pm._shootCooldown && pm._ammoCount > 0)
         {

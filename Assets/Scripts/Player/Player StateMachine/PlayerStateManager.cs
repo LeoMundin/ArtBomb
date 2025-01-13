@@ -55,6 +55,8 @@ public class PlayerStateManager : MonoBehaviour
     public int _ammoCount;
     public Text _ammoCountText;
 
+    [Header("Interaction Settings")]
+    public float _interactRange;
     #region States
 
     public PlayerBaseState currentState;

@@ -34,7 +34,7 @@ public class PlayerMoveState : PlayerBaseState
         pm = manager;
 
         // Store references to variables on the state manager 
-        // THIS IF FOR READABILITY NOT FUNCTIONALITY
+        // THIS IS FOR READABILITY NOT FUNCTIONALITY
         destinationMarker = pm._destinationMarker;
         nonNavigableLayer = pm._nonNavigableLayer;
 
