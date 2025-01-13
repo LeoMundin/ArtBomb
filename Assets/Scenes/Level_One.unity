@@ -1083,7 +1083,15 @@ MonoBehaviour:
     type: 3}
   _sprayRadius: 3
   _coolDownTime: 3
+  _bulletSpeed: 0
   _playerTransform: {fileID: 421051784}
+  _gunLineRenderer: {fileID: 0}
+  _bulletPrefab: {fileID: 0}
+  _bulletSpawn: {fileID: 0}
+  _shootCooldown: 0
+  _cooldownLength: 0
+  _ammoCount: 0
+  _ammoCountText: {fileID: 0}
 --- !u!4 &421051784
 Transform:
   m_ObjectHideFlags: 0
@@ -3584,7 +3592,7 @@ PrefabInstance:
     - target: {fileID: 6792875679078227907, guid: f0f2f216d2854ca48a5b5d2b236e24a4,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.278
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 8285853718249292543, guid: f0f2f216d2854ca48a5b5d2b236e24a4,
         type: 3}
@@ -3796,22 +3804,22 @@ PrefabInstance:
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.6087112
+      value: 0.60871094
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.1847875
+      value: -0.18478748
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.22305124
+      value: -0.22305134
       objectReference: {fileID: 0}
     - target: {fileID: 2170859369187848761, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.73862886
+      value: 0.738629
       objectReference: {fileID: 0}
     - target: {fileID: 2225598774109619702, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -4494,7 +4502,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22b8528f47525304b8db4760a49bd216, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _securityInteract: {fileID: 0}
+  _securityInteract: {fileID: 7013394260995699548}
   _interactorSource: {fileID: 1753453108}
   _interactRange: 10
 --- !u!1 &1768490334
