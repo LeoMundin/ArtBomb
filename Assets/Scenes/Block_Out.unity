@@ -385,7 +385,7 @@ LineRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 1
+        value: 0.36478424
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -8519,6 +8519,7 @@ GameObject:
   - component: {fileID: 8847180841188381827}
   - component: {fileID: 8847180841188381832}
   - component: {fileID: 8847180841188381833}
+  - component: {fileID: 8847180841188381834}
   m_Layer: 7
   m_Name: Ref_PlayerController
   m_TagString: Player
@@ -8604,7 +8605,7 @@ MonoBehaviour:
   _coolDownTime: 3
   _bulletSpeed: 10
   _playerTransform: {fileID: 8847180841188381825}
-  _gunLineRenderer: {fileID: 2018524020120410408}
+  _gunLineRenderer: {fileID: 83919132}
   _bulletPrefab: {fileID: 7161659507915591203, guid: 01c2b0f789505b5459f27522bf949400,
     type: 3}
   _bulletSpawn: {fileID: 2049867100}
@@ -8612,6 +8613,7 @@ MonoBehaviour:
   _cooldownLength: 0
   _ammoCount: 5
   _ammoCountText: {fileID: 2113400482}
+  _interactRange: 3
 --- !u!114 &8847180841188381832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8740,6 +8742,19 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8847180841188381834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8637727542596523785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c639e988f1820df4986fa652a2a62b6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _pm: {fileID: 0}
 --- !u!33 &9028113521780478081
 MeshFilter:
   m_ObjectHideFlags: 0
