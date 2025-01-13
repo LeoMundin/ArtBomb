@@ -7,7 +7,7 @@ public class Resume : MonoBehaviour
    [SerializeField] private PlayerStateManager StateManager;
    public void ResumeTime()
     {
-        Time.timeScale = 1; //1 = Defualt time
+        Time.timeScale = 1; //1 = Default time
         StateManager.enabled = true;
     }
 }
