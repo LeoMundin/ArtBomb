@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Splines;
 using UnityEngine.Rendering.PostProcessing;
+using static UnityEditor.FilePathAttribute;
 
 [RequireComponent(typeof(SplineAnimate))]
 public class GuardSearchState : GuardBaseState
@@ -18,11 +19,13 @@ public class GuardSearchState : GuardBaseState
     private float minDistanceFromDestination = 1f;
 
 
+
     #endregion
 
 
     public override void EnterState(GuardStateManager manager)
     {
+
 
         // alter search location baed on tag
         switch (manager._targetTag)
@@ -42,7 +45,7 @@ public class GuardSearchState : GuardBaseState
 
         //OnPlayerFound(manager);
 
-        SearchLocation(manager);
+        InvestigateLocation(manager);
 
     }
 
@@ -62,21 +65,22 @@ public class GuardSearchState : GuardBaseState
         }
     }
 
-
-    private void SearchLocation(GuardStateManager manager)
+    /// <summary>
+    /// Move to the search location and commence an area search.
+    /// </summary>
+    /// <param name="manager"></param>
+    private void InvestigateLocation(GuardStateManager manager)
     {
 
         // Sets the current nav target as the ai destination.
         manager._navAgent.SetDestination(searchTargetPos);
 
         float distanceFromNavTarget = (manager.transform.position - searchTargetPos).magnitude;
-
-        // Move to target destination until within the minimum distance range.
         if (distanceFromNavTarget <= minDistanceFromDestination)
         {
 
             // TODO
-            PatrolSearchArea(manager);
+            SearchArea(manager);
 
             Debug.Log("finished search");
 
@@ -84,16 +88,58 @@ public class GuardSearchState : GuardBaseState
 
     }
 
-    private void PatrolSearchArea(GuardStateManager manager)
+    private void SearchArea(GuardStateManager manager)
     {
-
-        Debug.Log("Searching Area");
+        
+        List<Vector3> locationsToSearch = new List<Vector3>();
+        
         // TODO
+
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(manager.transform.position, out hit, 4.0f, NavMesh.AllAreas) && locationsToSearch.Count == 0)
+        {
+            
+            locationsToSearch.Add(hit.position);
+            
+            locationsToSearch = FindSearchPos(locationsToSearch,manager);
+
+            
+
+        }
+
+       
+
 
         // if the search was unsuccesful, return to patrol
         manager.SwitchState(manager.patrolState);
 
 
+    }
+
+
+    private List<Vector3> FindSearchPos(List<Vector3> currentPos, GuardStateManager manager)
+    {
+        
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(manager.transform.position, out hit, 4.0f, NavMesh.AllAreas) && currentPos.Count < 4)
+        {
+            Debug.Log(currentPos.Count);
+            foreach (Vector3 location in currentPos)
+            {
+                if (Vector3.Distance(location, hit.position) > 1)
+                {
+                    currentPos.Add(location);
+                    FindSearchPos(currentPos, manager);
+
+                }
+            }
+        }
+        else if (currentPos.Count >= 4)
+        {
+            return currentPos;
+        }
+
+        return null;
     }
 
 
