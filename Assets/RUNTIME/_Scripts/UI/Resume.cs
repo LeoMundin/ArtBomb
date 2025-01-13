@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class Resume : MonoBehaviour
 {
-   [SerializeField] private PlayerStateManager reanable;
+   [SerializeField] private PlayerStateManager StateManager;
    public void ResumeTime()
     {
         Time.timeScale = 1; //1 = Defualt time
-        reanable.enabled = true;
+        StateManager.enabled = true;
     }
 }
