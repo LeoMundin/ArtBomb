@@ -12,7 +12,7 @@ public class GuardAttackState : GuardBaseState
     {
         Debug.Log("Attacking");
 
-        manager._fovVisualization.SetActive(false);
+        
     }
 
     public override void UpdateState(GuardStateManager manager)
