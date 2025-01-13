@@ -2,14 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SecurityInteract : MonoBehaviour
+public class SecurityInteract : InteractBase
 {
     private GameObject[] camfov;
     private void Awake()
     {
         camfov = GameObject.FindGameObjectsWithTag("SecurityCam");
     }
-    public void Interact()
+
+    public override void OnInteract()
     {
         foreach (GameObject cam in camfov)
         {
