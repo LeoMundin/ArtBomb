@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8498818837342026661}
   - component: {fileID: 656510079000803049}
   - component: {fileID: 4121079988687382202}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: pSphere2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -96,7 +96,7 @@ GameObject:
   - component: {fileID: 4846394187455982139}
   - component: {fileID: 3854884912846397999}
   - component: {fileID: 3889433973550004769}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: pSphere4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -181,7 +181,7 @@ GameObject:
   - component: {fileID: 4220137745624730229}
   - component: {fileID: 9119213122414271049}
   - component: {fileID: 6178929996714556792}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: pSphere3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -266,7 +266,7 @@ GameObject:
   - component: {fileID: 6200388954048412757}
   - component: {fileID: 5523968930684055167}
   - component: {fileID: 1201086034489157174}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: FOV Visualization
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -351,7 +351,7 @@ GameObject:
   - component: {fileID: 1677162091667571570}
   - component: {fileID: 217187151825378708}
   - component: {fileID: 9108023257284738312}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: pSphere5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -436,7 +436,7 @@ GameObject:
   - component: {fileID: 5768669972948827379}
   - component: {fileID: 3582454791765027990}
   - component: {fileID: 2618784838029287090}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: pCube1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -521,7 +521,7 @@ GameObject:
   - component: {fileID: 2141466474527229666}
   - component: {fileID: 1437978108256979424}
   - component: {fileID: 6680191658835701257}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: pSphere1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -605,10 +605,11 @@ GameObject:
   m_Component:
   - component: {fileID: 5898575323757937420}
   - component: {fileID: 7805717437717261215}
+  - component: {fileID: 2992555224812544600}
   - component: {fileID: 4213141519052248003}
   - component: {fileID: 6412777151334904580}
   - component: {fileID: 4261304424345185383}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Security Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -623,7 +624,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8632232208312853072}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.045071255, y: 0.70566887, z: -0.045071255, w: 0.7056689}
+  m_LocalRotation: {x: 0.045070842, y: 0.7056689, z: -0.045070842, w: 0.7056689}
   m_LocalPosition: {x: -7.5250244, y: 3.3537812, z: -8.752456}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -653,6 +654,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 2.379034, z: 1.1059287}
   m_Center: {x: 0, y: 0.6895169, z: -0.45414674}
+--- !u!114 &2992555224812544600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8632232208312853072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d50acf703dfd84caab08fe41a42585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 1
 --- !u!114 &4213141519052248003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -738,7 +752,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2932022865908918645}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Camera_Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}

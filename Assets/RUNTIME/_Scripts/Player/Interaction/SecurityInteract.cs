@@ -4,20 +4,16 @@ using UnityEngine;
 
 public class SecurityInteract : MonoBehaviour
 {
-    CameraMaster camfov;
-    private void Start()
+    private GameObject[] camfov;
+    private void Awake()
     {
-        camfov = FindFirstObjectByType<CameraMaster>();
+        camfov = GameObject.FindGameObjectsWithTag("SecurityCam");
     }
     public void Interact()
     {
-        for (int i = 0; i < camfov.Cameras.Length;)
+        foreach (GameObject cam in camfov)
         {
-            Debug.Log("start");
-            camfov.Cameras[i].enabled = false;
-            i++;
-            Debug.Log("up");
+            cam.GetComponent<SecurityCamHealth>().TakeDamage(1);
         }
-
     }
 }
