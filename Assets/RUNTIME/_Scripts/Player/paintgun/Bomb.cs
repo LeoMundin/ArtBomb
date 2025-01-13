@@ -20,7 +20,7 @@ public class Bomb : MonoBehaviour {
     }
     public void OnCollisionEnter(Collision col) 
     {
-        if (col.gameObject.name == "Floor")
+        if (col.gameObject.tag == "Floor")
         {
             this.GetComponent<Rigidbody>( ).isKinematic = true;
             Expload();
@@ -29,7 +29,6 @@ public class Bomb : MonoBehaviour {
         // if the ball is ghost, ignore collision
         if (isGhost) return;
     }
-
 
 
     public virtual void Expload()

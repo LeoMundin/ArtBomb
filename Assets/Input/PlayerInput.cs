@@ -310,7 +310,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""WASD"",
+                    ""name"": ""arrows"",
                     ""id"": ""1e225da5-f200-49cc-af99-05b44f484db8"",
                     ""path"": ""2DVector"",
                     ""interactions"": """",
@@ -335,28 +335,6 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""name"": ""down"",
                     ""id"": ""19156423-7ee4-4ec6-bae4-d2885a30cd2a"",
                     ""path"": ""<Keyboard>/downArrow"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Aim"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""left"",
-                    ""id"": ""097285f0-8d4e-4555-94a5-c7b0362961e1"",
-                    ""path"": ""<Keyboard>/leftArrow"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Aim"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""right"",
-                    ""id"": ""53c316a4-d709-4a46-bd26-2e0950ef6ccd"",
-                    ""path"": ""<Keyboard>/rightArrow"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
