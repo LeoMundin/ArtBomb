@@ -20,7 +20,7 @@ public class GuardPatrolState : GuardBaseState
     public override void EnterState(GuardStateManager manager) 
     {
 
-        manager._splineAnimator.Play();
+        
 
         if (!manager.hasSpawned)
         {
@@ -31,13 +31,15 @@ public class GuardPatrolState : GuardBaseState
 
             manager.hasSpawned = true;
 
+            
+
         }
 
     }
 
     public override void UpdateState(GuardStateManager manager)
     {
-
+        manager._splineAnimator.Play();
         Patrol(manager);
 
     }

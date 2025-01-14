@@ -31,7 +31,7 @@ public class Projection : MonoBehaviour {
             SceneManager.MoveGameObjectToScene(ghostObj, simulationScene);
             // if the original object is not static, add the ghost object to the dictionary
             if (!ghostObj.isStatic) spawnedObjects.Add(obj, ghostObj.transform);
-            Debug.Log(obj.gameObject.name);
+
         }
     }
     private void Update() 
