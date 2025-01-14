@@ -29,8 +29,12 @@ public class GuardStateManager : MonoBehaviour
 
     [Header("Attack State")]
     public float _attackCooldown = 5f;
-    public float _attackRange = 3f;
+    public float _attackRange = 2f;
+    public float _attackDamage = 1f;
     public GameObject _fovVisualization;
+
+    [Header("Attack State")]
+    public float _chaseRange = 3f;
 
     #region States
 
@@ -39,6 +43,7 @@ public class GuardStateManager : MonoBehaviour
     [HideInInspector] public GuardPatrolState patrolState = new GuardPatrolState();
     [HideInInspector] public GuardSearchState searchState = new GuardSearchState();
     [HideInInspector] public GuardAttackState attackState = new GuardAttackState();
+    [HideInInspector] public GuardChaseState chaseState = new GuardChaseState();
 
 
     #endregion
