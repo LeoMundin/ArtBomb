@@ -5,51 +5,67 @@ using UnityEngine;
 public class GuardAttackState : GuardBaseState
 {
 
-    private float timer;
     private bool onCooldown;
 
     public override void EnterState(GuardStateManager manager)
     {
+
         Debug.Log("Attacking");
 
-        
+        manager._fovVisualization.SetActive(false);
+
     }
 
     public override void UpdateState(GuardStateManager manager)
     {
 
-        CooldownTimer(manager);
+        manager.transform.LookAt(PlayerSingleton.Instance.playerObj.transform.position);
 
-        float distanceFromPlayer = (manager.transform.position - PlayerSingleton.Instance.transform.position).magnitude;
-      
-        if (distanceFromPlayer <= manager._attackRange && !onCooldown)
+        // If the player comes close enough to be attacked and can be seen, then the guard will attack.
+        float distanceFromPlayer = Vector3.Distance(manager.transform.position, PlayerSingleton.Instance.transform.position);
+
+
+        if (distanceFromPlayer >= manager._attackRange)
         {
-            onCooldown = true;
-            Debug.Log("Attacking");
-            // Play Tazer Animation
-            // Damage Player
-        }
-        else
-        {
+            Debug.Log("Searching");
             manager.SwitchState(manager.searchState);
         }
 
 
+        
+        if (distanceFromPlayer <= manager._attackRange && manager._targetSpotted && manager._targetTag == "Player")
+        {
+            Debug.DrawLine(manager.transform.position, PlayerSingleton.Instance.transform.position,Color.red);
+            //Attack
+            Attack(manager);
+        }
+        
+
+
     }
 
-    private void CooldownTimer(GuardStateManager manager)
+    private void Attack(GuardStateManager manager)
     {
-        if (onCooldown == true)
+
+        if (!onCooldown) 
         {
-            timer -= Time.deltaTime;
-
-            if (timer <= 0)
-            {
-                timer = manager._attackCooldown;
-                onCooldown = false;
-
-            }
+            PlayerSingleton.Instance.playerObj.GetComponentInChildren<Health>().TakeDamage(manager._attackDamage);
+            manager.StartCoroutine(Cooldown());
         }
+
+    }
+
+
+    /// <summary>
+    /// Cooldown inbetween each search area
+    /// </summary>
+    IEnumerator Cooldown()
+    {
+        onCooldown = true;
+
+        yield return new WaitForSeconds(1.5f);
+
+        onCooldown = false;
     }
 
     public override void ExitState(GuardStateManager manager)

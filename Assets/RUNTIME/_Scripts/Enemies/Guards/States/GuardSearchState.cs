@@ -74,9 +74,9 @@ public class GuardSearchState : GuardBaseState
 
         // If the player comes close enough to be attacked and can be seen, then the guard will attack.
         float distanceFromPlayer = Vector3.Distance(manager.transform.position, PlayerSingleton.Instance.transform.position);
-        if (distanceFromPlayer <= manager._attackRange && manager._targetSpotted && manager._targetTag == "Player")
+        if (distanceFromPlayer <= manager._chaseRange && manager._targetSpotted && manager._targetTag == "Player")
         {
-            manager.SwitchState(manager.attackState);
+            manager.SwitchState(manager.chaseState);
         }
 
     }
@@ -122,7 +122,6 @@ public class GuardSearchState : GuardBaseState
             manager._navAgent.SetDestination(locationsToSearch.Peek());
             if (Vector3.Distance(manager.transform.position, locationsToSearch.Peek()) <= minDistanceFromDestination)
             {
-                
 
                 locationsToSearch.Dequeue();
 
