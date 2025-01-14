@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Splines;
 using UnityEngine.Rendering.PostProcessing;
-using static UnityEditor.FilePathAttribute;
+
 
 [RequireComponent(typeof(SplineAnimate))]
 public class GuardSearchState : GuardBaseState

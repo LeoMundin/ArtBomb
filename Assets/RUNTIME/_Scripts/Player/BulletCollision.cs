@@ -7,13 +7,12 @@ public class BulletCollision : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         //Create particles here and have them destroy paintings/other stuff
-        
-        LayerMask mask = LayerMask.GetMask("SecurityCam");
-        if (collision.gameObject.layer == 11) //Temporary painting destroy function for testing purposes
-        {
-            Destroy(collision.gameObject);
-        }
+        if (collision.gameObject.GetComponent<Health>())
+        { //Temporary painting destroy function for testing purposes
+            {
+                collision.gameObject.GetComponent<Health>().TakeDamage(1);
+            }
 
-        Destroy(gameObject);
+        }
     }
 }
