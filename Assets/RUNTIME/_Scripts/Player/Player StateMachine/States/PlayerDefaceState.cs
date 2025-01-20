@@ -20,9 +20,13 @@ public class PlayerDefaceState : PlayerBaseState
     private float sprayRadius;
     private float coolDownTime;
     private float sprayDamage;
+    private FieldOfView enableSprey;
     #endregion
 
-
+    /// <summary>
+    /// Hugh is commenting This is the enterance state
+    /// </summary>
+    /// <param name="manager"></param>
     public override void EnterState(PlayerStateManager manager)
     {
         pm = manager;
@@ -33,6 +37,7 @@ public class PlayerDefaceState : PlayerBaseState
         sprayEffect = pm._sprayEffect;
         sprayRadius = pm._sprayRadius;
         sprayDamage = pm._sprayDamage;
+        enableSprey = pm._FovViduals;
 
     }   
 
@@ -45,6 +50,7 @@ public class PlayerDefaceState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager manager)
     {
+        
         Debug.Log("Exit State");
     }
 
