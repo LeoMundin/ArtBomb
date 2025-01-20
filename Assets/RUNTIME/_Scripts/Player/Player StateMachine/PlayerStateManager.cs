@@ -22,6 +22,8 @@ public class PlayerStateManager : MonoBehaviour
     public ParticleSystem _launchParticles;
     public float _force = 20;
     public float _rotateSpeed = 30;
+    public int _bombAmmo;
+    public Text _bombAmmoText;
 
 
     [Header("Movement Settings")]

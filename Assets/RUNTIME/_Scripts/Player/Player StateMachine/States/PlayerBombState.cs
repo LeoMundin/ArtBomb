@@ -22,6 +22,8 @@ public class PlayerBombState : PlayerBaseState
         // Saves a reference to the player state manager
         pm = manager;
         timer = _timer_cooldown;
+        pm._bombAmmoText.enabled = true;
+        pm._bombAmmoText.text = "Ammo: " + pm._bombAmmo.ToString();
     }
 
     public override void UpdateState(PlayerStateManager manager)
@@ -68,7 +70,7 @@ public class PlayerBombState : PlayerBaseState
         pm._barrelPivot.Rotate(-realInput * pm._rotateSpeed * Time.deltaTime);
         
 
-        if (pm.input.Player.Fire.WasReleasedThisFrame() && !onCooldown)
+        if (pm.input.Player.Fire.WasReleasedThisFrame() && !onCooldown && pm._bombAmmo > 0)
         {
             onCooldown = true;
             OnFire();
@@ -83,7 +85,8 @@ public class PlayerBombState : PlayerBaseState
         var spawned = Object.Instantiate(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.rotation);
 
         spawned.GetComponent<Bomb>().Init(pm._ballSpawn.forward * pm._force, false);
+        pm._bombAmmoText.text = "Ammo: " + pm._bombAmmo.ToString();
+        pm._bombAmmo -= 1;
         //pm._launchParticles.Play(); TODO
     }
-
 }
