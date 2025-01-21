@@ -59,6 +59,7 @@ public class PlayerBombState : PlayerBaseState
     public override void ExitState(PlayerStateManager manager)
     {
         pm.projection.line.positionCount = 0;
+        pm._bombAmmoText.enabled = false;
     }
 
     private void HandleInput()
@@ -85,8 +86,8 @@ public class PlayerBombState : PlayerBaseState
         var spawned = Object.Instantiate(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.rotation);
 
         spawned.GetComponent<Bomb>().Init(pm._ballSpawn.forward * pm._force, false);
-        pm._bombAmmoText.text = "Ammo: " + pm._bombAmmo.ToString();
         pm._bombAmmo -= 1;
+        pm._bombAmmoText.text = "Ammo: " + pm._bombAmmo.ToString();
         //pm._launchParticles.Play(); TODO
     }
 }
