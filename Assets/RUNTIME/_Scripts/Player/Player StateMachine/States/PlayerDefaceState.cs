@@ -21,6 +21,7 @@ public class PlayerDefaceState : PlayerBaseState
     private float coolDownTime;
     private float sprayDamage;
     private FieldOfView enableSprey;
+    private GameObject Fovgameobject;
     #endregion
 
     /// <summary>
@@ -38,6 +39,10 @@ public class PlayerDefaceState : PlayerBaseState
         sprayRadius = pm._sprayRadius;
         sprayDamage = pm._sprayDamage;
         enableSprey = pm._FovViduals;
+        Fovgameobject = pm._fovGameobeject;
+
+        enableSprey.enabled = true;
+        Fovgameobject.SetActive(true);
 
     }   
 
@@ -52,6 +57,8 @@ public class PlayerDefaceState : PlayerBaseState
     {
         
         Debug.Log("Exit State");
+        enableSprey.enabled = false;
+        Fovgameobject.SetActive(false);
     }
 
     void OnSpray()

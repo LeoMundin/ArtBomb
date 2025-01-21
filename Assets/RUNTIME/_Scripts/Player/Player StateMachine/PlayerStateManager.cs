@@ -44,6 +44,7 @@ public class PlayerStateManager : MonoBehaviour
     public float _coolDownTime = 3f;
     public float _sprayDamage = 1f;
     public FieldOfView _FovViduals;
+    public GameObject _fovGameobeject;
 
     [Header("Paint Gun Settings")]
     public int _bulletSpeed;
