@@ -12973,6 +12973,26 @@ PrefabInstance:
       propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
       value: 0.2834301
       objectReference: {fileID: 0}
+    - target: {fileID: 2882021322805661583, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: maxFOV
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882021322805661583, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: minFOV
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882021322805661583, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: sensitivity
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882021322805661583, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _mainCameraTransform
+      value: 
+      objectReference: {fileID: 1380131678541393611}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: _ballPrefab
@@ -12989,6 +13009,11 @@ PrefabInstance:
       propertyPath: _ammoCountText
       value: 
       objectReference: {fileID: 1954945372}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _maxTravelRange
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 3286144079453884007, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: m_Mesh
@@ -13384,7 +13409,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 5000
-  field of view: 40
+  field of view: 50
   orthographic: 0
   orthographic size: 10
   m_Depth: -1
