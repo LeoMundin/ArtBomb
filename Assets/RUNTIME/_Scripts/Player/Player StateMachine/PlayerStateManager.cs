@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
 using UnityEngine.Windows;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Projection))]
 public class PlayerStateManager : MonoBehaviour
@@ -59,6 +61,9 @@ public class PlayerStateManager : MonoBehaviour
     public float _interactRange;
     #region States
 
+    private List<PlayerBaseState> stateList;
+    private int stateIndex;
+
     public PlayerBaseState currentState;
 
     [HideInInspector] public PlayerDefaceState defaceState = new PlayerDefaceState();
@@ -82,6 +87,11 @@ public class PlayerStateManager : MonoBehaviour
         // Instantiate Variables
         projection = this.GetComponent<Projection>();
         navAgent = GetComponent<NavMeshAgent>();
+
+
+
+        stateList = new List<PlayerBaseState>() {  moveState, defaceState, bombState, gunState };
+
 
     }
 
@@ -108,6 +118,13 @@ public class PlayerStateManager : MonoBehaviour
         currentState.EnterState(this);
     }
 
+    private void CycleAbilities(InputAction.CallbackContext context)
+    {
+        Debug.Log(context.ReadValue<Vector2>());
+        stateIndex += (int)context.ReadValue<Vector2>().x;
+        Debug.Log(stateIndex);
+        SwitchState(stateList[stateIndex]);
+    }
 
     #region Input Enable/Disable
 
@@ -117,6 +134,7 @@ public class PlayerStateManager : MonoBehaviour
     private void OnEnable()
     {
         input.Enable();
+        input.Abilities.AbilityCycle.performed += ctx => CycleAbilities(ctx);
         input.Abilities.PaintBomb.performed += ctx => SwitchState(bombState);
         input.Abilities.Deface.performed += ctx => SwitchState(defaceState);
         input.Abilities.PaintGun.performed += ctx => SwitchState(gunState);
