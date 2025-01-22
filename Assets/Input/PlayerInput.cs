@@ -280,7 +280,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""id"": ""58316677-e5fc-403b-acf4-12b6322dadaf"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""MultiTap"",
                     ""initialStateCheck"": false
                 }
             ],
@@ -354,8 +354,8 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""a3ac2f2c-cfe1-4889-a00e-89d4fc61262b"",
-                    ""path"": ""<Keyboard>/c"",
-                    ""interactions"": """",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": ""MultiTap"",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""DefaceReload"",
