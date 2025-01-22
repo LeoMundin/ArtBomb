@@ -54,14 +54,7 @@ public class PlayerMoveState : PlayerBaseState
 
     public override void UpdateState(PlayerStateManager manager)
     {
-        destinationMarker.SetActive(false);
-
-        if (pm.currentState == pm.moveState)
-        {
-
-            destinationMarker.SetActive(true);
-
-        }
+        destinationMarker.SetActive(true);
 
 
         float distanceFromTargetDestination = (pm.transform.position - pm.navAgent.destination).magnitude;
@@ -69,12 +62,12 @@ public class PlayerMoveState : PlayerBaseState
         if (distanceFromTargetDestination <= 0.5f && destinationSelected)
         {
 
-            //manager.PassTurn(); TODO - SWITCH STATE
             pm.navAgent.isStopped = true;
             destinationSelected = false;
 
         }
-        else if (!destinationSelected)
+
+        if (pm.input.Player.Select.IsPressed())
         {
             OnMove(manager);
 
