@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Windows;
 
+
 public class PlayerDefaceState : PlayerBaseState
 {
     #region Variables
@@ -20,15 +21,16 @@ public class PlayerDefaceState : PlayerBaseState
     private float sprayRadius;
     private float coolDownTime;
     private float sprayDamage;
-    private float _sprayCount;
-    private float currentSpray;
-    private float _sprayTotal;
+    private bool sprayUse;
+    
     #endregion
 
-
+    
     public override void EnterState(PlayerStateManager manager)
     {
         pm = manager;
+
+        pm.input.Player.DefaceReload.performed += ctx => Reload();
 
         // Store references to variables on the state manager 
         // THIS IF FOR READABILITY NOT FUNCTIONALITY
@@ -36,9 +38,7 @@ public class PlayerDefaceState : PlayerBaseState
         sprayEffect = pm._sprayEffect;
         sprayRadius = pm._sprayRadius;
         sprayDamage = pm._sprayDamage;
-        currentSpray = _sprayCount;
-        pm._sprayText.enabled = true;
-        pm._sprayText.text = "Ammo: " + pm._sprayCount.ToString();
+        sprayUse = true;
 
     }   
 
@@ -51,7 +51,7 @@ public class PlayerDefaceState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager manager)
     {
-        pm._sprayText.enabled = false;
+        pm.input.Player.DefaceReload.performed -= ctx => Reload();
         Debug.Log("Exit State");
     }
 
@@ -62,20 +62,16 @@ public class PlayerDefaceState : PlayerBaseState
 
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
         RaycastHit hit;
-        if (pm.input.Player.DefaceReload.IsPressed() && currentSpray == 0) 
-        {
-            currentSpray = _sprayCount;
-            
-        }
+        
         // if the mouse hits a defaceable objct,the player has provided input, adn the object is in range
-        else if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer))
-        {
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer) && (sprayUse == true))
+        { 
 
             if (inputPressed) return;
-
-            pm._sprayCount -= 1;
+            sprayUse = false;
             Health targetHealth = hit.collider.GetComponent<Health>();
             SprayTarget(targetHealth);
+ 
 
             pm.StartCoroutine(Cooldown());
 
@@ -83,6 +79,11 @@ public class PlayerDefaceState : PlayerBaseState
 
         }
     }
+    void Reload()
+    {
+        sprayUse = true;
+    }
+
  
 
     private void SprayTarget(Health targetHealth)
