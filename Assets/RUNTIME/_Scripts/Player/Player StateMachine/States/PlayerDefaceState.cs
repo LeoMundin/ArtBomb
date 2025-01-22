@@ -20,6 +20,9 @@ public class PlayerDefaceState : PlayerBaseState
     private float sprayRadius;
     private float coolDownTime;
     private float sprayDamage;
+    private float _sprayCount;
+    private float currentSpray;
+    private float _sprayTotal;
     #endregion
 
 
@@ -33,6 +36,9 @@ public class PlayerDefaceState : PlayerBaseState
         sprayEffect = pm._sprayEffect;
         sprayRadius = pm._sprayRadius;
         sprayDamage = pm._sprayDamage;
+        currentSpray = _sprayCount;
+        pm._sprayText.enabled = true;
+        pm._sprayText.text = "Ammo: " + pm._sprayCount.ToString();
 
     }   
 
@@ -45,6 +51,7 @@ public class PlayerDefaceState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager manager)
     {
+        pm._sprayText.enabled = false;
         Debug.Log("Exit State");
     }
 
@@ -55,20 +62,28 @@ public class PlayerDefaceState : PlayerBaseState
 
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
         RaycastHit hit;
-
+        if (pm.input.Player.DefaceReload.IsPressed() && currentSpray == 0) 
+        {
+            currentSpray = _sprayCount;
+            
+        }
         // if the mouse hits a defaceable objct,the player has provided input, adn the object is in range
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer))
+        else if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer))
         {
 
             if (inputPressed) return;
 
+            pm._sprayCount -= 1;
             Health targetHealth = hit.collider.GetComponent<Health>();
             SprayTarget(targetHealth);
 
             pm.StartCoroutine(Cooldown());
 
+            
+
         }
     }
+ 
 
     private void SprayTarget(Health targetHealth)
     {
