@@ -18,8 +18,11 @@ public class InteractionController : MonoBehaviour
 
     void Update()
     {
-        Collider[] hitColliders = Physics.OverlapSphere(transform.position, _pm._interactRange, _mask); //Checks in a sphere around the player for interactable objects
-        if (hitColliders.Length > 0) //Check to prevent index being out of bounds of array
+        //Checks in a sphere around the player for interactable objects
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, _pm._interactRange, _mask); 
+        
+        //Check to prevent index being out of bounds of array
+        if (hitColliders.Length > 0) 
         {
             hitColliders[0].GetComponentInChildren<TextMeshPro>().enabled = true;
             LastCollider = hitColliders[0];
@@ -30,10 +33,10 @@ public class InteractionController : MonoBehaviour
             }
         }
 
-        if(hitColliders.Length == 0 && LastCollider != null) //Disables interact text when player moves away from object
+        //Disables interact text when player moves away from object
+        if (hitColliders.Length == 0 && LastCollider != null) 
         {
             LastCollider.GetComponentInChildren<TextMeshPro>().enabled = false;
         }
-
     }
 }
