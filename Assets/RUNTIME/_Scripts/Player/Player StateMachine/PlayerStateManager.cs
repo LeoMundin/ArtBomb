@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
 using UnityEngine.Windows;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Projection))]
 public class PlayerStateManager : MonoBehaviour
@@ -64,6 +66,9 @@ public class PlayerStateManager : MonoBehaviour
     public float _interactRange;
     #region States
 
+    private List<PlayerBaseState> stateList;
+    private int stateIndex;
+
     public PlayerBaseState currentState;
 
     [HideInInspector] public PlayerDefaceState defaceState = new PlayerDefaceState();
@@ -87,6 +92,11 @@ public class PlayerStateManager : MonoBehaviour
         // Instantiate Variables
         projection = this.GetComponent<Projection>();
         navAgent = GetComponent<NavMeshAgent>();
+
+
+
+        stateList = new List<PlayerBaseState>() {  moveState, defaceState, bombState, gunState };
+
 
     }
 
@@ -113,6 +123,24 @@ public class PlayerStateManager : MonoBehaviour
         currentState.EnterState(this);
     }
 
+    private void CycleAbilities(InputAction.CallbackContext context)
+    {
+        
+        stateIndex += (int)context.ReadValue<Vector2>().x;
+
+        // Loops back around list if index is at either end of the list
+        if (stateIndex < 0)
+        {
+            stateIndex = stateList.Count -1;
+        }
+        else if (stateIndex > stateList.Count -1)
+        {
+            stateIndex = 0;
+        }
+
+        SwitchState(stateList[stateIndex]);
+
+    }
 
     #region Input Enable/Disable
 
@@ -122,6 +150,7 @@ public class PlayerStateManager : MonoBehaviour
     private void OnEnable()
     {
         input.Enable();
+        input.Abilities.AbilityCycle.performed += ctx => CycleAbilities(ctx);
         input.Abilities.PaintBomb.performed += ctx => SwitchState(bombState);
         input.Abilities.Deface.performed += ctx => SwitchState(defaceState);
         input.Abilities.PaintGun.performed += ctx => SwitchState(gunState);

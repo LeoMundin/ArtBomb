@@ -445,6 +445,15 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""AbilityCycle"",
+                    ""type"": ""PassThrough"",
+                    ""id"": ""dc49b7a0-55a3-4bd0-96b7-c570a5f7861e"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -491,6 +500,39 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""action"": ""PaintGun"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""QE"",
+                    ""id"": ""fdda8486-7bd0-405c-8583-c6849b58b638"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""AbilityCycle"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""a80b75d0-179e-4aac-bbd6-8585f2d4d456"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""AbilityCycle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""6616f2e1-c95f-4ca3-a029-d6330c7f4c23"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""AbilityCycle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
                 }
             ]
         }
@@ -516,6 +558,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_Abilities_Deface = m_Abilities.FindAction("Deface", throwIfNotFound: true);
         m_Abilities_PaintBomb = m_Abilities.FindAction("PaintBomb", throwIfNotFound: true);
         m_Abilities_PaintGun = m_Abilities.FindAction("PaintGun", throwIfNotFound: true);
+        m_Abilities_AbilityCycle = m_Abilities.FindAction("AbilityCycle", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -729,6 +772,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Abilities_Deface;
     private readonly InputAction m_Abilities_PaintBomb;
     private readonly InputAction m_Abilities_PaintGun;
+    private readonly InputAction m_Abilities_AbilityCycle;
     public struct AbilitiesActions
     {
         private @PlayerInput m_Wrapper;
@@ -737,6 +781,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         public InputAction @Deface => m_Wrapper.m_Abilities_Deface;
         public InputAction @PaintBomb => m_Wrapper.m_Abilities_PaintBomb;
         public InputAction @PaintGun => m_Wrapper.m_Abilities_PaintGun;
+        public InputAction @AbilityCycle => m_Wrapper.m_Abilities_AbilityCycle;
         public InputActionMap Get() { return m_Wrapper.m_Abilities; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -758,6 +803,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @PaintGun.started += instance.OnPaintGun;
             @PaintGun.performed += instance.OnPaintGun;
             @PaintGun.canceled += instance.OnPaintGun;
+            @AbilityCycle.started += instance.OnAbilityCycle;
+            @AbilityCycle.performed += instance.OnAbilityCycle;
+            @AbilityCycle.canceled += instance.OnAbilityCycle;
         }
 
         private void UnregisterCallbacks(IAbilitiesActions instance)
@@ -774,6 +822,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @PaintGun.started -= instance.OnPaintGun;
             @PaintGun.performed -= instance.OnPaintGun;
             @PaintGun.canceled -= instance.OnPaintGun;
+            @AbilityCycle.started -= instance.OnAbilityCycle;
+            @AbilityCycle.performed -= instance.OnAbilityCycle;
+            @AbilityCycle.canceled -= instance.OnAbilityCycle;
         }
 
         public void RemoveCallbacks(IAbilitiesActions instance)
@@ -812,5 +863,6 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         void OnDeface(InputAction.CallbackContext context);
         void OnPaintBomb(InputAction.CallbackContext context);
         void OnPaintGun(InputAction.CallbackContext context);
+        void OnAbilityCycle(InputAction.CallbackContext context);
     }
 }
