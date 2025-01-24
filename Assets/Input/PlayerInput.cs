@@ -397,7 +397,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""a3ac2f2c-cfe1-4889-a00e-89d4fc61262b"",
                     ""path"": ""<Keyboard>/r"",
-                    ""interactions"": ""MultiTap"",
+                    ""interactions"": ""MultiTap(tapCount=4)"",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""DefaceReload"",
