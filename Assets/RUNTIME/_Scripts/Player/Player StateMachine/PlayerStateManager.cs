@@ -120,10 +120,21 @@ public class PlayerStateManager : MonoBehaviour
 
     private void CycleAbilities(InputAction.CallbackContext context)
     {
-        Debug.Log(context.ReadValue<Vector2>());
+        
         stateIndex += (int)context.ReadValue<Vector2>().x;
-        Debug.Log(stateIndex);
+
+        // Loops back around list if index is at either end of the list
+        if (stateIndex < 0)
+        {
+            stateIndex = stateList.Count -1;
+        }
+        else if (stateIndex > stateList.Count -1)
+        {
+            stateIndex = 0;
+        }
+
         SwitchState(stateList[stateIndex]);
+
     }
 
     #region Input Enable/Disable
