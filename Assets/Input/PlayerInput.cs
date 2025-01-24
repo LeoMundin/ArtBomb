@@ -315,6 +315,15 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""DefaceReload"",
+                    ""type"": ""Button"",
+                    ""id"": ""58316677-e5fc-403b-acf4-12b6322dadaf"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""MultiTap"",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -383,6 +392,17 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""action"": ""Aim"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a3ac2f2c-cfe1-4889-a00e-89d4fc61262b"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": ""MultiTap"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""DefaceReload"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -489,6 +509,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_Player_Aim = m_Player.FindAction("Aim", throwIfNotFound: true);
         m_Player_Fire = m_Player.FindAction("Fire", throwIfNotFound: true);
         m_Player_Cursor = m_Player.FindAction("Cursor", throwIfNotFound: true);
+        m_Player_DefaceReload = m_Player.FindAction("DefaceReload", throwIfNotFound: true);
         // Abilities
         m_Abilities = asset.FindActionMap("Abilities", throwIfNotFound: true);
         m_Abilities_Move = m_Abilities.FindAction("Move", throwIfNotFound: true);
@@ -630,6 +651,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Aim;
     private readonly InputAction m_Player_Fire;
     private readonly InputAction m_Player_Cursor;
+    private readonly InputAction m_Player_DefaceReload;
     public struct PlayerActions
     {
         private @PlayerInput m_Wrapper;
@@ -638,6 +660,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         public InputAction @Aim => m_Wrapper.m_Player_Aim;
         public InputAction @Fire => m_Wrapper.m_Player_Fire;
         public InputAction @Cursor => m_Wrapper.m_Player_Cursor;
+        public InputAction @DefaceReload => m_Wrapper.m_Player_DefaceReload;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -659,6 +682,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Cursor.started += instance.OnCursor;
             @Cursor.performed += instance.OnCursor;
             @Cursor.canceled += instance.OnCursor;
+            @DefaceReload.started += instance.OnDefaceReload;
+            @DefaceReload.performed += instance.OnDefaceReload;
+            @DefaceReload.canceled += instance.OnDefaceReload;
         }
 
         private void UnregisterCallbacks(IPlayerActions instance)
@@ -675,6 +701,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Cursor.started -= instance.OnCursor;
             @Cursor.performed -= instance.OnCursor;
             @Cursor.canceled -= instance.OnCursor;
+            @DefaceReload.started -= instance.OnDefaceReload;
+            @DefaceReload.performed -= instance.OnDefaceReload;
+            @DefaceReload.canceled -= instance.OnDefaceReload;
         }
 
         public void RemoveCallbacks(IPlayerActions instance)
@@ -775,6 +804,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         void OnAim(InputAction.CallbackContext context);
         void OnFire(InputAction.CallbackContext context);
         void OnCursor(InputAction.CallbackContext context);
+        void OnDefaceReload(InputAction.CallbackContext context);
     }
     public interface IAbilitiesActions
     {
