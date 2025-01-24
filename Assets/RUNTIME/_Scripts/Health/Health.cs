@@ -7,10 +7,12 @@ public class Health : MonoBehaviour
     public float currentHealth { get; private set; }
     [SerializeField] protected float maxHealth = 3f;
     private bool isDead = false;
+    private MeshRenderer meshRender;
 
     private void Awake()
     {
         currentHealth = maxHealth;
+        meshRender = GetComponent<MeshRenderer>();
     }
 
     public virtual void TakeDamage(float damage)
@@ -21,6 +23,7 @@ public class Health : MonoBehaviour
             isDead = true;
             OnDie();
         }
+        StartCoroutine(Damageflash());
     }
 
     public virtual void OnDie() 
@@ -28,4 +31,11 @@ public class Health : MonoBehaviour
         Debug.Log(string.Format("{0} has died!", gameObject.name));
     }
 
+    IEnumerator Damageflash()
+    {
+        Color col = meshRender.material.color;
+        meshRender.material.SetColor("_BaseColor", Color.red);
+        yield return new WaitForSeconds(0.8f);
+        meshRender.material.SetColor("_BaseColor", col);
+    }
 }
