@@ -5004,6 +5004,85 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &726251526
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 726251527}
+  - component: {fileID: 726251528}
+  - component: {fileID: 726251529}
+  m_Layer: 5
+  m_Name: bombAmmoText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &726251527
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726251526}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 296558446}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 68, y: 129.5}
+  m_SizeDelta: {x: 160, y: 30}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &726251528
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726251526}
+  m_CullTransparentMesh: 1
+--- !u!114 &726251529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726251526}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 14
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 0
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: New Text
 --- !u!1 &732480571
 GameObject:
   m_ObjectHideFlags: 0
@@ -9201,12 +9280,12 @@ PrefabInstance:
     - target: {fileID: 2607591004352167770, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.030977966
+      value: -0.030978002
       objectReference: {fileID: 0}
     - target: {fileID: 2607591004352167770, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.09622245
+      value: 0.09622254
       objectReference: {fileID: 0}
     - target: {fileID: 2961651975773284697, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -9246,7 +9325,7 @@ PrefabInstance:
     - target: {fileID: 4394431816306880250, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9408531
+      value: 0.94085306
       objectReference: {fileID: 0}
     - target: {fileID: 4394431816306880250, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -9256,12 +9335,12 @@ PrefabInstance:
     - target: {fileID: 4394431816306880250, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.032718487
+      value: -0.03271852
       objectReference: {fileID: 0}
     - target: {fileID: 4394431816306880250, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.09564462
+      value: 0.09564472
       objectReference: {fileID: 0}
     - target: {fileID: 4835419071325634614, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -9449,6 +9528,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1954945371}
+    - targetCorrespondingSourceObject: {fileID: 2944174200332898644, guid: f5ef1a5fd72ece64592da0c763468edf,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 726251527}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5602104983233574521, guid: f5ef1a5fd72ece64592da0c763468edf,
         type: 3}
@@ -13436,6 +13519,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
+      propertyPath: _bombAmmo
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
       propertyPath: _ballPrefab
       value: 
       objectReference: {fileID: 7161659507915591203, guid: a8a49d60a5917f141b03f4704e6c7232,
@@ -13445,6 +13533,11 @@ PrefabInstance:
       propertyPath: _bulletSpeed
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _bombAmmoText
+      value: 
+      objectReference: {fileID: 726251529}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: _ammoCountText
@@ -13991,6 +14084,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e857132b1aff5374eb6d4c23ce8a10a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  seconds: 1
 --- !u!65 &7013394260995699549
 BoxCollider:
   m_ObjectHideFlags: 0
