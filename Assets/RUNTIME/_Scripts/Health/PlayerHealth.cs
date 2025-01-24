@@ -2,11 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class PlayerHealth : Health
 {
 
     [SerializeField] private string deathSceneName = "DEATH_SCENE";
+    private GameObject healthText;
+
+    public override void Awake()
+    {
+        base.Awake();
+        healthText = GameObject.FindGameObjectWithTag("HealthText");
+    }
+
+    private void Update()
+    {
+        healthText.GetComponent<Text>().text = "Health: " + currentHealth;
+    }
 
     public override void OnDie()
     {

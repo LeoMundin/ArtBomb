@@ -8,7 +8,7 @@ public class Health : MonoBehaviour
     [SerializeField] protected float maxHealth = 3f;
     private bool isDead = false;
 
-    private void Awake()
+    public virtual void Awake()
     {
         currentHealth = maxHealth;
     }
@@ -27,5 +27,4 @@ public class Health : MonoBehaviour
     { 
         Debug.Log(string.Format("{0} has died!", gameObject.name));
     }
-
 }
