@@ -5,7 +5,7 @@ public class Bomb : MonoBehaviour {
 
     private bool isGhost;
     // makes delay changeable in unity
-    [SerializeField] private float _delay = 4;
+    [SerializeField] private float _delay = 8;
     // gives the ball velovity
 
 
