@@ -5,20 +5,19 @@ using UnityEngine.UI;
 
 public class PaintingInteraction : InteractBase
 {
-    private GameObject plaqueUiPanel;
+    private GameObject paintingCanvas;
     private Text interactText;
 
     private void Awake()
     {
         interactText = GetComponentInChildren<Text>();
-        //There has to be a better way to do this but I do not know it - O
-        plaqueUiPanel = this.gameObject.transform.GetChild(0).transform.GetChild(0).gameObject;
-        Debug.Log(plaqueUiPanel);
+        paintingCanvas = this.gameObject.transform.GetChild(0).gameObject;
+        Debug.Log(paintingCanvas);
     }
 
     public override void OnInteract()
     {
-        plaqueUiPanel.SetActive(true);
+        paintingCanvas.SetActive(true);
     }
 
 }

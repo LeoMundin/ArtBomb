@@ -19,15 +19,15 @@ public class InteractionController : MonoBehaviour
     void Update()
     {
         //Checks in a sphere around the player for interactable objects
-        Collider[] hitColliders = Physics.OverlapSphere(transform.position, _pm._interactRange, _mask); 
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, _pm._interactRange); 
         
         //Check to prevent index being out of bounds of array
-        if (hitColliders.Length > 0) 
+        if (hitColliders.Length > 0 && hitColliders[0].GetComponent<InteractBase>() != null) 
         {
             hitColliders[0].GetComponentInChildren<TextMeshPro>().enabled = true;
             LastCollider = hitColliders[0];
 
-            if (Input.GetKeyDown(KeyCode.E) && hitColliders[0].gameObject.GetComponent<InteractBase>() != null)
+            if (Input.GetKeyDown(KeyCode.F) && hitColliders[0].gameObject.GetComponent<InteractBase>() != null)
             {
                 hitColliders[0].gameObject.GetComponent<InteractBase>().OnInteract();
             }
