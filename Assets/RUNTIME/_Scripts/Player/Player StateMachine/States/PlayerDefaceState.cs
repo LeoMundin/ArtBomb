@@ -23,6 +23,7 @@ public class PlayerDefaceState : PlayerBaseState
     private float sprayDamage;
     private FieldOfView enableSprey;
     private GameObject Fovgameobject;
+
     #endregion
 
     /// <summary>
