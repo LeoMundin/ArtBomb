@@ -18,7 +18,7 @@ public class ScoreObject : MonoBehaviour
     public int addScore(int score)
     {
         // adds the scoreValues to score
-        score += scoreValue;
+        score += _score;
 
         GameObject instatiatedObject = Instantiate(ScorePopUp, transform.position, Quaternion.identity);
         instatiatedObject.GetComponent<TextMeshPro>().text = "$" + _score;
