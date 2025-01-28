@@ -9,11 +9,14 @@ public class PlayerHealth : Health
 
     [SerializeField] private string deathSceneName = "DEATH_SCENE";
     private GameObject healthText;
+    private CameraController cc;
 
     public override void Awake()
     {
         base.Awake();
         healthText = GameObject.FindGameObjectWithTag("HealthText");
+
+        cc = FindFirstObjectByType<CameraController>();
     }
 
     private void Update()
@@ -32,6 +35,6 @@ public class PlayerHealth : Health
     {
         base.TakeDamage(damage);
 
-
+        cc.shakeCam();
     }
 }
