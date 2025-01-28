@@ -38,12 +38,14 @@ public class GuardStateManager : MonoBehaviour
 
     #region States
 
+    [HideInInspector]public GuardBaseState previousState;
     private GuardBaseState currentState;
 
     [HideInInspector] public GuardPatrolState patrolState = new GuardPatrolState();
     [HideInInspector] public GuardSearchState searchState = new GuardSearchState();
     [HideInInspector] public GuardAttackState attackState = new GuardAttackState();
     [HideInInspector] public GuardChaseState chaseState = new GuardChaseState();
+    [HideInInspector] public GuardStunState stunState = new GuardStunState();
 
 
     #endregion
@@ -85,6 +87,9 @@ public class GuardStateManager : MonoBehaviour
     /// <param name="state"> The state being swaped to </param>
     public void SwitchState(GuardBaseState state)
     {
+
+        previousState = currentState;
+
         currentState.ExitState(this);
         currentState = state;
         currentState.EnterState(this);
