@@ -2,6 +2,7 @@ using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CameraController : MonoBehaviour
 {
@@ -21,7 +22,7 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float maxFOV = 60f;
     [SerializeField] private float sensitivity = 1f;
     [SerializeField] private float FOV;
-
+    [SerializeField] private Slider mSlider;
     #endregion
 
 
@@ -34,12 +35,16 @@ public class CameraController : MonoBehaviour
 
     private void Start()
     {
+        //mSlider.maxValue = 1000f;
+        //mSlider.minValue = 0.5f;
+        //mSlider.value = _rotateSpeed;
         playerRef = PlayerSingleton.Instance.playerObj;
     }
 
 
     void Update()
     {
+        _rotateSpeed = mSlider.value;
         // Follow Player object.
         transform.position = playerRef.transform.position;
 
