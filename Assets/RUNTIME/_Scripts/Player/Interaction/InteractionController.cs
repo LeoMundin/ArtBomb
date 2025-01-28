@@ -12,14 +12,14 @@ public class InteractionController : MonoBehaviour
 
     void Awake()
     {
-        _mask = LayerMask.GetMask("Interactable");
+        _mask = LayerMask.GetMask("Interactable", "SecurityCam");
         _pm = FindFirstObjectByType<PlayerStateManager>();
     }
 
     void Update()
     {
         //Checks in a sphere around the player for interactable objects
-        Collider[] hitColliders = Physics.OverlapSphere(transform.position, _pm._interactRange); 
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, _pm._interactRange, _mask); 
         
         //Check to prevent index being out of bounds of array
         if (hitColliders.Length > 0 && hitColliders[0].GetComponent<InteractBase>() != null) 
