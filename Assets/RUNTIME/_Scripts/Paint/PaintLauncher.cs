@@ -1,16 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Windows;
-using static UnityEngine.ParticleSystem;
 
-public class ParticleGun : MonoBehaviour
+public class PaintLauncher : MonoBehaviour
 {
 
     #region Global Variables
 
-    private PlayerInput input;
-    private Vector2 mousePos;
     private bool onCooldown = false;
 
     // --------------------------------- //
@@ -48,11 +44,6 @@ public class ParticleGun : MonoBehaviour
 
 
 
-    void Awake()
-    {
-        input = new PlayerInput();
-    }
-
 
     private void LateUpdate()
     {
@@ -63,26 +54,20 @@ public class ParticleGun : MonoBehaviour
 
 
     /// <summary>
-    /// Fires particles towards the mouse pos when called
+    /// Fires particles towards a direction
     /// </summary>
-    private void FireParticle()
+    public void FireParticle(Ray direction)
     {
 
-        if (!onCooldown) 
+
+        RaycastHit hit;
+        if (Physics.Raycast(direction, out hit, Mathf.Infinity))
         {
 
-            // Draws a ray from the camera pos to the mouse pos and checks for any collision.
-            Ray ray = Camera.main.ScreenPointToRay(mousePos);
-            RaycastHit hit;
-            if (Physics.Raycast(ray, out hit,Mathf.Infinity))
-            {
+            InstatiateParticle(hit.point);
 
-                InstatiateParticle(hit.point);
-
-                // Starts the cooldown timer.
-                StartCoroutine(Cooldown());
-
-            }
+            // Starts the cooldown timer.
+            StartCoroutine(Cooldown());
 
         }
 
@@ -94,7 +79,7 @@ public class ParticleGun : MonoBehaviour
     /// </summary>
     /// <param name="target"> The target which the particles are being fired at </param>
     private void InstatiateParticle(Vector3 target)
-    {   
+    {
 
         for (int i = 0; i < particleDensity; i++)
         {
@@ -129,23 +114,5 @@ public class ParticleGun : MonoBehaviour
 
 
 
-    #region Unity Input Handling
-
-    private void OnEnable()
-    {
-        input.Enable();
-        input.Player.Cursor.performed += ctx => mousePos = ctx.ReadValue<Vector2>();
-        input.Player.Fire.performed += ctx => FireParticle();
-    }
-
-    private void OnDisable()
-    {
-        input.Disable();
-        input.Player.Cursor.performed -= ctx => mousePos = ctx.ReadValue<Vector2>();
-        input.Player.Fire.performed -= ctx => FireParticle();
-
-    }
-
-    #endregion
 
 }

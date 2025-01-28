@@ -588,7 +588,8 @@ GameObject:
   - component: {fileID: 1360392501}
   - component: {fileID: 1360392500}
   - component: {fileID: 1360392504}
-  - component: {fileID: 1360392503}
+  - component: {fileID: 1360392506}
+  - component: {fileID: 1360392505}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -664,33 +665,12 @@ Transform:
   m_GameObject: {fileID: 1360392499}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.3583, y: 2.31, z: 1.38}
+  m_LocalPosition: {x: -4.3583, y: 2.31, z: -0.34}
   m_LocalScale: {x: 0.28406, y: 0.28406, z: 0.28406}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1360392503
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1360392499}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d82d2ba045be04f458426c4bcf64249a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  particleObj: {fileID: 1246633763429152968, guid: ec561374d6435e7418c392e26f22791c,
-    type: 3}
-  sprayColour: {r: 0.35684776, g: 1, b: 0, a: 0.84313726}
-  sprayRadius: 3
-  sprayPressure: 1.5
-  nozzleQuality: 5
-  particleDensity: 10
-  maxParticleSize: 1.5
-  cooldown: 0.1
 --- !u!114 &1360392504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -735,6 +715,40 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!114 &1360392505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360392499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71896436ec832b4982c6ad7297475ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  particleObj: {fileID: 1246633763429152968, guid: ec561374d6435e7418c392e26f22791c,
+    type: 3}
+  sprayColour: {r: 1, g: 0.6632035, b: 0.15566039, a: 0.105882354}
+  sprayRadius: 1.17
+  sprayPressure: 1.64
+  nozzleQuality: 5
+  particleDensity: 10
+  maxParticleSize: 1
+  cooldown: 0.5
+--- !u!114 &1360392506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360392499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e69ff08d0bc1dd4aa08cc02d15c8f43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  paintLauncher: {fileID: 1360392505}
 --- !u!1 &1381260426
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,7 +767,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1381260427
 MonoBehaviour:
   m_ObjectHideFlags: 0
