@@ -44,7 +44,7 @@ public class PlayerGunState : PlayerBaseState
         }
         else if (Input.GetMouseButtonDown(0) && pm._ammoCount <= 0)
         {
-            //Play click sound to communicate that the player is out of ammo
+            SoundManager.Playsound(SoundType.Gun);
         }
     }
 

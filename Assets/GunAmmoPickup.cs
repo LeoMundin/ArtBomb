@@ -17,6 +17,8 @@ public class GunAmmoPickup : MonoBehaviour
     {
         Debug.Log("collide");
         playerSingleton.gameObject.GetComponent<PlayerStateManager>()._ammoCount += newAmmo;
+        AudioSource clip = gameObject.GetComponent<AudioSource>();
+        clip.Play();
         Destroy(gameObject);
     }
 
