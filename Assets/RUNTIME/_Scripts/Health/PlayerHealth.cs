@@ -14,4 +14,11 @@ public class PlayerHealth : Health
 
         SceneManager.LoadScene(deathSceneName);
     }
+
+    public override void TakeDamage(float damage)
+    {
+        base.TakeDamage(damage);
+
+
+    }
 }

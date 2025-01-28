@@ -23,6 +23,8 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float sensitivity = 1f;
     [SerializeField] private float FOV;
     [SerializeField] private Slider mSlider;
+    [SerializeField, Range(0f, 1f)] private float shakeIntensity;
+    [SerializeField] float shakeDuration;
     #endregion
 
 
@@ -57,7 +59,17 @@ public class CameraController : MonoBehaviour
         Camera.main.fieldOfView = FOV;
     }
 
+    public void shakeCam()
+    {
+        Vector3 camPos = Camera.main.transform.position;
 
+        while (shakeDuration > 0)
+        {
+            Camera.main.transform.position = camPos + Random.insideUnitSphere * shakeIntensity;
+
+            shakeDuration -= Time.deltaTime;
+        }
+    }
 
     #region Input Handling
 
