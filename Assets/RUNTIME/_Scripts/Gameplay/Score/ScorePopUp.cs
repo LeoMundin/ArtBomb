@@ -12,21 +12,25 @@ public class ScorePopUp : MonoBehaviour
     float journeyLength;
     int heightIncrease = 3;
     TextMeshPro txtComponent;
-    [SerializeField] float animSpeed = 1f; //Controls speed at which the pop up rises - O
+
+    //Controls speed at which the pop up rises
+    [SerializeField] float animSpeed = 1f; 
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
         txtComponent = GetComponent<TextMeshPro>();
-        
+
+        //These 3 transforms are necessary for the positioning of the score pop up
         transform.position = new Vector3(transform.position.x, player.transform.position.y, transform.position.z);
         transform.rotation = Quaternion.LookRotation(transform.position - player.transform.position);
-        transform.position = new Vector3(transform.position.x, player.transform.position.y + heightIncrease, transform.position.z) + Vector3.back; //These 3 transforms are necessary for the positioning of the score pop up - O
-        
+        transform.position = new Vector3(transform.position.x, player.transform.position.y + heightIncrease, transform.position.z) + Vector3.back;
+
+        //Initialisation for variables used in the MoveUpAndFade function
         targetPos = new Vector3(transform.position.x, transform.position.y + 2f, transform.position.z);
         startPos = transform.position;
         startTime = Time.time;
-        journeyLength = Vector3.Distance(startPos, targetPos); //Initialisation for variables used in the MoveUpAndFade function - O
+        journeyLength = Vector3.Distance(startPos, targetPos); 
     }
 
     private void Update()
