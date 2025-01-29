@@ -44,7 +44,7 @@ public class PlayerGunState : PlayerBaseState
         }
         else if (Input.GetMouseButtonDown(0) && pm._ammoCount <= 0)
         {
-            SoundManager.Playsound(SoundType.Gun);
+            SoundManager.Playsound(SoundType.GunNoAmmo);
         }
     }
 

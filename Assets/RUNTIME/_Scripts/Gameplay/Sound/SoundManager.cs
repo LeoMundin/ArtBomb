@@ -5,14 +5,20 @@ using UnityEngine;
 
 public enum SoundType
 { 
-    Gun,
-    Bomb,
-    Player,
-    Robot,
+    GunNoAmmo,
+    GunFire,
+    BombExplode,
+    PlayerWalk,
+    PlayerDamage,
+    RobotWalk,
+    RobotAttack,
     Alarm,
-    Paint,
-    Environment,
-    Security
+    PaintSplat,
+    SprayCan,
+    EnvironmentSound,
+    SecurityCamOff,
+    SecurityCamOn,
+    Door
 }
 
 [RequireComponent(typeof(AudioSource))]
