@@ -17,7 +17,6 @@ public class PlayerHealth : Health
         healthText = GameObject.FindGameObjectWithTag("HealthText");
 
         cc = FindFirstObjectByType<CameraController>();
-        cc.shakeCam();
     }
 
     private void Update()
@@ -36,6 +35,6 @@ public class PlayerHealth : Health
     {
         base.TakeDamage(damage);
 
-        cc.shakeCam();
+        cc.isShaking = true;
     }
 }

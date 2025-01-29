@@ -25,6 +25,7 @@ public class CameraController : MonoBehaviour
     [SerializeField] private Slider mSlider;
     [SerializeField, Range(0f, 1f)] private float shakeIntensity = 1f;
     public float shakeDuration = 1f;
+    public bool isShaking;
     #endregion
 
 
@@ -32,6 +33,7 @@ public class CameraController : MonoBehaviour
     void Awake()
     {
         input = new PlayerInput();
+        isShaking = false;
     }
 
 
@@ -57,19 +59,19 @@ public class CameraController : MonoBehaviour
         FOV += (input.Camera.Zoom.ReadValue<Vector2>().y * sensitivity) * -1;
         FOV = Mathf.Clamp(FOV, minFOV, maxFOV);
         Camera.main.fieldOfView = FOV;
+
+        if (isShaking)
+        {
+            StartCoroutine(shakeRoutine());
+        }
     }
 
-    public void shakeCam()
+    IEnumerator shakeRoutine()
     {
         Vector3 camPos = _mainCameraTransform.position;
-
-        while (shakeDuration > 0)
-        {
-            _mainCameraTransform.position = camPos + Random.insideUnitSphere * shakeIntensity;
-
-            shakeDuration -= Time.deltaTime * 1;
-        }
-
+        _mainCameraTransform.position = camPos + Random.insideUnitSphere * shakeIntensity;
+        yield return new WaitForSeconds(shakeDuration);
+        isShaking = false;
         _mainCameraTransform.position = camPos;
     }
 
