@@ -11,6 +11,6 @@ public class ScoreManager : MonoBehaviour
     private void LateUpdate()
     {
         // Updates UI
-        scoreUI.text = "Score: " + highScore.ToString();
+        scoreUI.text = "Estimated Damages: $" + highScore.ToString();
     }
 }
