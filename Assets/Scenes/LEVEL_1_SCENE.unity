@@ -1645,6 +1645,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1046734541}
     m_Modifications:
+    - target: {fileID: 461635615605195045, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 485543811869083299, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
       propertyPath: StateManager
@@ -1753,6 +1758,11 @@ PrefabInstance:
     - target: {fileID: 5117671004104871019, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7269204334169313781, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -7641,6 +7651,18 @@ Transform:
   - {fileID: 913692334}
   m_Father: {fileID: 8851149187877825604}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1385710781 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2993002790003650980, guid: afe70927d117be545a7edadc1acac709,
+    type: 3}
+  m_PrefabInstance: {fileID: 303236572}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1413673284
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8836,18 +8858,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 5509399858111722104}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1743352284 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4985136852535220601, guid: afe70927d117be545a7edadc1acac709,
-    type: 3}
-  m_PrefabInstance: {fileID: 303236572}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1768490334
 GameObject:
   m_ObjectHideFlags: 0
@@ -12542,7 +12552,7 @@ PrefabInstance:
         type: 3}
       propertyPath: mSlider
       value: 
-      objectReference: {fileID: 1743352284}
+      objectReference: {fileID: 1385710781}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: _bombAmmoText
