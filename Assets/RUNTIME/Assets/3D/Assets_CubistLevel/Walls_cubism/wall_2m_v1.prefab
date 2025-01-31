@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 629745831816941170}
   - component: {fileID: 2419812486439549603}
   - component: {fileID: 2227427204382323589}
-  m_Layer: 0
+  - component: {fileID: 6248793807968105522}
+  m_Layer: 6
   m_Name: wall_2m_v1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27,9 +28,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1744245809698343769}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.3126001, y: 1, z: 1.5000001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -107,3 +108,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 3.4786165, z: 0.42}
   m_Center: {x: -1, y: 1.7393082, z: -0.21}
+--- !u!114 &6248793807968105522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1744245809698343769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3c5783d02815cf4d8dccc0abe166944, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}

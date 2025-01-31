@@ -20,7 +20,7 @@ public class PlayerDefaceState : PlayerBaseState
     private LayerMask defaceableLayer;
     private PaintSpray sprayEffect;
     private float sprayRadius;
-    private float coolDownTime;
+    private float coolDownTime = 2f;
     private float sprayDamage;
     private FieldOfView enableSprey;
     private GameObject Fovgameobject;
@@ -61,7 +61,7 @@ public class PlayerDefaceState : PlayerBaseState
 
         if (pm.input.Player.DefaceReload.WasPressedThisFrame())
         {
-            sprayReload.fillAmount += 0.5f;
+            sprayReload.fillAmount += 0.25f;
         }
     }
 
@@ -114,7 +114,6 @@ public class PlayerDefaceState : PlayerBaseState
 
         // Launches spray particle
         sprayEffect.Play();
-
         // Deals damage to target
         if (targetHealth != null)
         {
@@ -128,6 +127,7 @@ public class PlayerDefaceState : PlayerBaseState
         inputPressed = true;
 
         yield return new WaitForSeconds(coolDownTime);
+        sprayEffect.Stop();
 
         inputPressed = false;
     }

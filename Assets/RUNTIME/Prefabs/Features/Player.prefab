@@ -351,6 +351,55 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!1 &1499283802697904326
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 437986653198067433}
+  - component: {fileID: 45237914444267382}
+  m_Layer: 0
+  m_Name: TinyPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &437986653198067433
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499283802697904326}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7559639977202144075}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &45237914444267382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499283802697904326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: c61e9cf190d434244981b3911caccb37, type: 2}
 --- !u!1 &1603352828363156915
 GameObject:
   m_ObjectHideFlags: 0
@@ -744,6 +793,7 @@ Transform:
   m_Children:
   - {fileID: 3530896451860746777}
   - {fileID: 3935078332624498992}
+  - {fileID: 437986653198067433}
   m_Father: {fileID: 7846312122350537051}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2882021322805661583
@@ -884,8 +934,7 @@ MonoBehaviour:
   _defaceableLayer:
     serializedVersion: 2
     m_Bits: 2048
-  _sprayEffect: {fileID: 793412829929533324, guid: 49467df5e97e642479f14a4308992c47,
-    type: 3}
+  _sprayEffect: {fileID: 2197829395791395790}
   _sprayRadius: 1.5
   _coolDownTime: 3
   _sprayDamage: 1
@@ -1672,6 +1721,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7193d6a5c3e923e40a6f533171a61dd3, type: 3}
+--- !u!114 &2197829395791395790 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1203417703747699162, guid: 7193d6a5c3e923e40a6f533171a61dd3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1023201356053412372}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c22372df57824b94c9b97cf22ec3905c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &5487784808227420590 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4763580266091168698, guid: 7193d6a5c3e923e40a6f533171a61dd3,
