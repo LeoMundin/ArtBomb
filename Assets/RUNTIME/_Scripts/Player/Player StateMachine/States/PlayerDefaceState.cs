@@ -17,7 +17,7 @@ public class PlayerDefaceState : PlayerBaseState
 
     [Header("Defacing settings")]
     private LayerMask defaceableLayer;
-    private GameObject sprayEffect;
+    private PaintSpray sprayEffect;
     private float sprayRadius;
     private float coolDownTime;
     private float sprayDamage;
@@ -34,7 +34,7 @@ public class PlayerDefaceState : PlayerBaseState
         // Store references to variables on the state manager 
         // THIS IF FOR READABILITY NOT FUNCTIONALITY
         defaceableLayer = pm._defaceableLayer;
-        sprayEffect = pm._sprayEffect;
+        sprayEffect = pm._paintParticles;
         sprayRadius = pm._sprayRadius;
         sprayDamage = pm._sprayDamage;
 
@@ -68,6 +68,7 @@ public class PlayerDefaceState : PlayerBaseState
 
             if (inputPressed) return;
             pm._sprayUsed = false;
+            
             Health targetHealth = hit.collider.GetComponent<Health>();
             SprayTarget(targetHealth);
  
@@ -87,10 +88,9 @@ public class PlayerDefaceState : PlayerBaseState
 
     private void SprayTarget(Health targetHealth)
     {
-  
+
         // Launches spray particle
-        GameObject sprayInstance = Object.Instantiate(sprayEffect, new Vector3(pm.transform.position.x + -0.5f, pm.transform.position.y + 0.5f, pm.transform.position.z), pm.transform.rotation);
-        Object.Destroy(sprayInstance, 1.5f);
+        sprayEffect.Play();
 
         // Deals damage to target
         if (targetHealth != null)

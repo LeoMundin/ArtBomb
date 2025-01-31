@@ -50,6 +50,7 @@ public class PlayerStateManager : MonoBehaviour
     public int _sprayCount;
     public Text _sprayText;
     public bool _sprayUsed = true;
+    public PaintSpray _paintParticles;
 
     [Header("Paint Gun Settings")]
     public int _bulletSpeed;

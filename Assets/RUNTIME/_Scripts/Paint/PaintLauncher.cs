@@ -14,31 +14,31 @@ public class PaintLauncher : MonoBehaviour
     [Header("Paint Settings")]
 
     [Tooltip("Particle being fired")]
-    [SerializeField] private GameObject particleObj;
+    [SerializeField] protected GameObject particleObj;
 
-    [SerializeField] private Color sprayColour;
+    [SerializeField] protected Color sprayColour;
 
-    [Tooltip("How wide the spray of particles"), Range(0f, 5f)]
-    [SerializeField] private float sprayRadius = 2f;
+    [Tooltip("How wide the spray of particles is."), Range(0f, 5f)]
+    [SerializeField] protected float sprayRadius = 2f;
 
-    [Tooltip("How hard the particles are fired"), Range(0.1f, 2f)]
-    [SerializeField] private float sprayPressure = 1f;
+    [Tooltip("How fast the particles are fired."), Range(0.1f, 2f)]
+    [SerializeField] protected float spraySpeed = 1f;
 
-    [Tooltip("The higher the quality of the nozzle, the tighter the spray on the canister"), Range(0.1f, 100f)]
-    [SerializeField] private float nozzleQuality = 5f;
+    [Tooltip("How close the particles spawn next to each. Higher values cause tighter clusters."), Range(0.1f, 100f)]
+    [SerializeField] protected float sprayCluster = 5f;
 
     // --------------------------------- //
 
     [Header("Particle Settings")]
 
     [Tooltip("The amount of particles being fired")]
-    [SerializeField] private int particleDensity;
+    [SerializeField] protected int particleDensity;
 
     [Tooltip("How large, the largest particle can be"), Range(0.1f, 2f)]
-    [SerializeField] private float maxParticleSize = 1f;
+    [SerializeField] protected float maxParticleSize = 1f;
 
     [Tooltip("How long the cooldown lasts, between each input press")]
-    [SerializeField] private float cooldown = 0.5f;
+    [SerializeField] protected float cooldown = 0.5f;
 
     #endregion
 
@@ -56,12 +56,12 @@ public class PaintLauncher : MonoBehaviour
     /// <summary>
     /// Fires particles towards a direction
     /// </summary>
-    public void FireParticle(Ray direction)
+    public virtual void  FireParticle(Ray direction)
     {
 
 
         RaycastHit hit;
-        if (Physics.Raycast(direction, out hit, Mathf.Infinity))
+        if (Physics.Raycast(direction, out hit, Mathf.Infinity) && !onCooldown)
         {
 
             InstatiateParticle(hit.point);
@@ -78,7 +78,7 @@ public class PaintLauncher : MonoBehaviour
     /// Spawns as many particles as needed, firing them towards the mouse pos in a slight spread.
     /// </summary>
     /// <param name="target"> The target which the particles are being fired at </param>
-    private void InstatiateParticle(Vector3 target)
+    protected void InstatiateParticle(Vector3 target)
     {
 
         for (int i = 0; i < particleDensity; i++)
@@ -87,7 +87,7 @@ public class PaintLauncher : MonoBehaviour
             var obj = Instantiate(particleObj, transform.position, Quaternion.identity);
 
             // A random speed is calculated with the spray pressure as the max and the spray pressure divided by the nozzle degridation as a minimum value.
-            float speed = Random.Range(sprayPressure - sprayPressure / nozzleQuality, sprayPressure);
+            float speed = Random.Range(spraySpeed - spraySpeed / sprayCluster, spraySpeed);
 
             // Creates a random direction for the ball to be fired in, calculating all directions within a given radius
             float randX = Random.Range(target.x - sprayRadius, target.x + sprayRadius);
@@ -101,7 +101,7 @@ public class PaintLauncher : MonoBehaviour
     }
 
 
-    private IEnumerator Cooldown()
+    protected IEnumerator Cooldown()
     {
 
         onCooldown = true;
