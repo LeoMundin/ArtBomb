@@ -9,6 +9,7 @@ public class KillPlayer : MonoBehaviour
     public void KillThePlayer() //Moved from field of view script to increase reusability of code
     {
         StartCoroutine(DeathDelay());
+        Debug.Log("die");
     }
 
     IEnumerator DeathDelay()
