@@ -90,7 +90,7 @@ public class PlayerDefaceState : PlayerBaseState
 
             if (inputPressed) return;
             pm._sprayUsed = false;
-            
+            SoundManager.Playsound(SoundType.SprayCan);
             Health targetHealth = hit.collider.GetComponent<Health>();
             sprayReload.fillAmount = 0;
             SprayTarget(targetHealth);
@@ -104,6 +104,7 @@ public class PlayerDefaceState : PlayerBaseState
     }
     void Reload()
     {
+        SoundManager.Playsound(SoundType.SprayReload);
         pm._sprayUsed = true;
     }
 

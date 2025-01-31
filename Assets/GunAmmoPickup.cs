@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class GunAmmoPickup : MonoBehaviour
 {
-
     [SerializeField] int newAmmo = 2;
     PlayerSingleton playerSingleton;
 
@@ -15,10 +14,8 @@ public class GunAmmoPickup : MonoBehaviour
 
     private void OnTriggerEnter()
     {
-        Debug.Log("collide");
         playerSingleton.gameObject.GetComponent<PlayerStateManager>()._ammoCount += newAmmo;
-        AudioSource clip = gameObject.GetComponent<AudioSource>();
-        clip.Play();
+        SoundManager.Playsound(SoundType.AmmoPickUp);
         Destroy(gameObject);
     }
 

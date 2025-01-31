@@ -19,8 +19,10 @@ public class Bomb_Smoke : Bomb
         SphereCollider interiorBombRadius = this.gameObject.AddComponent<SphereCollider>();
         interiorBombRadius.radius = _smokeRadius/4;
 
-        AudioSource smokeAudio = GetComponent<AudioSource>();
-        smokeAudio.Play();
+        //AudioSource smokeAudio = GetComponent<AudioSource>();
+        //smokeAudio.Play();
+        SoundManager.Playsound(SoundType.BombExplode);
+        
 
     }
     

@@ -39,6 +39,7 @@ public class PlayerGunState : PlayerBaseState
         {
             pm._shootCooldown = true;
             Shoot();
+            SoundManager.Playsound(SoundType.GunFire);
             pm._ammoCountText.text = "Ammo: " + pm._ammoCount.ToString();
             pm.EngageCooldown();
         }
@@ -55,6 +56,7 @@ public class PlayerGunState : PlayerBaseState
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
         rb.AddForce(pm._bulletSpawn.forward * pm._bulletSpeed, ForceMode.Impulse);
         pm._ammoCount -= 1;
+        SoundManager.Playsound(SoundType.BulletPop);
     }
 
     public override void ExitState(PlayerStateManager manager)

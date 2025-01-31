@@ -103,6 +103,7 @@ public class PlayerMoveState : PlayerBaseState
 
             destinationMarker.transform.position = hit.point;
             pm.navAgent.SetDestination(hit.point);
+            SoundManager.Playsound(SoundType.PlayerWalk);
 
             if (CalculatePath() <= maxTravelRange && pm.input.Player.Select.IsPressed())
             {

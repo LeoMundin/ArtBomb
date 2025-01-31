@@ -14,10 +14,8 @@ public class BombAmmoPickup : MonoBehaviour
 
     private void OnTriggerEnter()
     {
-        Debug.Log("collide");
         playerSingleton.gameObject.GetComponent<PlayerStateManager>()._bombAmmo += newAmmo;
-        AudioSource clip = gameObject.GetComponent<AudioSource>();
-        clip.Play();
+        SoundManager.Playsound(SoundType.AmmoPickUp);
         Destroy(gameObject);
     }
 }
