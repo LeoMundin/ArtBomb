@@ -5271,19 +5271,13 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 775299047}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &803332480 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5943749017964294657, guid: afe70927d117be545a7edadc1acac709,
-    type: 3}
-  m_PrefabInstance: {fileID: 1041915125}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &803332481 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2993002790003650980, guid: afe70927d117be545a7edadc1acac709,
     type: 3}
   m_PrefabInstance: {fileID: 1041915125}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 803332480}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
@@ -5490,6 +5484,12 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &827083774 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2055916909956164934, guid: afe70927d117be545a7edadc1acac709,
+    type: 3}
+  m_PrefabInstance: {fileID: 1041915125}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &849396520
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6280,12 +6280,22 @@ PrefabInstance:
     - target: {fileID: 461635615605195045, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 485543811869083299, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: StateManager
+      value: 
+      objectReference: {fileID: 421051783}
     - target: {fileID: 2055916909956164934, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
       propertyPath: m_Name
       value: Pause
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055916909956164934, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5117671004104871019, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
@@ -6387,10 +6397,15 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5169464284576927416, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: StateManager
+      value: 
+      objectReference: {fileID: 421051783}
     - target: {fileID: 7269204334169313781, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12957,7 +12972,7 @@ PrefabInstance:
         type: 3}
       propertyPath: Pause
       value: 
-      objectReference: {fileID: 803332480}
+      objectReference: {fileID: 827083774}
     - target: {fileID: 5258014277639471782, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: obstaclesParent
