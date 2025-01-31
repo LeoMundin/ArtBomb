@@ -30,11 +30,11 @@ public class PlayerStateManager : MonoBehaviour
 
     [Header("Movement Settings")]
     [Header(" - Waypoint")]
+    public UnityEngine.Color _outTravelRangeColour;
+    public UnityEngine.Color _inTravelRangeColour;
     public GameObject _destinationMarker; [Tooltip("GameObject for the players target destidnation")]
     public LayerMask _nonNavigableLayer; [Tooltip("Mask for any walls or objects that the player does not want to walk on")]
     [Header(" - Path")]
-    public UnityEngine.Color _inTravelRangeColour;
-    public UnityEngine.Color _outTravelRangeColour;
     public LineRenderer _pathLineRenderer;
     public Material _pathMaterial;
     public float _maxTravelRange = 15f;
