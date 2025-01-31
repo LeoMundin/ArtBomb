@@ -92,6 +92,7 @@ public class PlayerDefaceState : PlayerBaseState
     }
     void Reload()
     {
+        SoundManager.Playsound(SoundType.SprayReload);
         pm._sprayUsed = true;
     }
 

@@ -2,19 +2,25 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-
+/// <summary>
+/// This makes all audio to be put here and easy accssess
+/// ONLY ADD AUDIO DOWN
+/// </summary>
 public enum SoundType
 { 
     GunNoAmmo,
     GunFire,
     BombExplode,
+    AmmoPickUp,
+    BulletPop,
+    SprayCan,
+    SprayReload,
     PlayerWalk,
     PlayerDamage,
     RobotWalk,
     RobotAttack,
     Alarm,
     PaintSplat,
-    SprayCan,
     EnvironmentSound,
     SecurityCamOff,
     SecurityCamOn,
