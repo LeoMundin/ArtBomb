@@ -4303,17 +4303,17 @@ PrefabInstance:
     - target: {fileID: 1203417703747699162, guid: 7193d6a5c3e923e40a6f533171a61dd3,
         type: 3}
       propertyPath: spraySpeed
-      value: 1.785
+      value: 0.402
       objectReference: {fileID: 0}
     - target: {fileID: 1203417703747699162, guid: 7193d6a5c3e923e40a6f533171a61dd3,
         type: 3}
       propertyPath: sprayRadius
-      value: 0.69
+      value: 2.45
       objectReference: {fileID: 0}
     - target: {fileID: 1203417703747699162, guid: 7193d6a5c3e923e40a6f533171a61dd3,
         type: 3}
       propertyPath: sprayCluster
-      value: 23.9
+      value: 2.2
       objectReference: {fileID: 0}
     - target: {fileID: 1203417703747699162, guid: 7193d6a5c3e923e40a6f533171a61dd3,
         type: 3}
@@ -4332,8 +4332,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1203417703747699162, guid: 7193d6a5c3e923e40a6f533171a61dd3,
         type: 3}
+      propertyPath: maxParticleSize
+      value: 1.006
+      objectReference: {fileID: 0}
+    - target: {fileID: 1203417703747699162, guid: 7193d6a5c3e923e40a6f533171a61dd3,
+        type: 3}
       propertyPath: particleDensity
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4763580266091168698, guid: 7193d6a5c3e923e40a6f533171a61dd3,
         type: 3}
@@ -4358,7 +4363,7 @@ PrefabInstance:
     - target: {fileID: 4763580266091168698, guid: 7193d6a5c3e923e40a6f533171a61dd3,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.95
+      value: 1.49
       objectReference: {fileID: 0}
     - target: {fileID: 4763580266091168698, guid: 7193d6a5c3e923e40a6f533171a61dd3,
         type: 3}
@@ -9470,6 +9475,7 @@ GameObject:
   - component: {fileID: 1768490338}
   - component: {fileID: 1768490337}
   - component: {fileID: 1768490336}
+  - component: {fileID: 1768490340}
   m_Layer: 14
   m_Name: floor
   m_TagString: Floor
@@ -9598,6 +9604,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1768490334}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1768490340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1768490334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3c5783d02815cf4d8dccc0abe166944, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
 --- !u!1001 &1814535968
 PrefabInstance:
   m_ObjectHideFlags: 0
