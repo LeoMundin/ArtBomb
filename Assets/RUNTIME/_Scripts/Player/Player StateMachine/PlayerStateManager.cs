@@ -52,6 +52,7 @@ public class PlayerStateManager : MonoBehaviour
     public bool _sprayUsed = true;
     public FieldOfView _FovViduals;
     public GameObject _fovGameobeject;
+    public Image _sprayReload;
 
     [Header("Paint Gun Settings")]
     public int _bulletSpeed;
@@ -182,4 +183,5 @@ public class PlayerStateManager : MonoBehaviour
         StartCoroutine(cooldown());
     }
     #endregion
+
 }
