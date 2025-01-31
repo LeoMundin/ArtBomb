@@ -9,6 +9,7 @@ public class Bomb_Smoke : Bomb
     public override void Expload()
     {
         Debug.Log("Instantiate");
+
         var smokeEffect = Instantiate(_smokeEffect, transform.position, Quaternion.identity);
         smokeEffect.transform.parent = this.transform;
 
@@ -18,8 +19,11 @@ public class Bomb_Smoke : Bomb
         SphereCollider interiorBombRadius = this.gameObject.AddComponent<SphereCollider>();
         interiorBombRadius.radius = _smokeRadius/4;
 
-    }
+        AudioSource smokeAudio = GetComponent<AudioSource>();
+        smokeAudio.Play();
 
+    }
+    
 
     void OnDrawGizmosSelected()
     {
