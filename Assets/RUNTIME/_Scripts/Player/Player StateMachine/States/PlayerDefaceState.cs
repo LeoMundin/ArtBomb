@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -23,6 +24,7 @@ public class PlayerDefaceState : PlayerBaseState
     private float sprayDamage;
     private FieldOfView enableSprey;
     private GameObject Fovgameobject;
+    private Image sprayReload;
 
     #endregion
 
@@ -44,6 +46,7 @@ public class PlayerDefaceState : PlayerBaseState
         sprayDamage = pm._sprayDamage;
         enableSprey = pm._FovViduals;
         Fovgameobject = pm._fovGameobeject;
+        sprayReload = pm._sprayReload;
 
         enableSprey.enabled = true;
         Fovgameobject.SetActive(true);
@@ -56,7 +59,13 @@ public class PlayerDefaceState : PlayerBaseState
 
         OnSpray();
 
+        if (pm.input.Player.DefaceReload.WasPressedThisFrame())
+        {
+            sprayReload.fillAmount += 0.5f;
+        }
     }
+
+
 
     public override void ExitState(PlayerStateManager manager)
     {
@@ -68,6 +77,7 @@ public class PlayerDefaceState : PlayerBaseState
 
     void OnSpray()
     {
+        
 
         Vector2 mousePos = pm.input.Player.Cursor.ReadValue<Vector2>();
 
@@ -81,6 +91,7 @@ public class PlayerDefaceState : PlayerBaseState
             if (inputPressed) return;
             pm._sprayUsed = false;
             Health targetHealth = hit.collider.GetComponent<Health>();
+            sprayReload.fillAmount = 0;
             SprayTarget(targetHealth);
  
 
