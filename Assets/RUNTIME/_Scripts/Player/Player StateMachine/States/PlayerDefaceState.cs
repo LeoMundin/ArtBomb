@@ -80,6 +80,7 @@ public class PlayerDefaceState : PlayerBaseState
 
             if (inputPressed) return;
             pm._sprayUsed = false;
+            SoundManager.Playsound(SoundType.SprayCan);
             Health targetHealth = hit.collider.GetComponent<Health>();
             SprayTarget(targetHealth);
  

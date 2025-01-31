@@ -34,7 +34,7 @@ public class PlayerHealth : Health
     public override void TakeDamage(float damage)
     {
         base.TakeDamage(damage);
-
+        SoundManager.Playsound(SoundType.PlayerDamage);
         cc.isShaking = true;
     }
 }
