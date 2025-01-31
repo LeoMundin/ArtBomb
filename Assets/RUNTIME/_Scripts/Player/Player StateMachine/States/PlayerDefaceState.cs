@@ -41,7 +41,7 @@ public class PlayerDefaceState : PlayerBaseState
         // Store references to variables on the state manager 
         // THIS IF FOR READABILITY NOT FUNCTIONALITY
         defaceableLayer = pm._defaceableLayer;
-        sprayEffect = pm._paintParticles;
+        sprayEffect = pm._sprayEffect;
         sprayRadius = pm._sprayRadius;
         sprayDamage = pm._sprayDamage;
         enableSprey = pm._FovViduals;
