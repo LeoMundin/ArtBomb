@@ -12,7 +12,7 @@ public class Health : MonoBehaviour
     public virtual void Awake()
     {
         currentHealth = maxHealth;
-        meshRender = GetComponent<MeshRenderer>();
+        meshRender = GetComponentInChildren<MeshRenderer>();
     }
 
     public virtual void TakeDamage(float damage)
