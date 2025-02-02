@@ -83,6 +83,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Meow_Sculp
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 527bef356397cc345bf0bd4be644cfca,
+        type: 3}
+      propertyPath: m_Layer
+      value: 11
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -90,7 +95,11 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 527bef356397cc345bf0bd4be644cfca,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8199671471677310286}
+      addedObject: {fileID: 1391493743261074283}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 527bef356397cc345bf0bd4be644cfca,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5199064713924545494}
   m_SourcePrefab: {fileID: 100100000, guid: 527bef356397cc345bf0bd4be644cfca, type: 3}
 --- !u!1 &6856986620949522857 stripped
 GameObject:
@@ -98,8 +107,8 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 6046505612529915128}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &8199671471677310286
-BoxCollider:
+--- !u!64 &1391493743261074283
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -116,6 +125,20 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.76521885, y: 1.3440309, z: 0.6991303}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3462736245532672214, guid: 527bef356397cc345bf0bd4be644cfca, type: 3}
+--- !u!114 &5199064713924545494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6856986620949522857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3c5783d02815cf4d8dccc0abe166944, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}

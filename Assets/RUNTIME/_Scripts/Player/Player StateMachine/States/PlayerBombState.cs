@@ -23,7 +23,7 @@ public class PlayerBombState : PlayerBaseState
         pm = manager;
         timer = _timer_cooldown;
         pm._bombAmmoText.enabled = true;
-        pm._bombAmmoText.text = "Ammo: " + pm._bombAmmo.ToString();
+        pm._bombAmmoText.text = pm._bombAmmo.ToString();
     }
 
     public override void UpdateState(PlayerStateManager manager)
@@ -87,7 +87,7 @@ public class PlayerBombState : PlayerBaseState
 
         spawned.GetComponent<Bomb>().Init(pm._ballSpawn.forward * pm._force, false);
         pm._bombAmmo -= 1;
-        pm._bombAmmoText.text = "Ammo: " + pm._bombAmmo.ToString();
+        pm._bombAmmoText.text = pm._bombAmmo.ToString();
         //pm._launchParticles.Play(); TODO
     }
 }

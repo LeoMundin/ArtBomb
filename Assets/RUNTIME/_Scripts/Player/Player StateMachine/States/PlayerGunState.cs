@@ -20,7 +20,7 @@ public class PlayerGunState : PlayerBaseState
         pm._gunLineRenderer.enabled = true;
         pm._shootCooldown = false;
         pm._ammoCountText.enabled = true;
-        pm._ammoCountText.text = "Ammo: " + pm._ammoCount.ToString();
+        pm._ammoCountText.text = pm._ammoCount.ToString();
 
         mask = LayerMask.GetMask("Floor");
     }
@@ -40,7 +40,7 @@ public class PlayerGunState : PlayerBaseState
             pm._shootCooldown = true;
             Shoot();
             SoundManager.Playsound(SoundType.GunFire);
-            pm._ammoCountText.text = "Ammo: " + pm._ammoCount.ToString();
+            pm._ammoCountText.text = pm._ammoCount.ToString();
             pm.EngageCooldown();
         }
         else if (Input.GetMouseButtonDown(0) && pm._ammoCount <= 0)
