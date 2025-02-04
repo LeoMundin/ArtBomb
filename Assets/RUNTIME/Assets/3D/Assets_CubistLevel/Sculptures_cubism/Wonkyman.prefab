@@ -85,6 +85,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
         type: 3}
+      propertyPath: m_Name
+      value: Wonkyman_Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
+        type: 3}
       propertyPath: m_Layer
       value: 11
       objectReference: {fileID: 0}
@@ -109,6 +114,14 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 4629344533139672317}
+    - targetCorrespondingSourceObject: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6926509980833329679}
+    - targetCorrespondingSourceObject: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5030397113834963380}
   m_SourcePrefab: {fileID: 100100000, guid: 2b86a247f7011bc40af9eb0f3933bd10, type: 3}
 --- !u!1 &1217044284940830898 stripped
 GameObject:
@@ -151,6 +164,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+--- !u!114 &6926509980833329679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1217044284940830898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a83007ebe8111841ab1bc46e76969d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 1
+--- !u!114 &5030397113834963380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1217044284940830898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b314ccce0711e194ba5afcd4e3c815b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ScorePopUp: {fileID: 4072255579097652399, guid: 72b8e04c9d521c8458dceb0888100b77,
+    type: 3}
+  _score: 500
 --- !u!1 &4850693046640652868 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2b86a247f7011bc40af9eb0f3933bd10,
