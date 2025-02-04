@@ -564,6 +564,12 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 73852576}
   m_PrefabAsset: {fileID: 0}
+--- !u!120 &90317347 stripped
+LineRenderer:
+  m_CorrespondingSourceObject: {fileID: 4513968193876748614, guid: 11aa171b34a08c34998fb38abb71b91e,
+    type: 3}
+  m_PrefabInstance: {fileID: 5509399858111722104}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &103514196
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2896,7 +2902,7 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 5509399858111722104}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1546187498}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6ba22c5a14d89b642948f0ff6d600abe, type: 3}
@@ -7317,6 +7323,12 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1354792442}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1392091398 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2507724072012105837, guid: 11aa171b34a08c34998fb38abb71b91e,
+    type: 3}
+  m_PrefabInstance: {fileID: 5509399858111722104}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1413673284
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7791,6 +7803,39 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1542481718}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1546187498 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4188435623637210956, guid: 11aa171b34a08c34998fb38abb71b91e,
+    type: 3}
+  m_PrefabInstance: {fileID: 5509399858111722104}
+  m_PrefabAsset: {fileID: 0}
+--- !u!195 &1546187505 stripped
+NavMeshAgent:
+  m_CorrespondingSourceObject: {fileID: 6017881607037631410, guid: 11aa171b34a08c34998fb38abb71b91e,
+    type: 3}
+  m_PrefabInstance: {fileID: 5509399858111722104}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1546187507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1546187498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e731b5320b081f54ba7972e4253cab00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  destinationMarker: {fileID: 1392091398}
+  navAgent: {fileID: 1546187505}
+  pathHeight: 0.2
+  maxTravelRange: 0
+  pathLineRenderer: {fileID: 90317347}
+  pathMaterial: {fileID: 0}
+  nonNavigable:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &1547025459
 GameObject:
   m_ObjectHideFlags: 0
@@ -8425,7 +8470,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 99592d353161616418a8476c84b1bd4c, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 2bc164ac99f3d6e42a08c1cc43963c3c, type: 2}
   m_BuildHeightMesh: 0
 --- !u!64 &1768490337
 MeshCollider:
@@ -11817,6 +11862,11 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 6017881607037631410, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: m_AutoBraking
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6220120763470818982, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: m_Layer
@@ -11901,7 +11951,11 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 1603352828363156915, guid: 11aa171b34a08c34998fb38abb71b91e, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4188435623637210956, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      insertIndex: 3
+      addedObject: {fileID: 1546187507}
   m_SourcePrefab: {fileID: 100100000, guid: 11aa171b34a08c34998fb38abb71b91e, type: 3}
 --- !u!23 &5578638311709173450
 MeshRenderer:
@@ -12246,6 +12300,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1046734541}
     m_Modifications:
+    - target: {fileID: 461635615605195045, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 485543811869083299, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
       propertyPath: StateManager
@@ -12371,6 +12430,11 @@ PrefabInstance:
       propertyPath: StateManager
       value: 
       objectReference: {fileID: 421051783}
+    - target: {fileID: 7269204334169313781, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
