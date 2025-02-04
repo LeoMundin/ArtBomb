@@ -4,6 +4,7 @@ using UnityEngine;
 
 public abstract class InteractBase : MonoBehaviour 
 {
-    public abstract void OnInteract();
+    [HideInInspector] public bool isInteracted;
 
+    public abstract void OnInteract();
 }

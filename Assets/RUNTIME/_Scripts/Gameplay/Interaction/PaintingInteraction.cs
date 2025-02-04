@@ -1,17 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 using UnityEngine.UI;
 
 public class PaintingInteraction : InteractBase
 {
     private GameObject paintingCanvas;
-    private Text interactText;
-    private bool isInteracted;
 
     private void Awake()
     {
-        interactText = GetComponentInChildren<Text>();
         paintingCanvas = this.gameObject.transform.GetChild(0).gameObject;
         isInteracted = false;
     }
@@ -26,6 +24,14 @@ public class PaintingInteraction : InteractBase
         {
             paintingCanvas.SetActive(true);
             isInteracted = true;
+        }
+    }
+
+    public void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape) && paintingCanvas.activeSelf)
+        {
+            StartCoroutine(waitRoutine());
         }
     }
 

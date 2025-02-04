@@ -8,7 +8,8 @@ public class InteractionController : MonoBehaviour
 {
     private LayerMask _mask;
     private Collider LastCollider;
-    public PlayerStateManager _pm;
+    private Canvas paintingDesc;
+    [HideInInspector] public PlayerStateManager _pm;
 
     void Awake()
     {
@@ -30,6 +31,12 @@ public class InteractionController : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.F) && hitColliders[0].gameObject.GetComponent<InteractBase>() != null)
             {
                 hitColliders[0].gameObject.GetComponent<InteractBase>().OnInteract();
+
+                if (hitColliders[0].GetComponentInChildren<Canvas>() != null)
+                {
+                    paintingDesc = hitColliders[0].GetComponentInChildren<Canvas>();
+                    Debug.Log(paintingDesc.gameObject);
+                }
             }
         }
 
@@ -37,6 +44,13 @@ public class InteractionController : MonoBehaviour
         if (hitColliders.Length == 0 && LastCollider != null) 
         {
             LastCollider.GetComponentInChildren<TextMeshPro>().enabled = false;
+
+            if (paintingDesc != null)
+            {
+                InteractBase paintInteract = paintingDesc.gameObject.transform.parent.gameObject.GetComponent<InteractBase>();
+                paintInteract.isInteracted = false;
+                paintingDesc.gameObject.SetActive(false);
+            }
         }
     }
 }
