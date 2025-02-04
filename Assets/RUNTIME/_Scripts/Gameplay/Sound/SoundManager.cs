@@ -14,6 +14,7 @@ public enum SoundType
     AmmoPickUp,
     SprayCan,
     SprayReload,
+    Throw,
     PlayerWalk,
     PlayerDamage,
     RobotWalk,

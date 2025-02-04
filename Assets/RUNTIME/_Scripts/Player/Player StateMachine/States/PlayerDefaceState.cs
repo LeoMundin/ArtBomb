@@ -60,6 +60,7 @@ public class PlayerDefaceState : PlayerBaseState
 
         if (pm.input.Player.DefaceReload.WasPressedThisFrame())
         {
+            SoundManager.Playsound(SoundType.SprayReload);
             sprayReload.fillAmount += 0.25f;
         }
     }
@@ -103,7 +104,6 @@ public class PlayerDefaceState : PlayerBaseState
     }
     void Reload()
     {
-        SoundManager.Playsound(SoundType.SprayReload);
         pm._sprayUsed = true;
     }
 
