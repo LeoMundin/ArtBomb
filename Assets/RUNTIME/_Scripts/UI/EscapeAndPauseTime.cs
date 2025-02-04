@@ -7,6 +7,7 @@ public class EscapeAndPauseTime : MonoBehaviour
 {
     [SerializeField] private float tIME;
     [SerializeField] private GameObject Pause;
+    [SerializeField] private PlayerStateManager Statemanager;
     private bool isPaused;
 
     private void Start()
@@ -18,6 +19,7 @@ public class EscapeAndPauseTime : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape) && !isPaused)
         {
+            Statemanager.enabled = false;
             Pause.SetActive(true);
             isPaused = true;
             Time.timeScale = tIME;
@@ -30,3 +32,4 @@ public class EscapeAndPauseTime : MonoBehaviour
         }
     }
 }
+
