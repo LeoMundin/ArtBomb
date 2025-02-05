@@ -25,7 +25,19 @@ public class Bomb_Smoke : Bomb
         
 
     }
-    
+    public override void OnCollisionEnter(Collision collision)
+    {
+        base.OnCollisionEnter(collision);
+
+        if (collision != null && collision.gameObject.GetComponent<GuardHealth>())
+        {
+            collision.gameObject.GetComponent<GuardHealth>().TakeDamage(1);
+
+            Debug.Log("BombHit");
+        }
+    }
+
+
 
     void OnDrawGizmosSelected()
     {

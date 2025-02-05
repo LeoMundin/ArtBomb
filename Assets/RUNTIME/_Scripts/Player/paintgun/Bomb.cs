@@ -18,9 +18,9 @@ public class Bomb : MonoBehaviour {
         // Destroys the object in delay seconds
         Destroy (gameObject, _delay);
     }
-    public void OnCollisionEnter(Collision col) 
+    public virtual void OnCollisionEnter(Collision collision) 
     {
-        if (col.gameObject.tag == "Floor")
+        if (collision.gameObject.tag == "Floor")
         {
             this.GetComponent<Rigidbody>( ).isKinematic = true;
             Expload();
