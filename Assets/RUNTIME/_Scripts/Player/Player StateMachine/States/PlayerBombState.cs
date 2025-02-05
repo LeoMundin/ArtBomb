@@ -1,7 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Android.Gradle.Manifest;
 using UnityEngine;
 using UnityEngine.AI;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
+using UnityEngine.UIElements;
 
 public class PlayerBombState : PlayerBaseState
 {
@@ -12,6 +15,9 @@ public class PlayerBombState : PlayerBaseState
     private bool onCooldown = false;
     [SerializeField] private float _timer_cooldown = 1f;
     private float timer = 0f;
+
+
+    private float shotDistance;
 
     #endregion
 
@@ -28,6 +34,53 @@ public class PlayerBombState : PlayerBaseState
 
     public override void UpdateState(PlayerStateManager manager)
     {
+
+
+
+
+        RaycastHit hit;
+        Vector3 mousePos = pm.input.Player.Cursor.ReadValue<Vector2>();
+        if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePos), out hit, Mathf.Infinity, ~pm._nonNavigableLayer))
+        {
+
+            Vector3 targetPos = new Vector3(hit.point.x, pm._barrelPivot.position.y, hit.point.z);
+
+            // Distance from the ball spawn to the mouse pos
+            shotDistance = Vector3.Distance(pm._barrelPivot.position, targetPos);
+
+        }
+
+        float gravity = 9.8f;
+        double angle;
+
+
+        Debug.Log(shotDistance);
+
+        // Angle calculation.
+        angle = 0.5 * Mathf.Asin((gravity * shotDistance) / Mathf.Pow(pm._force, 2));
+
+
+
+        // Setting barrel angle.
+        pm._barrelPivot.localRotation = Quaternion.Euler((float)angle * Mathf.Rad2Deg * 5, 0, 0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         if (onCooldown == true)
         {
@@ -64,12 +117,16 @@ public class PlayerBombState : PlayerBaseState
 
     private void HandleInput()
     {
-        // Reads aim input and rotates the barel pivot
-        Vector2 aimInput = pm.input.Player.Aim.ReadValue<Vector2>();
-        // flips the axis so up goes up ect
-        Vector2 realInput = new Vector2(aimInput.y, -aimInput.x);
-        pm._barrelPivot.Rotate(-realInput * pm._rotateSpeed * Time.deltaTime);
-        
+
+
+
+
+        //// Reads aim input and rotates the barel pivot
+        //Vector2 aimInput = pm.input.Player.Aim.ReadValue<Vector2>();
+        //// flips the axis so up goes up ect
+        //Vector2 realInput = new Vector2(aimInput.y, -aimInput.x);
+        //pm._barrelPivot.Rotate(-realInput * pm._rotateSpeed * Time.deltaTime);
+
 
         if (pm.input.Player.Fire.WasReleasedThisFrame() && !onCooldown && pm._bombAmmo > 0)
         {
