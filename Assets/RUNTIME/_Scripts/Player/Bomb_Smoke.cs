@@ -15,6 +15,7 @@ public class Bomb_Smoke : Bomb
 
         SphereCollider bombRadius = this.gameObject.AddComponent<SphereCollider>();
         bombRadius.radius = _smokeRadius;
+        bombRadius.isTrigger = true;
 
         SphereCollider interiorBombRadius = this.gameObject.AddComponent<SphereCollider>();
         interiorBombRadius.radius = _smokeRadius/4;
@@ -22,22 +23,19 @@ public class Bomb_Smoke : Bomb
         //AudioSource smokeAudio = GetComponent<AudioSource>();
         //smokeAudio.Play();
         SoundManager.Playsound(SoundType.BombExplode);
-        
-
     }
-    public override void OnCollisionEnter(Collision collision)
+
+    public void OnTriggerEnter(Collider other)
     {
-        base.OnCollisionEnter(collision);
 
-        if (collision != null && collision.gameObject.GetComponent<GuardHealth>())
+       
+        if (other != null && other.gameObject.GetComponent<GuardHealth>())
         {
-            collision.gameObject.GetComponent<GuardHealth>().TakeDamage(1);
-
-            Debug.Log("BombHit");
+            //other.gameObject.GetComponent<GuardHealth>().TakeDamage(1);
+            GuardStateManager gsm = other.gameObject.GetComponentInParent<GuardStateManager>();
+            gsm.SwitchState(gsm.stunState);
         }
     }
-
-
 
     void OnDrawGizmosSelected()
     {
