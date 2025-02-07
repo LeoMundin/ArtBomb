@@ -7,7 +7,6 @@ public class temp_iconManager : MonoBehaviour
 {
 
     public GameObject rattleBorder;
-    public GameObject pathBorder;
     public GameObject fireBorder;
     public GameObject gunBorder;
     public PlayerStateManager stateManager;
@@ -15,34 +14,33 @@ public class temp_iconManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Debug.Log(stateManager.currentState);
+
         switch (stateManager.currentState)
         {
-            case PlayerMoveState:
+            case PlayerIdleState:
                 // code block
-                rattleBorder.SetActive(false);
-                pathBorder.SetActive(true);
                 fireBorder.SetActive(false);
+                rattleBorder.SetActive(false);
                 gunBorder.SetActive(false);
                 break;
             case PlayerDefaceState:
                 // code block
-                rattleBorder.SetActive(true);
-                pathBorder.SetActive(false);
                 fireBorder.SetActive(false);
+                rattleBorder.SetActive(true);
                 gunBorder.SetActive(false);
                 break;
             case PlayerBombState:
                 // code block
                 fireBorder.SetActive(true);
                 rattleBorder.SetActive(false);
-                pathBorder.SetActive(false);
                 gunBorder.SetActive(false);
                 break;
             case PlayerGunState:
                 // code block
                 fireBorder.SetActive(false);
                 rattleBorder.SetActive(false);
-                pathBorder.SetActive(false);
+
                 gunBorder.SetActive(true);
                 break;
         }

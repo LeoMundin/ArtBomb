@@ -29,6 +29,7 @@ public class PlayerBombState : PlayerBaseState
         // Saves a reference to the player state manager
         playerManager = manager;
         cooldownLength = _timer_cooldown;
+        playerManager.projection.line.enabled = true;
         playerManager._bombAmmoText.enabled = true;
         playerManager._bombAmmoText.text = playerManager._bombAmmo.ToString();
 
@@ -56,6 +57,7 @@ public class PlayerBombState : PlayerBaseState
     {
 
         playerManager.projection.line.positionCount = 0;
+        playerManager.projection.line.enabled = false;
         playerManager._bombAmmoText.enabled = false;
 
     }

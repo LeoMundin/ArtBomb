@@ -107,14 +107,14 @@ public class PlayerMovement : MonoBehaviour
     private void OnEnable()
     {
         input.Enable();
-        input.Player.Select.performed += ctx => OnMove();
+        input.Player.Move.performed += ctx => OnMove();
         input.Player.Cursor.performed += ctx => mousePos = ctx.ReadValue<Vector2>();
     }
 
     private void OnDisable()
     {
         input.Disable();
-        input.Player.Select.performed -= ctx => OnMove();
+        input.Player.Move.performed -= ctx => OnMove();
         input.Player.Cursor.performed -= ctx => mousePos = ctx.ReadValue<Vector2>();
     }
 }

@@ -70,7 +70,6 @@ public class PlayerDefaceState : PlayerBaseState
     public override void ExitState(PlayerStateManager manager)
     {
         pm.input.Player.DefaceReload.performed -= ctx => Reload();
-        Debug.Log("Exit State");
         enableSprey.enabled = false;
         Fovgameobject.SetActive(false);
     }

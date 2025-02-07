@@ -35,7 +35,7 @@ public class PlayerGunState : PlayerBaseState
         pm._gunLineRenderer.SetPosition(0, pm._playerTransform.position);
         pm._gunLineRenderer.SetPosition(1, new Vector3(hit.point.x, pm._playerTransform.position.y, hit.point.z));
 
-        if(Input.GetMouseButtonDown(0) && !pm._shootCooldown && pm._ammoCount > 0)
+        if(pm.input.Player.Fire.WasReleasedThisFrame() && !pm._shootCooldown && pm._ammoCount > 0)
         {
             pm._shootCooldown = true;
             Shoot();
@@ -43,7 +43,7 @@ public class PlayerGunState : PlayerBaseState
             pm._ammoCountText.text = pm._ammoCount.ToString();
             pm.EngageCooldown();
         }
-        else if (Input.GetMouseButtonDown(0) && pm._ammoCount <= 0)
+        else if (pm.input.Player.Fire.WasReleasedThisFrame() && pm._ammoCount <= 0)
         {
             SoundManager.Playsound(SoundType.GunNoAmmo);
         }
