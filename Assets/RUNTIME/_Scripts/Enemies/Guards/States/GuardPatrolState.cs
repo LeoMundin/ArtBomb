@@ -83,6 +83,7 @@ public class GuardPatrolState : GuardBaseState
             manager._splineAnimator.enabled = true;
             manager._splineAnimator.MaxSpeed = manager._navAgent.speed / 2;
             manager._splineAnimator.Play();
+            SoundManager.Playsound(SoundType.RobotWalk);
 
             manager._hasLeftPatrol = false;
 

@@ -12,9 +12,9 @@ public enum SoundType
     GunFire,
     BombExplode,
     AmmoPickUp,
-    BulletPop,
     SprayCan,
     SprayReload,
+    Throw,
     PlayerWalk,
     PlayerDamage,
     RobotWalk,
@@ -49,7 +49,7 @@ public class SoundManager : MonoBehaviour
 
     public static void Playsound(SoundType sound, float volume = 1) 
     {
-        //instance.audioSource.PlayOneShot(instance.soundList[(int)sound], volume);
+        instance.audioSource.PlayOneShot(instance.soundList[(int)sound], volume);
     }
 }
 

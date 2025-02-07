@@ -321,6 +321,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 2016326713}
+    - targetCorrespondingSourceObject: {fileID: 5839072526724262010, guid: 0caceb549652eda4399c7661c4570412,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 0caceb549652eda4399c7661c4570412, type: 3}
 --- !u!1 &600985962
 GameObject:
@@ -760,26 +764,14 @@ GameObject:
   - component: {fileID: 1381260430}
   - component: {fileID: 1381260429}
   - component: {fileID: 1381260428}
-  - component: {fileID: 1381260427}
+  - component: {fileID: 1381260431}
   m_Layer: 16
   m_Name: PaintParticleEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &1381260427
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1381260426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8704317af0f37ca44b5edb78e1fd1c5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_IsActive: 1
 --- !u!199 &1381260428
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -5594,6 +5586,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1381260431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1381260426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c629620f868055f4dbcce67d9a29ffc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  splatDecal: {fileID: 7652395237249748863, guid: e40420a9a2c013b4d95656c329be88b6,
+    type: 3}
+  part: {fileID: 0}
 --- !u!1001 &2012003173
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5906,6 +5913,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: PaintParticle
+      objectReference: {fileID: 0}
+    - target: {fileID: 6198825858448438812, guid: 7193d6a5c3e923e40a6f533171a61dd3,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

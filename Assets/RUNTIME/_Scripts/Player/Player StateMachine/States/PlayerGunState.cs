@@ -56,7 +56,7 @@ public class PlayerGunState : PlayerBaseState
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
         rb.AddForce(pm._bulletSpawn.forward * pm._bulletSpeed, ForceMode.Impulse);
         pm._ammoCount -= 1;
-        SoundManager.Playsound(SoundType.BulletPop);
+        SoundManager.Playsound(SoundType.GunFire);
     }
 
     public override void ExitState(PlayerStateManager manager)

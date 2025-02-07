@@ -75,6 +75,7 @@ public class PlayerBombState : PlayerBaseState
         {
             onCooldown = true;
             OnFire();
+            SoundManager.Playsound(SoundType.Throw);
         }
 
     }
