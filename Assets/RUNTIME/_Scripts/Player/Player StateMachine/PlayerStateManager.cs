@@ -66,6 +66,7 @@ public class PlayerStateManager : MonoBehaviour
 
     [Header("Interaction Settings")]
     public float _interactRange;
+
     #region States
 
     private List<PlayerBaseState> stateList;
@@ -74,7 +75,7 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerBaseState currentState;
 
     [HideInInspector] public PlayerDefaceState defaceState = new PlayerDefaceState();
-    [HideInInspector] public PlayerMoveState moveState = new PlayerMoveState();
+    //[HideInInspector] public PlayerMoveState moveState = new PlayerMoveState();
     [HideInInspector] public PlayerBombState bombState = new PlayerBombState();
     [HideInInspector] public PlayerIdleState idleState = new PlayerIdleState();
     [HideInInspector] public PlayerGunState gunState = new PlayerGunState();
@@ -87,7 +88,7 @@ public class PlayerStateManager : MonoBehaviour
     {
 
         // Sets intital state to movement
-        currentState = moveState;
+        currentState = idleState;
 
         input = new PlayerInput();
 
@@ -97,7 +98,7 @@ public class PlayerStateManager : MonoBehaviour
 
 
 
-        stateList = new List<PlayerBaseState>() {  moveState, defaceState, bombState, gunState };
+        stateList = new List<PlayerBaseState>() {  defaceState, bombState, gunState };
 
 
     }
@@ -156,7 +157,7 @@ public class PlayerStateManager : MonoBehaviour
         input.Abilities.PaintBomb.performed += ctx => SwitchState(bombState);
         input.Abilities.Deface.performed += ctx => SwitchState(defaceState);
         input.Abilities.PaintGun.performed += ctx => SwitchState(gunState);
-        input.Abilities.Move.performed += ctx => SwitchState(moveState);
+        //input.Abilities.Move.performed += ctx => SwitchState(moveState);
     }
 
     private void OnDisable()
@@ -165,7 +166,7 @@ public class PlayerStateManager : MonoBehaviour
         input.Abilities.PaintBomb.performed -= ctx => SwitchState(bombState);
         input.Abilities.Deface.performed -= ctx => SwitchState(defaceState);
         input.Abilities.PaintGun.performed -= ctx => SwitchState(gunState);
-        input.Abilities.Move.performed -= ctx => SwitchState(moveState);
+        //input.Abilities.Move.performed -= ctx => SwitchState(moveState);
     }
 
     #endregion
