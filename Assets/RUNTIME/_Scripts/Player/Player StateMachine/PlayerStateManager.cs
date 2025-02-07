@@ -47,7 +47,6 @@ public class PlayerStateManager : MonoBehaviour
     public float _coolDownTime = 3f;
     public float _sprayDamage = 1f;
     public int _sprayCount;
-    public Text _sprayText;
     public bool _sprayUsed = true;
     public FieldOfView _FovViduals;
     public GameObject _fovGameobeject;
