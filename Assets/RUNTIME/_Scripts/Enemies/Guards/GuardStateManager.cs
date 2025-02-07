@@ -14,6 +14,7 @@ public class GuardStateManager : MonoBehaviour
     #region Variables 
 
     private FieldOfView fieldOfView;
+    //private bool wasStunned;
     public NavMeshAgent _navAgent;
     public bool _targetSpotted;
     public string _targetTag;
@@ -35,6 +36,7 @@ public class GuardStateManager : MonoBehaviour
 
     [Header("Attack State")]
     public float _chaseRange = 3f;
+
 
     #region States
 
@@ -92,7 +94,25 @@ public class GuardStateManager : MonoBehaviour
 
         currentState.ExitState(this);
         currentState = state;
+        
+        //if (state == stunState && !wasStunned)
+        //{
+        //    wasStunned = true;
+        //    currentState.EnterState(this);
+        //    StartCoroutine(stunInputStopper());
+        //}
+        //else if (state != stunState)
+        //{
+        //    currentState.EnterState(this);
+        //}
         currentState.EnterState(this);
     }
 
+    //IEnumerator stunInputStopper()
+    //{
+        
+    //    yield return new WaitForSeconds(5f);
+    //    wasStunned = false;
+    //    Debug.Log(wasStunned);
+    //}
 }

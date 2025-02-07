@@ -10,7 +10,7 @@ public class PlayerBombState : PlayerBaseState
 
     private PlayerStateManager pm;
     private bool onCooldown = false;
-    [SerializeField] private float _timer_cooldown = 1f;
+    [SerializeField] private float _timer_cooldown = 4f;
     private float timer = 0f;
 
     #endregion
