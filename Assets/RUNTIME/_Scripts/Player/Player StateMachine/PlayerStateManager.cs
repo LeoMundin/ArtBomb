@@ -42,7 +42,7 @@ public class PlayerStateManager : MonoBehaviour
 
     [Header("Defacing settings")]
     public LayerMask _defaceableLayer;
-    public PaintSpray _sprayEffect;
+    public ParticleSystem _sprayEffect;
     public float _sprayRadius;
     public float _coolDownTime = 3f;
     public float _sprayDamage = 1f;

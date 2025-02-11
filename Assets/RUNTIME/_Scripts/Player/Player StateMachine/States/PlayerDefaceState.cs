@@ -17,20 +17,20 @@ public class PlayerDefaceState : PlayerBaseState
 
     [Header("Defacing settings")]
     private LayerMask defaceableLayer;
-    private PaintSpray sprayEffect;
+    private ParticleSystem sprayEffect;
     private float sprayRadius;
     private float coolDownTime = 2f;
     private float sprayDamage;
-    private FieldOfView enableSprey;
+    private FieldOfView enableSpray;
     private GameObject Fovgameobject;
     private Image sprayReload;
 
     #endregion
 
     /// <summary>
-    /// Hugh is commenting This is the enterance state
+    /// Hugh is commenting This is the enterance state.
+    /// Minimal but valid comments - Leo (Lord and master of the code base)
     /// </summary>
-    /// <param name="manager"></param>
     public override void EnterState(PlayerStateManager manager)
     {
         pm = manager;
@@ -43,11 +43,11 @@ public class PlayerDefaceState : PlayerBaseState
         sprayEffect = pm._sprayEffect;
         sprayRadius = pm._sprayRadius;
         sprayDamage = pm._sprayDamage;
-        enableSprey = pm._FovViduals;
+        enableSpray = pm._FovViduals;
         Fovgameobject = pm._fovGameobeject;
         sprayReload = pm._sprayReload;
 
-        enableSprey.enabled = true;
+        enableSpray.enabled = true;
         Fovgameobject.SetActive(true);
 
 
@@ -70,7 +70,7 @@ public class PlayerDefaceState : PlayerBaseState
     public override void ExitState(PlayerStateManager manager)
     {
         pm.input.Player.DefaceReload.performed -= ctx => Reload();
-        enableSprey.enabled = false;
+        enableSpray.enabled = false;
         Fovgameobject.SetActive(false);
     }
 
@@ -110,7 +110,7 @@ public class PlayerDefaceState : PlayerBaseState
 
     private void SprayTarget(Health targetHealth)
     {
-
+        Debug.Log("playing");
         // Launches spray particle
         sprayEffect.Play();
         // Deals damage to target
@@ -126,7 +126,7 @@ public class PlayerDefaceState : PlayerBaseState
         inputPressed = true;
 
         yield return new WaitForSeconds(coolDownTime);
-        sprayEffect.Stop();
+        //sprayEffect.Stop();
 
         inputPressed = false;
     }

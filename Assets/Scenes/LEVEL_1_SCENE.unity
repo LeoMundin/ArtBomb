@@ -5911,6 +5911,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
+      propertyPath: _sprayEffect
+      value: 
+      objectReference: {fileID: 1255764469}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
       propertyPath: _sprayReload
       value: 
       objectReference: {fileID: 1637988036}
@@ -5924,6 +5929,11 @@ PrefabInstance:
       propertyPath: _ammoCountText
       value: 
       objectReference: {fileID: 859894357}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _launchParticles
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 4587155045541800945, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: Pause
@@ -6009,7 +6019,13 @@ PrefabInstance:
     - {fileID: 3286144079453884007, guid: 11aa171b34a08c34998fb38abb71b91e, type: 3}
     m_RemovedGameObjects:
     - {fileID: 6782903481873892588, guid: 11aa171b34a08c34998fb38abb71b91e, type: 3}
+    - {fileID: 6356130969720835080, guid: 11aa171b34a08c34998fb38abb71b91e, type: 3}
+    - {fileID: 5087332096592042341, guid: 11aa171b34a08c34998fb38abb71b91e, type: 3}
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6801776737674845369, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1255764466}
     - targetCorrespondingSourceObject: {fileID: 259066544519587506, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       insertIndex: 0
@@ -7681,6 +7697,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+  paintedMaterial: {fileID: 0}
+  originalTexture: {fileID: 0}
+  targetRenderer: {fileID: 0}
+  paintBuffer: {fileID: 0}
+  tempPaintBuffer: {fileID: 0}
 --- !u!64 &810949496
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7981,7 +8002,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 912309654}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2d8418b0b9634b1892b0268dd9c2743, type: 3}
   m_Name: 
@@ -8629,6 +8650,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+  paintedMaterial: {fileID: 0}
+  originalTexture: {fileID: 0}
+  targetRenderer: {fileID: 0}
+  paintBuffer: {fileID: 0}
+  tempPaintBuffer: {fileID: 0}
 --- !u!64 &989923968
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -9966,6 +9992,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+  paintedMaterial: {fileID: 0}
+  originalTexture: {fileID: 0}
+  targetRenderer: {fileID: 0}
+  paintBuffer: {fileID: 0}
+  tempPaintBuffer: {fileID: 0}
 --- !u!64 &1224010928
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10037,6 +10068,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1255764466 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+    type: 3}
+  m_PrefabInstance: {fileID: 1962115907}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &1255764469 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 590730601138240516, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+    type: 3}
+  m_PrefabInstance: {fileID: 1962115907}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1271435468 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1782257783623568592, guid: 02665655c657a284ca27e714d0d74c71,
@@ -11170,6 +11213,12 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6677032464019649566, guid: f573cc49e13b9aa468e3340245d4f204,
     type: 3}
   m_PrefabInstance: {fileID: 3036110912818197445}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1482257008 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6801776737674845369, guid: 11aa171b34a08c34998fb38abb71b91e,
+    type: 3}
+  m_PrefabInstance: {fileID: 556514087}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1499406845 stripped
 Transform:
@@ -12349,6 +12398,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+  paintedMaterial: {fileID: 0}
+  originalTexture: {fileID: 0}
+  targetRenderer: {fileID: 0}
+  paintBuffer: {fileID: 0}
+  tempPaintBuffer: {fileID: 0}
 --- !u!64 &1699782259
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -12390,6 +12444,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+  paintedMaterial: {fileID: 0}
+  originalTexture: {fileID: 0}
+  targetRenderer: {fileID: 0}
+  paintBuffer: {fileID: 0}
+  tempPaintBuffer: {fileID: 0}
 --- !u!64 &1728044489
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -14577,6 +14636,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+  paintedMaterial: {fileID: 0}
+  originalTexture: {fileID: 0}
+  targetRenderer: {fileID: 0}
+  paintBuffer: {fileID: 0}
+  tempPaintBuffer: {fileID: 0}
 --- !u!64 &1929189569
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -14994,6 +15058,89 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1959402830}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1962115907
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1482257008}
+    m_Modifications:
+    - target: {fileID: 590730601138240516, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 590730601138240516, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: lengthInSec
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 590730601138240516, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 967472291893856167, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_Name
+      value: Paint Particle
+      objectReference: {fileID: 0}
+    - target: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.4900001
+      objectReference: {fileID: 0}
+    - target: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.46000016
+      objectReference: {fileID: 0}
+    - target: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5ec8882f0db9fd44eaa8492fce05d3cf, type: 3}
 --- !u!1001 &1990685608
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15897,6 +16044,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+  paintedMaterial: {fileID: 0}
+  originalTexture: {fileID: 0}
+  targetRenderer: {fileID: 0}
+  paintBuffer: {fileID: 0}
+  tempPaintBuffer: {fileID: 0}
 --- !u!64 &2101336051
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -16452,6 +16604,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+  paintedMaterial: {fileID: 0}
+  originalTexture: {fileID: 0}
+  targetRenderer: {fileID: 0}
+  paintBuffer: {fileID: 0}
+  tempPaintBuffer: {fileID: 0}
 --- !u!64 &3036110912818197454
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -18582,6 +18739,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+  paintedMaterial: {fileID: 0}
+  originalTexture: {fileID: 0}
+  targetRenderer: {fileID: 0}
+  paintBuffer: {fileID: 0}
+  tempPaintBuffer: {fileID: 0}
 --- !u!64 &5838961732326678310
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -18704,6 +18866,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+  paintedMaterial: {fileID: 0}
+  originalTexture: {fileID: 0}
+  targetRenderer: {fileID: 0}
+  paintBuffer: {fileID: 0}
+  tempPaintBuffer: {fileID: 0}
 --- !u!64 &5873600892562477075
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -18975,6 +19142,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   paintShader: {fileID: 4800000, guid: 08ebbd06327955145a7f29a8f43e218d, type: 3}
+  paintedMaterial: {fileID: 0}
+  originalTexture: {fileID: 0}
+  targetRenderer: {fileID: 0}
+  paintBuffer: {fileID: 0}
+  tempPaintBuffer: {fileID: 0}
 --- !u!64 &6806184627821303486
 MeshCollider:
   m_ObjectHideFlags: 0
