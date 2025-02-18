@@ -55,7 +55,7 @@ public class FieldOfView : MonoBehaviour
         playerRef = PlayerSingleton.Instance.playerObj;
 
         // Start the field of view routine
-        StartCoroutine(FOVRoutine());
+        //StartCoroutine(FOVRoutine());
     }
 
     private void LateUpdate()
@@ -63,18 +63,21 @@ public class FieldOfView : MonoBehaviour
         // Draw the FOV after all other updates (e.g., rotations and physics)
         DrawFOV();
     }
-
-    // Coroutine that checks for the player's visibility at regular intervals
-    private IEnumerator FOVRoutine()
+    private void FixedUpdate()
     {
-        WaitForSeconds wait = new WaitForSeconds(0.2f); // Wait time between checks
-
-        while (true)
-        {
-            yield return wait;
-            FieldOfViewCheck();
-        }
+        FieldOfViewCheck();
     }
+    // Coroutine that checks for the player's visibility at regular intervals
+    //private IEnumerator FOVRoutine()
+    //{
+    //    WaitForSeconds wait = new WaitForSeconds(0.2f); // Wait time between checks
+
+    //    while (true)
+    //    {
+    //        yield return wait;
+    //        FieldOfViewCheck();
+    //    }
+    //}
 
     /// <summary>
     /// Detects if the player is in the field of view and calculates the distance to the player.

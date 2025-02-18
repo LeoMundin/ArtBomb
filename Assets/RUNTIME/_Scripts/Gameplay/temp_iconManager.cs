@@ -14,7 +14,6 @@ public class temp_iconManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log(stateManager.currentState);
 
         switch (stateManager.currentState)
         {

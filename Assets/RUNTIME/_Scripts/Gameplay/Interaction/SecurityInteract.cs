@@ -6,18 +6,19 @@ public class SecurityInteract : InteractBase
 {
     private GameObject[] cameraList;
     private GameObject[] motionList;
-    [Range(0,15)]
-    [SerializeField] public float seconds;
+    [Range(0,30)]
+    [SerializeField] private float seconds = 15f;
 
     private void Awake()
     {
         cameraList = GameObject.FindGameObjectsWithTag("SecurityCam");
         motionList = GameObject.FindGameObjectsWithTag("MotionSensor");
-        StartCoroutine(timer());
     }
 
     public override void OnInteract()
     {
+        GetComponent<MeshCollider>().enabled = false;
+
         foreach (GameObject cam in cameraList)
         {
             cam.transform.Find("FOV Visualization").gameObject.SetActive(false);
@@ -29,12 +30,12 @@ public class SecurityInteract : InteractBase
         {
             motion.SetActive(false);
         }
-        //Destroy(this);
         
     }
     IEnumerator timer() 
     {
         yield return new WaitForSeconds(seconds);
+        Debug.Log(seconds);
         foreach (GameObject cam in cameraList)
         {
             cam.transform.Find("FOV Visualization").gameObject.SetActive(true);
@@ -42,8 +43,9 @@ public class SecurityInteract : InteractBase
         }
         foreach (GameObject motion in motionList)
         {
-            motion.SetActive(false);
+            motion.SetActive(true);
         }
+        GetComponent<MeshCollider>().enabled = true;
         Debug.Log("on");
     }
  
