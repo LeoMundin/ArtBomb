@@ -2,6 +2,7 @@ using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Assertions.Must;
 using UnityEngine.UI;
 
 public class CameraController : MonoBehaviour
@@ -64,6 +65,7 @@ public class CameraController : MonoBehaviour
         {
             StartCoroutine(shakeRoutine());
         }
+        
     }
 
     IEnumerator shakeRoutine()
@@ -81,7 +83,6 @@ public class CameraController : MonoBehaviour
     {
         input.Enable();
         input.Camera.Look.performed += ctx => movementInput = ctx.ReadValue<Vector2>();
-        input.Camera.LookMouse.performed += ctx => movementInput = ctx.ReadValue<Vector2>();
     }
 
 
@@ -89,7 +90,6 @@ public class CameraController : MonoBehaviour
     {
         input.Disable();
         input.Camera.Look.performed -= ctx => movementInput = ctx.ReadValue<Vector2>();
-        input.Camera.LookMouse.performed -= ctx => movementInput = ctx.ReadValue<Vector2>();
     }
 
     #endregion
