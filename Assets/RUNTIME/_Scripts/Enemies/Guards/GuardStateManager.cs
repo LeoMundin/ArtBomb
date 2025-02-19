@@ -7,13 +7,13 @@ using UnityEngine.Windows;
 
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(SplineAnimate))]
-[RequireComponent(typeof(FieldOfView))]
+[RequireComponent(typeof(FOVDetection))]
 public class GuardStateManager : MonoBehaviour
 {
 
     #region Variables 
 
-    private FieldOfView fieldOfView;
+    private FOVDetection fieldOfView;
     //private bool wasStunned;
     public NavMeshAgent _navAgent;
     public bool _targetSpotted;
@@ -62,7 +62,7 @@ public class GuardStateManager : MonoBehaviour
         // Instantiate Variables
         _navAgent = GetComponent<NavMeshAgent>();
         _splineAnimator = GetComponent<SplineAnimate>();
-        fieldOfView = GetComponent<FieldOfView>();
+        fieldOfView = GetComponent<FOVDetection>();
 
     }
 
@@ -75,8 +75,8 @@ public class GuardStateManager : MonoBehaviour
     private void Update()
     {
 
-        _targetSpotted = fieldOfView.targetSpotted;
-        _targetTag = fieldOfView.targetTag;
+        //_targetSpotted = fieldOfView.targetSpotted;
+        //_targetTag = fieldOfView.targetTag;
 
         // Every frame, pass context to the current state from this state manager
         currentState.UpdateState(this);

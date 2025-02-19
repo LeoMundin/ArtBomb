@@ -21,7 +21,7 @@ public class PlayerDefaceState : PlayerBaseState
     private float sprayRadius;
     private float coolDownTime = 2f;
     private float sprayDamage;
-    private FieldOfView enableSpray;
+    private FOVDetection enableSpray;
     private GameObject Fovgameobject;
     private Image sprayReload;
 

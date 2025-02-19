@@ -48,7 +48,7 @@ public class PlayerStateManager : MonoBehaviour
     public float _sprayDamage = 1f;
     public int _sprayCount;
     public bool _sprayUsed = true;
-    public FieldOfView _FovViduals;
+    public FOVDetection _FovViduals;
     public GameObject _fovGameobeject;
     public Image _sprayReload;
 

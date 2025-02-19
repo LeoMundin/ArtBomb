@@ -22,7 +22,7 @@ public class SecurityInteract : InteractBase
         foreach (GameObject cam in cameraList)
         {
             cam.transform.Find("FOV Visualization").gameObject.SetActive(false);
-            cam.GetComponent<FieldOfView>().enabled=false;
+            cam.GetComponent<FOVDetection>().enabled=false;
             StartCoroutine(timer());
             Debug.Log("off");
         }
@@ -39,7 +39,7 @@ public class SecurityInteract : InteractBase
         foreach (GameObject cam in cameraList)
         {
             cam.transform.Find("FOV Visualization").gameObject.SetActive(true);
-            cam.GetComponent<FieldOfView>().enabled = true;
+            cam.GetComponent<FOVDetection>().enabled = true;
         }
         foreach (GameObject motion in motionList)
         {
