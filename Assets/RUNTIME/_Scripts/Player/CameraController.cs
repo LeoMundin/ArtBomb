@@ -54,7 +54,7 @@ public class CameraController : MonoBehaviour
 
         // Rotate around the player on input.
         transform.RotateAround(transform.position, Vector3.up, _rotateSpeed * movementInput.x );
-
+        Debug.Log(movementInput);
         FOV = Camera.main.fieldOfView;
         FOV += (input.Camera.Zoom.ReadValue<Vector2>().y * sensitivity) * -1;
         FOV = Mathf.Clamp(FOV, minFOV, maxFOV);
@@ -81,12 +81,15 @@ public class CameraController : MonoBehaviour
     {
         input.Enable();
         input.Camera.Look.performed += ctx => movementInput = ctx.ReadValue<Vector2>();
+        input.Camera.LookMouse.performed += ctx => movementInput = ctx.ReadValue<Vector2>();
     }
+
 
     private void OnDisable()
     {
         input.Disable();
         input.Camera.Look.performed -= ctx => movementInput = ctx.ReadValue<Vector2>();
+        input.Camera.LookMouse.performed -= ctx => movementInput = ctx.ReadValue<Vector2>();
     }
 
     #endregion

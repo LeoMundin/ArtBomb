@@ -15,6 +15,15 @@
                     "initialStateCheck": true
                 },
                 {
+                    "name": "LookMouse",
+                    "type": "Button",
+                    "id": "67a9f9eb-bef1-4004-a0b8-f4edde64a146",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Movement",
                     "type": "PassThrough",
                     "id": "5dff6ce6-0c41-4387-8fa0-61a6bf0a3fd1",
@@ -209,13 +218,24 @@
                     "isPartOfComposite": true
                 },
                 {
+                    "name": "",
+                    "id": "94916919-05da-44b6-8c4e-bad0996460d9",
+                    "path": "<Mouse>/scroll",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Zoom",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
                     "name": "RightMouse",
                     "id": "aa45ad97-dd9a-429d-8f38-eb16b577fa1f",
                     "path": "OneModifier",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Look",
+                    "action": "LookMouse",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
@@ -226,7 +246,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Look",
+                    "action": "LookMouse",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -237,20 +257,9 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Look",
+                    "action": "LookMouse",
                     "isComposite": false,
                     "isPartOfComposite": true
-                },
-                {
-                    "name": "",
-                    "id": "94916919-05da-44b6-8c4e-bad0996460d9",
-                    "path": "<Mouse>/scroll",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Zoom",
-                    "isComposite": false,
-                    "isPartOfComposite": false
                 }
             ]
         },
