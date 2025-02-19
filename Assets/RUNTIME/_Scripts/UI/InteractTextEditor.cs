@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.Android.Gradle.Manifest;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class InteractTextEditor : MonoBehaviour
@@ -18,7 +19,6 @@ public class InteractTextEditor : MonoBehaviour
 
     void Start()
     {
-        intText.text = ("Press " + "F" + " to interact");
-
+        intText.text = ("Press " + pm.input.Player.Interact.GetBindingDisplayString() + " to interact");
     }
 }
