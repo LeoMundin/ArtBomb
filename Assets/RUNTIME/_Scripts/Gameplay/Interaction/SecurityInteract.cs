@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class SecurityInteract : InteractBase
@@ -8,30 +9,53 @@ public class SecurityInteract : InteractBase
     private GameObject[] motionList;
     [Range(0,30)]
     [SerializeField] private float seconds = 15f;
+    [SerializeField] private TextMeshPro timerText;
+    //secondsValue is the value used in the timer
+    private float secondsValue;
 
     private void Awake()
     {
         cameraList = GameObject.FindGameObjectsWithTag("SecurityCam");
         motionList = GameObject.FindGameObjectsWithTag("MotionSensor");
+        timerText = GetComponentsInChildren<TextMeshPro>()[1];
+    }
+
+    private void Update()
+    {
+        //Displays a countdown timer with the value "seconds"
+        if (timerText.enabled == true && secondsValue > 0)
+        {
+            secondsValue -= Time.deltaTime;
+            timerText.text = Mathf.Round(secondsValue).ToString();
+        }
+        else if (timerText.enabled == true)
+        {
+            timerText.enabled = false;
+        }
     }
 
     public override void OnInteract()
     {
+        //Disabling mesh collider prevents repeat interactions
         GetComponent<MeshCollider>().enabled = false;
+        GetComponentInChildren<SpriteRenderer>().enabled = true;
 
+        //Disables all cameras and motion sensors
         foreach (GameObject cam in cameraList)
         {
             cam.transform.Find("FOV Visualization").gameObject.SetActive(false);
-            cam.GetComponent<FieldOfView>().enabled=false;
+            cam.GetComponent<FieldOfView>().enabled = false;
             StartCoroutine(timer());
-            Debug.Log("off");
         }
         foreach (GameObject motion in motionList)
         {
             motion.SetActive(false);
         }
-        
+        secondsValue = seconds;
+        timerText.enabled = true;
     }
+
+    //Waits "seconds" amount of time and then renables all cameras and motion sensors
     IEnumerator timer() 
     {
         yield return new WaitForSeconds(seconds);
@@ -46,7 +70,7 @@ public class SecurityInteract : InteractBase
             motion.SetActive(true);
         }
         GetComponent<MeshCollider>().enabled = true;
-        Debug.Log("on");
+        GetComponentInChildren<SpriteRenderer>().enabled = false;
     }
  
 }
