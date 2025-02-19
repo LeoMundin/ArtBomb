@@ -1507,6 +1507,12 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1729250023}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &237458807 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8632232208312853072, guid: a67415bdb3e42ba4f8f71dd303dfd764,
+    type: 3}
+  m_PrefabInstance: {fileID: 7602203438407653353}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &243600436 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5875812806452735301, guid: 02665655c657a284ca27e714d0d74c71,
@@ -9709,6 +9715,29 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1030374460}
   m_CullTransparentMesh: 1
+--- !u!1 &1035297880 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4801861221571882709, guid: a67415bdb3e42ba4f8f71dd303dfd764,
+    type: 3}
+  m_PrefabInstance: {fileID: 7602203438407653353}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1035297884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1035297880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad837e85570df84d9a2241a5f7313d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coneRadius: 6
+  coneAngle: 90
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!4 &1040382037 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 655687888780745281, guid: 02665655c657a284ca27e714d0d74c71,
@@ -10817,7 +10846,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1192913356
 Transform:
   m_ObjectHideFlags: 0
@@ -15550,24 +15579,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d8c59b4610675d4fac49fe32d510306, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  OnDetected:
-    m_PersistentCalls:
-      m_Calls: []
-  viewRadius: 6.06
-  viewAngle: 87
-  playerRef: {fileID: 0}
-  targetMask:
+  fovRenderer: {fileID: 0}
+  targetLayerMask:
     serializedVersion: 2
-    m_Bits: 128
-  obstacleMask:
-    serializedVersion: 2
-    m_Bits: 64
-  targetSpotted: 0
-  targetTag: 
-  meshResolution: 1
-  edgeDstThreshold: 0.5
-  edgeResolveIterations: 4
-  viewMeshFilter: {fileID: 1127452665}
+    m_Bits: 0
 --- !u!195 &1925436958
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -17803,7 +17818,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7333650434881835978}
   - component: {fileID: 3938988134991734158}
-  - component: {fileID: 7454194487743416549}
+  - component: {fileID: 7333650434881835979}
   - component: {fileID: 486035424690076686}
   - component: {fileID: 6318894862231652848}
   m_Layer: 11
@@ -20518,6 +20533,22 @@ Transform:
   - {fileID: 2701452714585797915}
   m_Father: {fileID: 1633611490}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7333650434881835979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2340771331569581414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c741dbde39562d4db3c58b308749964, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fovRenderer: {fileID: 7442304408644057633}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 512
 --- !u!1 &7442304408644057632
 GameObject:
   m_ObjectHideFlags: 0
@@ -20529,6 +20560,7 @@ GameObject:
   - component: {fileID: 360960914061933494}
   - component: {fileID: 3508871944050321051}
   - component: {fileID: 5578638311709173450}
+  - component: {fileID: 7442304408644057633}
   m_Layer: 11
   m_Name: FOV Visualization
   m_TagString: Untagged
@@ -20536,36 +20568,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &7454194487743416549
+--- !u!114 &7442304408644057633
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2340771331569581414}
+  m_GameObject: {fileID: 7442304408644057632}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d8c59b4610675d4fac49fe32d510306, type: 3}
+  m_Script: {fileID: 11500000, guid: 6ad837e85570df84d9a2241a5f7313d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  OnDetected:
-    m_PersistentCalls:
-      m_Calls: []
-  viewRadius: 6.06
-  viewAngle: 87
-  playerRef: {fileID: 0}
-  targetMask:
-    serializedVersion: 2
-    m_Bits: 640
-  obstacleMask:
+  coneRadius: 6
+  coneAngle: 90
+  obstacleLayer:
     serializedVersion: 2
     m_Bits: 64
-  targetSpotted: 0
-  targetTag: 
-  meshResolution: 1
-  edgeDstThreshold: 0.5
-  edgeResolveIterations: 4
-  viewMeshFilter: {fileID: 3508871944050321051}
 --- !u!1001 &7602203438407653353
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20649,14 +20668,23 @@ PrefabInstance:
       propertyPath: m_TagString
       value: SecurityCam
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4213141519052248003, guid: a67415bdb3e42ba4f8f71dd303dfd764, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5898575323757937420, guid: a67415bdb3e42ba4f8f71dd303dfd764,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1729202498}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8632232208312853072, guid: a67415bdb3e42ba4f8f71dd303dfd764,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8285853717807582125}
+    - targetCorrespondingSourceObject: {fileID: 4801861221571882709, guid: a67415bdb3e42ba4f8f71dd303dfd764,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1035297884}
   m_SourcePrefab: {fileID: 100100000, guid: a67415bdb3e42ba4f8f71dd303dfd764, type: 3}
 --- !u!1 &7650273610623504285
 GameObject:
@@ -20748,6 +20776,22 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 7602203438407653353}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8285853717807582125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237458807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72bf001b2e108064b934f366e27bba5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fovRenderer: {fileID: 1035297884}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!4 &8851149187877825604
 Transform:
   m_ObjectHideFlags: 0
