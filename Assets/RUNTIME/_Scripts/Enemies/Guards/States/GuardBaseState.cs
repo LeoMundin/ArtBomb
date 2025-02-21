@@ -4,9 +4,17 @@ using UnityEngine;
 
 public abstract class GuardBaseState
 {
-    public abstract void UpdateState(GuardStateManager manager);
 
-    public abstract void EnterState(GuardStateManager manager);
+    public GuardStateContext Context;
 
-    public abstract void ExitState(GuardStateManager manager);
+    public GuardBaseState(GuardStateContext context)
+    {
+        Context = context;
+    }
+
+    public abstract void UpdateState();
+
+    public abstract void EnterState();
+
+    public abstract void ExitState();
 }

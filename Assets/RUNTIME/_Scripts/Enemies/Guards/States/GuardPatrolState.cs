@@ -17,7 +17,7 @@ public class GuardPatrolState : GuardBaseState
     #endregion
 
 
-    public override void EnterState(GuardStateManager manager) 
+    public override void EnterState() 
     {
 
         
@@ -37,7 +37,7 @@ public class GuardPatrolState : GuardBaseState
 
     }
 
-    public override void UpdateState(GuardStateManager manager)
+    public override void UpdateState()
     {
         manager._splineAnimator.Play();
         Patrol(manager);
@@ -92,7 +92,7 @@ public class GuardPatrolState : GuardBaseState
 
     }
 
-    public override void ExitState(GuardStateManager manager)
+    public override void ExitState()
     {
 
         // Stops spline and saves current position for later
