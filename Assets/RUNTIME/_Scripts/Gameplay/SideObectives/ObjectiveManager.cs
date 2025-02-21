@@ -16,13 +16,22 @@ public class ObjectiveManager : MonoBehaviour
 
     private void Awake()
     {
-        
+        oc = GetComponent<ObjectiveContainer>();
     }
 
     private void Update()
     {
         //Use switch case to run correct objectives
-        oc.VandalAll();
+        switch (objective1)
+        {
+            case 0:
+                objective1 = 1;
+                break;
+
+            case 1:
+                oc.VandalAll();
+                break;
+        }
     }
 
 
