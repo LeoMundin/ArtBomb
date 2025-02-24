@@ -5,16 +5,14 @@ using UnityEngine;
 public abstract class GuardBaseState
 {
 
-    public GuardStateContext Context;
+    protected GuardStateContext context;
 
-    public GuardBaseState(GuardStateContext context)
-    {
-        Context = context;
-    }
+    // Base Constructor
+    public GuardBaseState(GuardStateContext context) => this.context = context;
+ 
+    public abstract void EnterState();
 
     public abstract void UpdateState();
 
-    public abstract void EnterState();
-
-    public abstract void ExitState();
+    public abstract void TransitionState();
 }

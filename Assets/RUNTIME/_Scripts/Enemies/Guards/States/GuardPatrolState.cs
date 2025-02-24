@@ -16,31 +16,35 @@ public class GuardPatrolState : GuardBaseState
 
     #endregion
 
+    // Constructor
+    public GuardPatrolState(GuardStateContext context) : base(context) { }
+
+
 
     public override void EnterState() 
     {
 
         
 
-        if (!manager.hasSpawned)
-        {
+        //if (!manager.hasSpawned)
+        //{
 
-            Debug.Log("Patrol");
+        //    Debug.Log("Patrol");
 
-            manager._splineAnimator.MaxSpeed = manager._navAgent.speed / 2;
+        //    manager._splineAnimator.MaxSpeed = manager._navAgent.speed / 2;
 
-            manager.hasSpawned = true;
+        //    manager.hasSpawned = true;
 
             
 
-        }
+        //}
 
     }
 
     public override void UpdateState()
     {
-        manager._splineAnimator.Play();
-        Patrol(manager);
+        //manager._splineAnimator.Play();
+        //Patrol(manager);
 
     }
 
@@ -48,58 +52,58 @@ public class GuardPatrolState : GuardBaseState
     /// Enemy patrols around an animated spline, returning to their last position if they
     /// enter this state having left patrol, or moving off patrol when a player is detected.
     /// </summary>
-    void Patrol(GuardStateManager manager) 
+    //void Patrol( ) 
+    //{
+
+    //    // If guard has left patrol, moves them back to their last position on patrol before starting patrol spline
+    //    if (manager._hasLeftPatrol)
+    //    {
+
+    //        ReturnToPatrol(manager);
+
+    //    }
+
+    //    if (manager._targetSpotted)
+    //    {
+
+    //        Debug.Log("switching state");
+
+    //        manager.SwitchState(manager.searchState);
+
+    //    }
+
+    //}
+
+    //private void ReturnToPatrol( )
+    //{
+
+    //    manager._navAgent.SetDestination(manager.lastPosOnPatrolPath);
+
+    //    float distanceFromPatrol = (manager.transform.position - manager.lastPosOnPatrolPath).magnitude;
+    //    if (distanceFromPatrol <= minDistanceFromDestination)
+    //    {
+
+    //        // Set spline settings before commencing patrol.
+    //        manager._splineAnimator.enabled = true;
+    //        manager._splineAnimator.MaxSpeed = manager._navAgent.speed / 2;
+    //        manager._splineAnimator.Play();
+    //        SoundManager.Playsound(SoundType.RobotWalk);
+
+    //        manager._hasLeftPatrol = false;
+
+    //        Debug.Log("Reset patrol pos");
+    //    }
+
+    //}
+
+    public override void TransitionState()
     {
 
-        // If guard has left patrol, moves them back to their last position on patrol before starting patrol spline
-        if (manager._hasLeftPatrol)
-        {
-
-            ReturnToPatrol(manager);
-
-        }
-
-        if (manager._targetSpotted)
-        {
-
-            Debug.Log("switching state");
-
-            manager.SwitchState(manager.searchState);
-
-        }
-
-    }
-
-    private void ReturnToPatrol(GuardStateManager manager)
-    {
-
-        manager._navAgent.SetDestination(manager.lastPosOnPatrolPath);
-
-        float distanceFromPatrol = (manager.transform.position - manager.lastPosOnPatrolPath).magnitude;
-        if (distanceFromPatrol <= minDistanceFromDestination)
-        {
-
-            // Set spline settings before commencing patrol.
-            manager._splineAnimator.enabled = true;
-            manager._splineAnimator.MaxSpeed = manager._navAgent.speed / 2;
-            manager._splineAnimator.Play();
-            SoundManager.Playsound(SoundType.RobotWalk);
-
-            manager._hasLeftPatrol = false;
-
-            Debug.Log("Reset patrol pos");
-        }
-
-    }
-
-    public override void ExitState()
-    {
-
-        // Stops spline and saves current position for later
-        manager._hasLeftPatrol = true;
-        manager._splineAnimator.enabled = false;
-        manager.lastPosOnPatrolPath = manager.transform.position;
-        Debug.Log("Exiting Patrol");
+        //// Stops spline and saves current position for later
+        //manager._hasLeftPatrol = true;
+        //manager._splineAnimator.enabled = false;
+        //manager.lastPosOnPatrolPath = manager.transform.position;
+        //Debug.Log("Exiting Patrol");
     }
 
 }

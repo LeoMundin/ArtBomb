@@ -7,70 +7,74 @@ public class GuardAttackState : GuardBaseState
 
     private bool onCooldown;
 
-    public override void EnterState(GuardStateManager manager)
+
+    // Constructor
+    public GuardAttackState(GuardStateContext context) : base(context) { }
+
+    public override void EnterState()
     {
 
-        Debug.Log("Attacking");
+        //Debug.Log("Attacking");
 
-        manager._fovVisualization.SetActive(false);
+        //context._fovVisualization.SetActive(false);
 
     }
 
-    public override void UpdateState(GuardStateManager manager)
+    public override void UpdateState( )
     {
 
-        manager.transform.LookAt(PlayerSingleton.Instance.playerObj.transform.position);
+        //context.transform.LookAt(PlayerSingleton.Instance.playerObj.transform.position);
 
-        // If the player comes close enough to be attacked and can be seen, then the guard will attack.
-        float distanceFromPlayer = Vector3.Distance(manager.transform.position, PlayerSingleton.Instance.transform.position);
+        //// If the player comes close enough to be attacked and can be seen, then the guard will attack.
+        //float distanceFromPlayer = Vector3.Distance(context.transform.position, PlayerSingleton.Instance.transform.position);
 
 
-        if (distanceFromPlayer >= manager._attackRange)
-        {
-            Debug.Log("Searching");
-            manager.SwitchState(manager.searchState);
-        }
+        //if (distanceFromPlayer >= context._attackRange)
+        //{
+        //    Debug.Log("Searching");
+        //    context.SwitchState(context.searchState);
+        //}
 
 
         
-        if (distanceFromPlayer <= manager._attackRange && manager._targetSpotted && manager._targetTag == "Player")
-        {
-            Debug.DrawLine(manager.transform.position, PlayerSingleton.Instance.transform.position,Color.red);
-            //Attack
-            Attack(manager);
-        }
+        //if (distanceFromPlayer <= manager._attackRange && manager._targetSpotted && manager._targetTag == "Player")
+        //{
+        //    Debug.DrawLine(manager.transform.position, PlayerSingleton.Instance.transform.position,Color.red);
+        //    //Attack
+        //    Attack(manager);
+        //}
         
 
 
     }
 
-    private void Attack(GuardStateManager manager)
-    {
+    //private void Attack( )
+    //{
 
-        if (!onCooldown) 
-        {
-            PlayerSingleton.Instance.playerObj.GetComponentInChildren<Health>().TakeDamage(manager._attackDamage);
-            manager.StartCoroutine(Cooldown());
-        }
+    //    if (!onCooldown) 
+    //    {
+    //        PlayerSingleton.Instance.playerObj.GetComponentInChildren<Health>().TakeDamage(manager._attackDamage);
+    //        manager.StartCoroutine(Cooldown());
+    //    }
 
-    }
+    //}
 
 
     /// <summary>
     /// Cooldown inbetween each search area
     /// </summary>
-    IEnumerator Cooldown()
+    //IEnumerator Cooldown()
+    //{
+    //    onCooldown = true;
+
+    //    yield return new WaitForSeconds(1.5f);
+
+    //    onCooldown = false;
+    //}
+
+    public override void TransitionState()
     {
-        onCooldown = true;
-
-        yield return new WaitForSeconds(1.5f);
-
-        onCooldown = false;
-    }
-
-    public override void ExitState(GuardStateManager manager)
-    {
-        manager._fovVisualization.SetActive(true);
+        //manager._fovVisualization.SetActive(true);
     }
 
 }

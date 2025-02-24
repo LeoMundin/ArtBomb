@@ -32,8 +32,8 @@ public class Bomb_Smoke : Bomb
         if (other != null && other.gameObject.GetComponent<GuardHealth>())
         {
             //other.gameObject.GetComponent<GuardHealth>().TakeDamage(1);
-            GuardStateManager gsm = other.gameObject.GetComponentInParent<GuardStateManager>();
-            gsm.SwitchState(gsm.stunState);
+            GuardStateMachine gsm = other.gameObject.GetComponentInParent<GuardStateMachine>();
+            //gsm.SwitchState(gsm.stunState);
         }
     }
 

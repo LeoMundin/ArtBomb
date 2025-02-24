@@ -24,43 +24,46 @@ public class GuardSearchState : GuardBaseState
     #endregion
 
 
-    public override void EnterState(GuardStateManager manager)
+    // Constructor
+    public GuardSearchState(GuardStateContext context) : base(context) { }
+
+    public override void EnterState()
     {
 
-        // alter search target based on tag
-        switch (manager._targetTag)
-        {
-            case "Player":
+        //// alter search target based on tag
+        //switch (manager._targetTag)
+        //{
+        //    case "Player":
 
-                // Save the current pos of the player and set that as the navigation target.
-                searchTargetPos = PlayerSingleton.Instance.playerObj.transform.position;
+        //        // Save the current pos of the player and set that as the navigation target.
+        //        searchTargetPos = PlayerSingleton.Instance.playerObj.transform.position;
                 
-                break;
+        //        break;
 
-        }
+        //}
 
     }
 
 
-    public override void UpdateState(GuardStateManager manager)
+    public override void UpdateState()
     {
 
-        // If the player is spotted, attack
-        OnPlayerFound(manager);
+        //// If the player is spotted, attack
+        //OnPlayerFound(manager);
 
-        if (!onCooldown)
-        {
+        //if (!onCooldown)
+        //{
 
-            InvestigateLocation(manager);
+        //    InvestigateLocation(manager);
 
-            manager.StartCoroutine(Cooldown());
+        //    manager.StartCoroutine(Cooldown());
 
-        }
+        //}
 
     }
 
 
-    public override void ExitState(GuardStateManager manager)
+    public override void TransitionState()
     {
 
     }
@@ -69,17 +72,17 @@ public class GuardSearchState : GuardBaseState
     /// <summary>
     /// When the player is within attack range and can be seen, the guard will attack the player
     /// </summary>
-    private void OnPlayerFound(GuardStateManager manager)
-    {
+    //private void OnPlayerFound()
+    //{
 
-        // If the player comes close enough to be attacked and can be seen, then the guard will attack.
-        float distanceFromPlayer = Vector3.Distance(manager.transform.position, PlayerSingleton.Instance.transform.position);
-        if (distanceFromPlayer <= manager._chaseRange && manager._targetSpotted && manager._targetTag == "Player")
-        {
-            manager.SwitchState(manager.chaseState);
-        }
+    //    // If the player comes close enough to be attacked and can be seen, then the guard will attack.
+    //    float distanceFromPlayer = Vector3.Distance(manager.transform.position, PlayerSingleton.Instance.transform.position);
+    //    if (distanceFromPlayer <= manager._chaseRange && manager._targetSpotted && manager._targetTag == "Player")
+    //    {
+    //        manager.SwitchState(manager.chaseState);
+    //    }
 
-    }
+    //}
 
 
     #region Search Behavior
@@ -88,79 +91,79 @@ public class GuardSearchState : GuardBaseState
     /// <summary>
     /// moves to the search position, then creates a grid for it to search before returning to patrol.
     /// </summary>
-    private void InvestigateLocation(GuardStateManager manager)
-    {
+    //private void InvestigateLocation(GuardStateMachine manager)
+    //{
 
-        // Initial search 
-        if (!searchingArea)
-        {
+    //    // Initial search 
+    //    if (!searchingArea)
+    //    {
 
-            manager._navAgent.SetDestination(searchTargetPos);
+    //        manager._navAgent.SetDestination(searchTargetPos);
 
-            if (Vector3.Distance(manager.transform.position, searchTargetPos) <= minDistanceFromDestination)
-            {
+    //        if (Vector3.Distance(manager.transform.position, searchTargetPos) <= minDistanceFromDestination)
+    //        {
 
-                GenerateSearchArea(manager);
+    //            GenerateSearchArea(manager);
 
-                searchingArea = true;
+    //            searchingArea = true;
 
-            }
+    //        }
 
-        }
-        // Grid search
-        else
-        {
+    //    }
+    //    // Grid search
+    //    else
+    //    {
 
-            // When there are no more search points left, return to patrol
-            if (locationsToSearch.Count == 0)
-            {
-                searchingArea = false;
-                manager.SwitchState(manager.patrolState);
-            }
+    //        // When there are no more search points left, return to patrol
+    //        if (locationsToSearch.Count == 0)
+    //        {
+    //            searchingArea = false;
+    //            manager.SwitchState(manager.patrolState);
+    //        }
 
-            // Move to next search location then remove it once it has been searched
-            manager._navAgent.SetDestination(locationsToSearch.Peek());
-            if (Vector3.Distance(manager.transform.position, locationsToSearch.Peek()) <= minDistanceFromDestination)
-            {
+    //        // Move to next search location then remove it once it has been searched
+    //        manager._navAgent.SetDestination(locationsToSearch.Peek());
+    //        if (Vector3.Distance(manager.transform.position, locationsToSearch.Peek()) <= minDistanceFromDestination)
+    //        {
 
-                locationsToSearch.Dequeue();
+    //            locationsToSearch.Dequeue();
 
-            }
+    //        }
             
-        }
+    //    }
 
-    }
+    //}
 
 
-    /// <summary>
-    /// Adds 4 positions to search to the list of areas to search
-    /// </summary>
-    private void GenerateSearchArea(GuardStateManager manager)
-    {
+    ///// <summary>
+    ///// Adds 4 positions to search to the list of areas to search
+    ///// </summary>
+    //private void GenerateSearchArea(GuardStateMachine manager)
+    //{
          
-        locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(0,0,3), manager));
-        locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(0, 0, -3), manager));
-        locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(3, 0, 0), manager));
-        locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(-3, 0, 0), manager));
+    //    locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(0,0,3), manager));
+    //    locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(0, 0, -3), manager));
+    //    locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(3, 0, 0), manager));
+    //    locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(-3, 0, 0), manager));
 
-    }
+    //}
 
 
-    private Vector3 FindSearchPos(Vector3 direction, GuardStateManager manager)
-    {
+    //private Vector3 FindSearchPos(Vector3 direction, GuardStateMachine manager)
+    //{
 
-        for (int i = 0; i < 30; i++)
-        {
-            NavMeshHit hit;
-            if (NavMesh.SamplePosition(direction, out hit, 1.0f, NavMesh.AllAreas))
-            { 
-                return hit.position;
-            }
-        }
+    //    for (int i = 0; i < 30; i++)
+    //    {
+    //        NavMeshHit hit;
+    //        if (NavMesh.SamplePosition(direction, out hit, 1.0f, NavMesh.AllAreas))
+    //        { 
+    //            return hit.position;
+    //        }
+    //    }
 
-        return Vector3.zero;
+    //    return Vector3.zero;
 
-    }
+    //}
 
 
     #endregion
@@ -169,14 +172,14 @@ public class GuardSearchState : GuardBaseState
     /// <summary>
     /// Cooldown inbetween each search area
     /// </summary>
-    IEnumerator Cooldown()
-    {
-        onCooldown = true;
+    //IEnumerator Cooldown()
+    //{
+    //    onCooldown = true;
 
-        yield return new WaitForSeconds(1.5f);
+    //    yield return new WaitForSeconds(1.5f);
 
-        onCooldown = false;
-    }
+    //    onCooldown = false;
+    //}
 
 
 }

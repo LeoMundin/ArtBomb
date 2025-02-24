@@ -8,6 +8,11 @@ using UnityEngine.Assertions;
 public class GuardStateContext : MonoBehaviour
 {
 
+    [Header("General")]
+    public GuardStateMachine stateMachine;
+
+
+
 
     public FOVDetection fieldOfView;
     //private bool wasStunned;
@@ -35,12 +40,12 @@ public class GuardStateContext : MonoBehaviour
 
     private void Awake()
     {
-        
+        ValidateContext();
     }
 
     private void ValidateContext()
     {
-        Assert.IsNotNull(_fovVisualization);
+        Assert.IsNotNull(stateMachine, string.Format("No State Machine assigned to {0}", this.name));
     }
 
 

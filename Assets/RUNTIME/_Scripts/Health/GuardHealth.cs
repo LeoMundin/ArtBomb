@@ -8,18 +8,18 @@ public class GuardHealth : Health
 
     [SerializeField]private GameObject parent;
     
-    private GuardStateManager guardStateManager;
+    private GuardStateMachine guardStateManager;
 
     private void Start()
     {
-        guardStateManager = parent.GetComponent<GuardStateManager>();
+        guardStateManager = parent.GetComponent<GuardStateMachine>();
     }
 
     public override void TakeDamage(float damage)
     {
         base.TakeDamage(damage);
 
-        guardStateManager.SwitchState(guardStateManager.stunState);
+        //guardStateManager.SwitchState(guardStateManager.stunState);
 
     }
 
