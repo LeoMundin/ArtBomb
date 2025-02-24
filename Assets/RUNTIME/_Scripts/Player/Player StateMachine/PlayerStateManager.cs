@@ -66,6 +66,10 @@ public class PlayerStateManager : MonoBehaviour
     [Header("Interaction Settings")]
     public float _interactRange;
 
+
+    [Header("animations")]
+    [SerializeField] Animator playerAnimator;
+
     #region States
 
     private List<PlayerBaseState> stateList;
