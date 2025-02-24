@@ -11,7 +11,8 @@ public class GuardStateContext : MonoBehaviour
     [Header("General")]
     public GuardStateMachine stateMachine;
 
-
+    [Header("Patroling")]
+    public Vector2[] patrolCheckpoints;
 
 
     public FOVDetection fieldOfView;
