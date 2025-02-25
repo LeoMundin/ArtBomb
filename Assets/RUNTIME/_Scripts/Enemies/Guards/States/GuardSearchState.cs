@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class GuardSearchState : GuardBaseState
 {
@@ -13,59 +15,66 @@ public class GuardSearchState : GuardBaseState
 
     #region Variables
 
-    private Vector3 searchTargetPos;
-
     private bool searchingArea;
-    private bool onCooldown;
+    private Queue<Vector3> searchGrid;
 
-    private float minDistanceFromDestination = 1f;
-
-    private Queue<Vector3> locationsToSearch = new Queue<Vector3>();
+    private const float MIN_DISTANCE_FROM_SEARCH_TARGET = 1.5f;
+    private const float SEARCH_RANGE = 3f;
 
     #endregion
 
 
     public override void EnterState()
     {
-
-        //// alter search target based on tag
-        //switch (manager._targetTag)
-        //{
-        //    case "Player":
-
-        //        // Save the current pos of the player and set that as the navigation target.
-        //        searchTargetPos = PlayerSingleton.Instance.playerObj.transform.position;
-                
-        //        break;
-
-        //}
-
+        // Move to search Target
+        context.navAgent.SetDestination(context.targetSearchPosition);
     }
 
 
     public override void UpdateState()
     {
-
-
-        if (!onCooldown)
+        if (!searchingArea)
         {
+            float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, context.targetSearchPosition);
+            if (distanceFromSearchPosition <= MIN_DISTANCE_FROM_SEARCH_TARGET)
+            {
 
-            InvestigateLocation(manager);
+                searchGrid = GenerateSearchGrid();
 
-            manager.StartCoroutine(Cooldown());
+                searchingArea = true;
+
+            }
+        }
+        else
+        {
+            if (searchGrid.Count > 0)
+            {
+                // increase vision cone
+
+
+
+                // Move to next position in the search grid.
+                context.navAgent.SetDestination(searchGrid.Peek());
+
+                float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, context.targetSearchPosition);
+                if (distanceFromSearchPosition <= MIN_DISTANCE_FROM_SEARCH_TARGET)
+                {
+
+                    locationsToSearch.Dequeue();
+
+                }
+
+            }
 
         }
 
-    }
 
+    }
 
     public override void TransitionState()
     {
-
+        // reset vision cone
     }
-
-
-    #region Search Behavior
 
 
     /// <summary>
@@ -115,51 +124,47 @@ public class GuardSearchState : GuardBaseState
     }
 
 
-    ///// <summary>
-    ///// Adds 4 positions to search to the list of areas to search
-    ///// </summary>
-    //private void GenerateSearchArea(GuardStateMachine manager)
-    //{
+    private Queue<Vector3> GenerateSearchGrid()
+    {
 
-    //    locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(0,0,3), manager));
-    //    locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(0, 0, -3), manager));
-    //    locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(3, 0, 0), manager));
-    //    locationsToSearch.Enqueue(FindSearchPos(manager.transform.position + new Vector3(-3, 0, 0), manager));
+        Vector3 meshPosition = context.meshTransform.position;
 
-    //}
+        // Generate grid corners.
+        Vector3 front = GenerateNearestNavigablePositionFromTarget(meshPosition + new Vector3(0, 0, SEARCH_RANGE));
+        Vector3 back  = GenerateNearestNavigablePositionFromTarget(meshPosition + new Vector3(0, 0, -SEARCH_RANGE));
+        Vector3 left  = GenerateNearestNavigablePositionFromTarget(meshPosition + new Vector3(SEARCH_RANGE, 0, 0));
+        Vector3 right = GenerateNearestNavigablePositionFromTarget(meshPosition + new Vector3(-SEARCH_RANGE, 0, 0));
 
 
-    //private Vector3 FindSearchPos(Vector3 direction, GuardStateMachine manager)
-    //{
+        Queue<Vector3> searchGridQueue = new Queue<Vector3>();
 
-    //    for (int i = 0; i < 30; i++)
-    //    {
-    //        NavMeshHit hit;
-    //        if (NavMesh.SamplePosition(direction, out hit, 1.0f, NavMesh.AllAreas))
-    //        { 
-    //            return hit.position;
-    //        }
-    //    }
+        searchGridQueue.Enqueue(front);
+        searchGridQueue.Enqueue(back);
+        searchGridQueue.Enqueue(left);
+        searchGridQueue.Enqueue(right);
 
-    //    return Vector3.zero;
+        return searchGridQueue;
 
-    //}
+    }
 
 
-    #endregion
+    private Vector3 GenerateNearestNavigablePositionFromTarget(Vector3 targetPosition)
+    {
+
+        for (int i = 0; i < 30; i++)
+        {
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(targetPosition, out hit, 1.0f, NavMesh.AllAreas))
+            {
+                return hit.position;
+            }
+        }
+
+        return Vector3.zero;
+
+    }
 
 
-    /// <summary>
-    /// Cooldown inbetween each search area
-    /// </summary>
-    //IEnumerator Cooldown()
-    //{
-    //    onCooldown = true;
-
-    //    yield return new WaitForSeconds(1.5f);
-
-    //    onCooldown = false;
-    //}
 
 
 }

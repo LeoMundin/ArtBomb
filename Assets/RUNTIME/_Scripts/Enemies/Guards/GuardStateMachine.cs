@@ -32,7 +32,7 @@ public class GuardStateMachine : MonoBehaviour
     private void InstantiateStates()
     {
         States.Add(EGuardStateKey.Patrol, new GuardPatrolState(context));
-        States.Add(EGuardStateKey.Search, new GuardPatrolState(context));
+        States.Add(EGuardStateKey.Search, new GuardSearchState(context));
         States.Add(EGuardStateKey.Attack, new GuardPatrolState(context));
         States.Add(EGuardStateKey.Chase, new GuardPatrolState(context));
         States.Add(EGuardStateKey.Stun, new GuardPatrolState(context));
@@ -48,7 +48,7 @@ public class GuardStateMachine : MonoBehaviour
         InstantiateStates();
 
         Assert.IsNotNull(States[EGuardStateKey.Patrol], string.Format("No Patrol state available for {0}", this.name));
-        currentState = States[EGuardStateKey.Patrol];
+        currentState = States[EGuardStateKey.Search];
 
     }
 

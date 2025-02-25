@@ -13,11 +13,12 @@ public class GuardStateContext : MonoBehaviour
     public NavMeshAgent navAgent;
     public Transform meshTransform;
 
-    [Header("Patroling")]
+    [Header("Patrol")]
     [SerializeField] private PatrolCheckpointCollector patrolCheckpointCollector;
     [HideInInspector] public Queue<Vector3> patrolCheckpoints;
 
-
+    [Header("Search")]
+    public Vector3 targetSearchPosition;
     //public FOVDetection fieldOfView;
     ////private bool wasStunned;
 
