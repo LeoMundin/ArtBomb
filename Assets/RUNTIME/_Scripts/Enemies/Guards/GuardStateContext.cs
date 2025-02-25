@@ -10,34 +10,37 @@ public class GuardStateContext : MonoBehaviour
 
     [Header("General")]
     public GuardStateMachine stateMachine;
+    public NavMeshAgent navAgent;
+    public Transform meshTransform;
 
     [Header("Patroling")]
-    public Vector2[] patrolCheckpoints;
+    [SerializeField] private PatrolCheckpointCollector patrolCheckpointCollector;
+    [HideInInspector] public Queue<Vector3> patrolCheckpoints;
 
 
-    public FOVDetection fieldOfView;
-    //private bool wasStunned;
-    public NavMeshAgent _navAgent;
-    public bool _targetSpotted;
-    public string _targetTag;
-    public bool hasSpawned = false;
+    //public FOVDetection fieldOfView;
+    ////private bool wasStunned;
 
-    //[Header("Search State")]
+    //public bool _targetSpotted;
+    //public string _targetTag;
+    //public bool hasSpawned = false;
 
-    [Header("Patrol State")]
-    public SplineAnimate _splineAnimator;
-    public Vector3 lastPosOnPatrolPath;
-    public bool _hasLeftPatrol;
+    ////[Header("Search State")]
+
+    //[Header("Patrol State")]
+    //public SplineAnimate _splineAnimator;
+    //public Vector3 lastPosOnPatrolPath;
+    //public bool _hasLeftPatrol;
 
 
-    [Header("Attack State")]
-    public float _attackCooldown = 5f;
-    public float _attackRange = 2f;
-    public float _attackDamage = 1f;
-    public GameObject _fovVisualization;
+    //[Header("Attack State")]
+    //public float _attackCooldown = 5f;
+    //public float _attackRange = 2f;
+    //public float _attackDamage = 1f;
+    //public GameObject _fovVisualization;
 
-    [Header("Attack State")]
-    public float _chaseRange = 3f;
+    //[Header("Attack State")]
+    //public float _chaseRange = 3f;
 
     private void Awake()
     {
@@ -46,7 +49,19 @@ public class GuardStateContext : MonoBehaviour
 
     private void ValidateContext()
     {
-        Assert.IsNotNull(stateMachine, string.Format("No State Machine assigned to {0}", this.name));
+
+        #region General
+        Assert.IsNotNull(stateMachine, string.Format("No {0} assigned to {1}", stateMachine, this.name));
+        Assert.IsNotNull(navAgent, string.Format("No {0} assigned to {1}", navAgent, this.name));
+        Assert.IsNotNull(meshTransform, string.Format("No {0} assigned to {1}", meshTransform, this.name));
+        #endregion
+
+
+        #region Patrolling
+        Assert.IsNotNull(patrolCheckpointCollector, string.Format("No {0} assigned to {1}", patrolCheckpointCollector, this.name));
+        patrolCheckpoints = patrolCheckpointCollector.patrolCheckpoints;
+        #endregion
+
     }
 
 
