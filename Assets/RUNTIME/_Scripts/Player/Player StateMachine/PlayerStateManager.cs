@@ -48,7 +48,7 @@ public class PlayerStateManager : MonoBehaviour
     public float _sprayDamage = 1f;
     public int _sprayCount;
     public bool _sprayUsed = true;
-    public FOVDetection _FovViduals;
+    public FOVDetection _FovVisuals;
     public GameObject _fovGameobeject;
     public Image _sprayReload;
 
@@ -68,7 +68,7 @@ public class PlayerStateManager : MonoBehaviour
 
 
     [Header("animations")]
-    [SerializeField] Animator playerAnimator;
+    [SerializeField] public Animator _playerAnimator;
 
     #region States
 
