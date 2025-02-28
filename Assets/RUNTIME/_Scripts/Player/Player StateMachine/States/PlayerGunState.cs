@@ -12,6 +12,7 @@ public class PlayerGunState : PlayerBaseState
     private Ray ray;
     private RaycastHit hit;
     private LayerMask mask;
+    private Animator _animator;
     #endregion
 
     public override void EnterState(PlayerStateManager manager)
@@ -21,6 +22,7 @@ public class PlayerGunState : PlayerBaseState
         pm._shootCooldown = false;
         pm._ammoCountText.enabled = true;
         pm._ammoCountText.text = pm._ammoCount.ToString();
+        _animator = pm._playerAnimator;
 
         mask = LayerMask.GetMask("Floor");
     }
@@ -51,12 +53,14 @@ public class PlayerGunState : PlayerBaseState
 
     private void Shoot()
     {
+        _animator.SetBool("IsShooting", true);
         //Instantiate projectile that travels towards hit.point
         GameObject bullet = GameObject.Instantiate(pm._bulletPrefab, pm._bulletSpawn.position, pm._bulletSpawn.rotation);
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
         rb.AddForce(pm._bulletSpawn.forward * pm._bulletSpeed, ForceMode.Impulse);
         pm._ammoCount -= 1;
         SoundManager.Playsound(SoundType.GunFire);
+        _animator.SetBool("IsStopped", false) ;
     }
 
     public override void ExitState(PlayerStateManager manager)

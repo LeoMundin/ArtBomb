@@ -7,6 +7,7 @@ using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
+    #region veriables
 
     private PlayerInput input;
 
@@ -17,11 +18,15 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LineRenderer pathLineRenderer;
     [SerializeField] private Material pathMaterial;
     [SerializeField] private LayerMask nonNavigable;
+    [SerializeField] Animator playerAnimator;
+    private Vector3 playerdestination;
+
+    
 
     private bool destinationSelected;
     private Vector3 mousePos;
 
-
+    #endregion
     void Awake()
     {
         input = new PlayerInput();
@@ -29,7 +34,15 @@ public class PlayerMovement : MonoBehaviour
         // excludes all layers except the chosen layer
         nonNavigable = ~nonNavigable;
     }
-
+    private void Update()
+    {
+        
+        if (transform.position == playerdestination)
+        {
+            playerAnimator.SetBool("IsWalking", false);
+            playerAnimator.SetBool("IsStopped", true);
+        }
+    }
     // Update is called once per frame
     void LateUpdate()
     {
@@ -55,9 +68,15 @@ public class PlayerMovement : MonoBehaviour
                 destinationSelected = true;
                 destinationMarker.transform.position = hit.point;
                 destinationMarker.SetActive(true);
-
+                playerAnimator.SetBool("IsStopped", false);
+                playerAnimator.SetBool("IsWalking", true);
                 // Move to location.
                 navAgent.SetDestination( hit.point);
+                playerdestination = hit.point;
+                Debug.Log("PLAYER DESTINATION" + playerdestination);
+                Debug.Log(transform.position);
+                //              playerAnimator.SetBool("IsWalking", false );
+                //             playerAnimator.SetBool("IsStopped", true);
 
                 // Enable path line.
                 pathLineRenderer.enabled = true;
@@ -94,10 +113,10 @@ public class PlayerMovement : MonoBehaviour
     IEnumerator MovementCooldown()
     {
         yield return new WaitForSeconds(.5f);
-
         destinationMarker.SetActive(false);
         pathLineRenderer.enabled = false;
         destinationSelected = false;
+        Debug.Log(transform.position);
 
     }
 
