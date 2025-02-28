@@ -24,6 +24,7 @@ public class PlayerDefaceState : PlayerBaseState
     private FOVDetection enableSpray;
     private GameObject Fovgameobject;
     private Image sprayReload;
+    private Animator _animator;
 
     #endregion
 
@@ -46,6 +47,7 @@ public class PlayerDefaceState : PlayerBaseState
         enableSpray = pm._FovVisuals;
         Fovgameobject = pm._fovGameobeject;
         sprayReload = pm._sprayReload;
+        _animator = pm._playerAnimator;
 
         enableSpray.enabled = true;
         Fovgameobject.SetActive(true);
@@ -76,7 +78,6 @@ public class PlayerDefaceState : PlayerBaseState
 
     void OnSpray()
     {
-        
 
         Vector2 mousePos = pm.input.Player.Cursor.ReadValue<Vector2>();
 
@@ -85,8 +86,9 @@ public class PlayerDefaceState : PlayerBaseState
         
         // if the mouse hits a defaceable objct,the player has provided input, adn the object is in range
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer) && (pm._sprayUsed == true))
-        { 
-
+        {
+            _animator.SetBool("IsSprey", true);
+            _animator.SetBool("IsStopped", false);
             if (inputPressed) return;
             pm._sprayUsed = false;
             SoundManager.Playsound(SoundType.SprayCan);

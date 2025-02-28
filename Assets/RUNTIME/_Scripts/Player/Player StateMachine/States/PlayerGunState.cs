@@ -54,13 +54,14 @@ public class PlayerGunState : PlayerBaseState
     private void Shoot()
     {
         _animator.SetBool("IsShooting", true);
+        _animator.SetBool("IsStopped", false);
         //Instantiate projectile that travels towards hit.point
         GameObject bullet = GameObject.Instantiate(pm._bulletPrefab, pm._bulletSpawn.position, pm._bulletSpawn.rotation);
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
         rb.AddForce(pm._bulletSpawn.forward * pm._bulletSpeed, ForceMode.Impulse);
         pm._ammoCount -= 1;
         SoundManager.Playsound(SoundType.GunFire);
-        _animator.SetBool("IsStopped", false) ;
+
     }
 
     public override void ExitState(PlayerStateManager manager)
@@ -68,6 +69,8 @@ public class PlayerGunState : PlayerBaseState
         //Disable line renderer when not in use
         pm._gunLineRenderer.enabled = false;
         pm._ammoCountText.enabled = false;
+        _animator.SetBool("IsStopped", true);
+        _animator.SetBool("IsShooting", false);
     }
 
     
