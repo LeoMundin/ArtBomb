@@ -4152,34 +4152,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522266366}
   m_CullTransparentMesh: 1
---- !u!1 &524969858 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2816401553032539426, guid: ec37668ccf092b5478a54cef231f51d1,
-    type: 3}
-  m_PrefabInstance: {fileID: 6149485145078039964}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &524969860
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 524969858}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
 --- !u!1001 &532927438
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20233,6 +20205,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 753201284206555447, guid: ec37668ccf092b5478a54cef231f51d1,
+        type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 753201284206555447, guid: ec37668ccf092b5478a54cef231f51d1,
+        type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2816401553032539426, guid: ec37668ccf092b5478a54cef231f51d1,
         type: 3}
       propertyPath: m_Name
@@ -20288,22 +20270,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7369687467736898901, guid: ec37668ccf092b5478a54cef231f51d1,
+    - target: {fileID: 5062015937290321898, guid: ec37668ccf092b5478a54cef231f51d1,
         type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 4122935448798328017, guid: ec37668ccf092b5478a54cef231f51d1, type: 3}
-    - {fileID: 4480821211816985928, guid: ec37668ccf092b5478a54cef231f51d1, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2816401553032539426, guid: ec37668ccf092b5478a54cef231f51d1,
+    - targetCorrespondingSourceObject: {fileID: 6394723616893050692, guid: ec37668ccf092b5478a54cef231f51d1,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 524969860}
-    - targetCorrespondingSourceObject: {fileID: 6394723616893050692, guid: ec37668ccf092b5478a54cef231f51d1,
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3078736709471837588, guid: ec37668ccf092b5478a54cef231f51d1,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
