@@ -14,7 +14,7 @@ public class ScoreManager : MonoBehaviour
     {
         // Updates UI
         scoreUI.text = "Estimated Damages: $" + highScore.ToString();
-        
+        //Attempts to gradually change the score text colour as score increases
         float scorePercent = highScore / levelThreshold;
         if (scorePercent > 1)
         {

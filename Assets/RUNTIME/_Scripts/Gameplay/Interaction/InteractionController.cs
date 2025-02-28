@@ -28,7 +28,7 @@ public class InteractionController : MonoBehaviour
             hitColliders[0].GetComponentInChildren<TextMeshPro>().enabled = true;
             LastCollider = hitColliders[0];
 
-            if (Input.GetKeyDown(KeyCode.F) && hitColliders[0].gameObject.GetComponent<InteractBase>() != null)
+            if (_pm.input.Player.Interact.WasPerformedThisFrame() && hitColliders[0].gameObject.GetComponent<InteractBase>() != null)
             {
                 hitColliders[0].gameObject.GetComponent<InteractBase>().OnInteract();
 

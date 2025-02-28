@@ -4,10 +4,16 @@ using UnityEngine;
 
 public class Resume : MonoBehaviour
 {
-   [SerializeField] private PlayerStateManager StateManager;
-   public void ResumeTime()
+   [SerializeField] private PlayerStateManager pm;
+
+    private void Awake()
+    {
+        pm = FindFirstObjectByType<PlayerStateManager>();
+    }
+
+    public void ResumeTime()
     {
         Time.timeScale = 1; //1 = Default time
-        StateManager.enabled = true;
+        pm.enabled = true;
     }
 }
