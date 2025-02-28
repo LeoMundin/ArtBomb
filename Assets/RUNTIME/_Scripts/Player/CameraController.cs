@@ -69,11 +69,11 @@ public class CameraController : MonoBehaviour
 
     IEnumerator shakeRoutine()
     {
-        Vector3 camPos = _mainCameraTransform.position;
-        _mainCameraTransform.position = camPos + Random.insideUnitSphere * shakeIntensity;
+        Vector3 camPos = _mainCameraTransform.localPosition;
+        _mainCameraTransform.localPosition = camPos + Random.insideUnitSphere * shakeIntensity;
         yield return new WaitForSeconds(shakeDuration);
         isShaking = false;
-        _mainCameraTransform.position = camPos;
+        _mainCameraTransform.localPosition = camPos;
     }
 
     #region Input Handling
