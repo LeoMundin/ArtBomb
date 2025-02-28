@@ -5,36 +5,33 @@ using UnityEngine;
 public class GuardChaseState : GuardBaseState
 {
 
-    // Constructor
+    /// <summary>
+    /// Constructs this class passing the context to the base constructor.
+    /// </summary>
+    /// <param name="context"> class containing variables needed by guard states. </param>
     public GuardChaseState(GuardStateContext context) : base(context) { }
 
     public override void EnterState()
     {
 
-        //Debug.Log("Chasing");
-
-
-        //manager._navAgent.SetDestination(PlayerSingleton.Instance.transform.position);
+        // Disable the FOV cone visual.
+        context.fovMeshRenderer.enabled = false;
 
     }
 
-    public override void UpdateState( )
+    public override void UpdateState()
     {
 
-        //float distanceFromPlayer = Vector3.Distance(manager.transform.position, PlayerSingleton.Instance.transform.position);
-        //if (distanceFromPlayer >= manager._chaseRange && !manager._targetSpotted && manager._targetTag != "Player")
-        //{
-        //    manager.SwitchState(manager.searchState);
-        //}
-        //else if (distanceFromPlayer <= manager._attackRange && !manager._targetSpotted && manager._targetTag == "Player")
-        //{
-        //    manager.SwitchState(manager.attackState);
-        //}
+        // Move to the detected target.
+        context.navAgent.SetDestination(context.detectedTargetTransform.position);
 
     }
 
     public override void TransitionState()
     {
+
+        // Re-enable the FOV cone visual.
+        context.fovMeshRenderer.enabled = true;
 
     }
 

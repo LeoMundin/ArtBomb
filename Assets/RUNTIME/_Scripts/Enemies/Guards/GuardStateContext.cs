@@ -12,6 +12,8 @@ public class GuardStateContext : MonoBehaviour
     public GuardStateMachine stateMachine;
     public NavMeshAgent navAgent;
     public Transform meshTransform;
+    public MeshRenderer fovMeshRenderer;
+    public Transform detectedTargetTransform;
 
     [Header("Patrol")]
     [SerializeField] private PatrolCheckpointCollector patrolCheckpointCollector;
@@ -19,7 +21,6 @@ public class GuardStateContext : MonoBehaviour
 
     [Header("Search")]
     public Vector3 targetSearchPosition;
-    //public FOVDetection fieldOfView;
     ////private bool wasStunned;
 
     //public bool _targetSpotted;
@@ -34,14 +35,17 @@ public class GuardStateContext : MonoBehaviour
     //public bool _hasLeftPatrol;
 
 
-    //[Header("Attack State")]
-    //public float _attackCooldown = 5f;
+    [Header("Attack")]
+    public FOVDetection guardDetection;
+    public Transform bulletSpawnPointTransform;
+    public GameObject bulletPrefab;
+    public float attackCooldownDuration = 1.5f;
     //public float _attackRange = 2f;
     //public float _attackDamage = 1f;
     //public GameObject _fovVisualization;
 
-    //[Header("Attack State")]
-    //public float _chaseRange = 3f;
+    //[Header("Chase")]
+    
 
     private void Awake()
     {

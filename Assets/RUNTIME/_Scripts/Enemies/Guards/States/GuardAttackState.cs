@@ -5,8 +5,11 @@ using UnityEngine;
 public class GuardAttackState : GuardBaseState
 {
 
+    #region Variables
+
     private bool onCooldown;
 
+    #endregion
 
     // Constructor
     public GuardAttackState(GuardStateContext context) : base(context) { }
@@ -14,14 +17,51 @@ public class GuardAttackState : GuardBaseState
     public override void EnterState()
     {
 
-        //Debug.Log("Attacking");
-
-        //context._fovVisualization.SetActive(false);
+        // Disable the FOV cone.
+        context.fovMeshRenderer.enabled = false;
+        context.guardDetection.enabled = false;
 
     }
 
     public override void UpdateState( )
     {
+
+        Debug.Log("Attacking");
+
+        // Stop Move.
+        context.navAgent.isStopped = true;
+        // Face player, lock on
+        context.meshTransform.LookAt(context.detectedTargetTransform.position);
+        // fire projectile to player
+        if (!onCooldown) 
+        {
+           MonoBehaviour.Instantiate(context.bulletPrefab, context.bulletSpawnPointTransform.position, context.bulletSpawnPointTransform.rotation);
+           context.StartCoroutine(Cooldown());
+        }
+
+        // projectile hits, player takes damage
+
+        // repeate while player still visable, with slight cooldown
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         //context.transform.LookAt(PlayerSingleton.Instance.playerObj.transform.position);
 
@@ -63,18 +103,22 @@ public class GuardAttackState : GuardBaseState
     /// <summary>
     /// Cooldown inbetween each search area
     /// </summary>
-    //IEnumerator Cooldown()
-    //{
-    //    onCooldown = true;
+    IEnumerator Cooldown()
+    {
+        onCooldown = true;
 
-    //    yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(context.attackCooldownDuration);
 
-    //    onCooldown = false;
-    //}
+        onCooldown = false;
+    }
 
     public override void TransitionState()
     {
-        //manager._fovVisualization.SetActive(true);
+
+        // Re-enable the FOV cone.
+        context.fovMeshRenderer.enabled = true;
+        context.guardDetection.enabled = true;
+
     }
 
 }
