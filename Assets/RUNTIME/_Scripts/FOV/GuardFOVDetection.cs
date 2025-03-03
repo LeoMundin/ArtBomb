@@ -25,9 +25,40 @@ public class GuardFOVDetection : FOVDetection
     public override void OnTargetDetection(GameObject detectedGameObject)
     {
 
+        // Sets the detected transform to be the target of all the detection behaviour for the guard.
         stateContext.fovTargetTransform = detectedGameObject.transform;
 
-        stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Chase);
+        HandleStateTransitions(detectedGameObject);
 
     }
+
+    /// <summary>
+    /// Checks the tag of the detected object, transitioning to different states based off of the tag and other conditions.
+    /// </summary>
+    /// <param name="detectedGameObject"></param>
+    private void HandleStateTransitions(GameObject detectedGameObject)
+    {
+
+        string detectedTag = detectedGameObject.tag;
+
+        switch (detectedTag)
+        {
+            case "Player":
+
+                float distanceFromPlayer = Vector3.Distance(stateContext.meshTransform.position, detectedGameObject.transform.position);
+                if(distanceFromPlayer <= stateContext.CHASE_RANGE)
+                {
+                    stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Chase);
+
+                }else
+                {
+                    stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
+                }
+
+                break;
+
+            // Cases for other object tags here...
+        }
+    }
+
 }

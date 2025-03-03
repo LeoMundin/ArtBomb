@@ -19,9 +19,6 @@ public class GuardStateContext : MonoBehaviour
     [SerializeField] private PatrolCheckpointCollector patrolCheckpointCollector;
     public Queue<Vector3> patrolCheckpoints { get; private set; }
 
-    [Header("Search")]
-    public Vector3 positionToInvestigate; // The position which will be the target of the search state
-
     [Header("Attack")]
     public FOVDetection guardFOVDetection;
     public Transform projectileSpawnPointTransform;
@@ -32,6 +29,9 @@ public class GuardStateContext : MonoBehaviour
     [Header("Stun")]
     public float stunDuration = 3f;
     public float STUN_REDUCTION_AMOUNT = 0.5f;
+
+    [Header("Chase")]
+    public float CHASE_RANGE = 5f;
     
 
     private void Awake()

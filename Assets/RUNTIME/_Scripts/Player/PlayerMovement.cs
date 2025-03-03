@@ -37,21 +37,6 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
 
-        {
-            // Check if the agent has stopped moving based on its velocity
-            if (navAgent.velocity.magnitude < 0.01f) // You can adjust this threshold for sensitivity
-            {
-                // If the agent has stopped, trigger the "IsStopped" animation
-                playerAnimator.SetBool("IsWalking", false);
-                playerAnimator.SetBool("IsStopped", true);
-            }
-            else
-            {
-                // If the agent is moving, trigger the "IsWalking" animation
-                playerAnimator.SetBool("IsWalking", true);
-                playerAnimator.SetBool("IsStopped", false);
-            }
-        }
     }
     // Update is called once per frame
     void LateUpdate()
@@ -83,8 +68,7 @@ public class PlayerMovement : MonoBehaviour
                 // Move to location.
                 navAgent.SetDestination( hit.point);
                 playerdestination = hit.point;
-                Debug.Log("PLAYER DESTINATION" + playerdestination);
-                Debug.Log(transform.position);
+
                 //              playerAnimator.SetBool("IsWalking", false );
                 //             playerAnimator.SetBool("IsStopped", true);
 
@@ -126,7 +110,6 @@ public class PlayerMovement : MonoBehaviour
         destinationMarker.SetActive(false);
         pathLineRenderer.enabled = false;
         destinationSelected = false;
-        Debug.Log(transform.position);
 
     }
 
