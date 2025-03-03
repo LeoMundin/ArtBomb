@@ -5,7 +5,10 @@ using UnityEngine;
 public class GuardAttackState : GuardBaseState
 {
 
-    // Constructor
+    /// <summary>
+    /// Constructs this class passing the context to the base constructor.
+    /// </summary>
+    /// <param name="context"> class containing variables needed by guard states. </param>
     public GuardAttackState(GuardStateContext context) : base(context) { }
 
     #region Variables
@@ -52,7 +55,7 @@ public class GuardAttackState : GuardBaseState
         {
             // TODO : Play attacking animation.
             FireProjectile();
-            context.StartCoroutine(Cooldown());
+            context.StartCoroutine(AttackCooldown());
 
         }
     }
@@ -75,7 +78,7 @@ public class GuardAttackState : GuardBaseState
     /// <summary>
     /// Cooldown inbetween each search area
     /// </summary>
-    IEnumerator Cooldown()
+    IEnumerator AttackCooldown()
     {
         onCooldown = true;
 

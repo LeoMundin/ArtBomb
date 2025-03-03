@@ -28,6 +28,10 @@ public class GuardStateContext : MonoBehaviour
     public GameObject projectilePrefab;
     public float ATTACK_COOLDOWN_DURATIION = 1.5f;
     public float PROJECTILE_SPEED = 1f;
+
+    [Header("Stun")]
+    public float stunDuration = 3f;
+    public float STUN_REDUCTION_AMOUNT = 0.5f;
     
 
     private void Awake()

@@ -5,45 +5,56 @@ using UnityEngine;
 public class GuardStunState : GuardBaseState
 {
 
+    /// <summary>
+    /// Constructs this class passing the context to the base constructor.
+    /// </summary>
+    /// <param name="context"> class containing variables needed by guard states. </param>
+    public GuardStunState(GuardStateContext context) : base(context) { }
+
+
     #region Variables
 
-    private bool stunned;
+    private bool isStunned;
 
     #endregion
 
-    // Constructor
-    public GuardStunState(GuardStateContext context) : base(context) { }
 
     public override void EnterState()
     {
-        //Debug.Log("Stunned");
-        //manager.StartCoroutine(Cooldown());
+
+        // Starts the stun cooldown.
+        context.StartCoroutine(StunCooldown());
 
     }
-
 
     public override void UpdateState()
     {
-        //if (!stunned) 
-        //{
-        //    manager.SwitchState(manager.previousState);
-        //}
- 
-    }
 
+        // Waits for the stun duration before setting value back to false and returning to the previous state.
+        if (!isStunned)
+        {
+            context.stateMachine.SwitchToPreviousState();
+        }
+
+    }
 
     public override void TransitionState()
     {
 
     }
 
-    //IEnumerator Cooldown()
-    //{
-    //    stunned = true;
+    /// <summary>
+    /// Sets the "isStunned" bool to true for the length of the stun duration, then reduces the stun duration by the reduction amount.
+    /// </summary>
+    IEnumerator StunCooldown()
+    {
+        isStunned = true;
 
-    //    yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(context.stunDuration);
 
-    //    stunned = false;
-    //}
+        context.stunDuration -= context.STUN_REDUCTION_AMOUNT;
+
+        isStunned = false;
+    }
 
 }

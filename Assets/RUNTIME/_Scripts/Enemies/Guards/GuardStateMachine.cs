@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Assertions;
+using System.Linq;
 
 [RequireComponent(typeof(GuardStateContext))]
 public class GuardStateMachine : MonoBehaviour
@@ -13,6 +14,8 @@ public class GuardStateMachine : MonoBehaviour
     private Dictionary<EGuardStateKey,GuardBaseState> States = new Dictionary<EGuardStateKey,GuardBaseState>();
 
     public GuardBaseState currentState { get; private set; }
+    public GuardBaseState previousState { get; private set; }
+
 
     public enum EGuardStateKey
     {
@@ -35,7 +38,7 @@ public class GuardStateMachine : MonoBehaviour
         States.Add(EGuardStateKey.Search, new GuardSearchState(context));
         States.Add(EGuardStateKey.Attack, new GuardAttackState(context));
         States.Add(EGuardStateKey.Chase, new GuardChaseState(context));
-        States.Add(EGuardStateKey.Stun, new GuardPatrolState(context));
+        States.Add(EGuardStateKey.Stun, new GuardStunState(context));
     }
 
 
@@ -57,8 +60,15 @@ public class GuardStateMachine : MonoBehaviour
 
     private void Update() => currentState.UpdateState();
 
+    public void SwitchToPreviousState()
+    {
+        currentState = previousState;
+    }
+
     public void SwitchState(EGuardStateKey stateKey)
     {
+
+        previousState = currentState;
 
         currentState.TransitionState();
         currentState = States[stateKey];
