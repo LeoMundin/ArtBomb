@@ -42,7 +42,7 @@ public class FOVDetection : MonoBehaviour
             if (Vector3.Angle(fovRenderer.transform.forward, directionToTarget) < fovRenderer.coneAngle / 2 &&
                 !Physics.Raycast(fovRenderer.transform.position, directionToTarget, distanceToTarget, fovRenderer.obstacleLayer)){
 
-                OnTargetDetection(targetTransform);
+                OnTargetDetection(targetTransform.gameObject);
 
             }
             
@@ -50,10 +50,10 @@ public class FOVDetection : MonoBehaviour
        
     }
 
-    public virtual void OnTargetDetection(Transform target)
+    public virtual void OnTargetDetection(GameObject detectedGameObject)
     {
 
-        Debug.Log(String.Format("{0} has been spotted", target.name));
+        Debug.Log(String.Format("{0} has been spotted", detectedGameObject.name));
 
     }
 

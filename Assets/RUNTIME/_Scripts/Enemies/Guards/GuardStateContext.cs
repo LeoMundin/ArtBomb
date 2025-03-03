@@ -13,38 +13,21 @@ public class GuardStateContext : MonoBehaviour
     public NavMeshAgent navAgent;
     public Transform meshTransform;
     public MeshRenderer fovMeshRenderer;
-    public Transform detectedTargetTransform;
+    public Transform fovTargetTransform;
 
     [Header("Patrol")]
     [SerializeField] private PatrolCheckpointCollector patrolCheckpointCollector;
-    [HideInInspector] public Queue<Vector3> patrolCheckpoints;
+    public Queue<Vector3> patrolCheckpoints { get; private set; }
 
     [Header("Search")]
-    public Vector3 targetSearchPosition;
-    ////private bool wasStunned;
-
-    //public bool _targetSpotted;
-    //public string _targetTag;
-    //public bool hasSpawned = false;
-
-    ////[Header("Search State")]
-
-    //[Header("Patrol State")]
-    //public SplineAnimate _splineAnimator;
-    //public Vector3 lastPosOnPatrolPath;
-    //public bool _hasLeftPatrol;
-
+    public Vector3 positionToInvestigate; // The position which will be the target of the search state
 
     [Header("Attack")]
-    public FOVDetection guardDetection;
-    public Transform bulletSpawnPointTransform;
-    public GameObject bulletPrefab;
-    public float attackCooldownDuration = 1.5f;
-    //public float _attackRange = 2f;
-    //public float _attackDamage = 1f;
-    //public GameObject _fovVisualization;
-
-    //[Header("Chase")]
+    public FOVDetection guardFOVDetection;
+    public Transform projectileSpawnPointTransform;
+    public GameObject projectilePrefab;
+    public float ATTACK_COOLDOWN_DURATIION = 1.5f;
+    public float PROJECTILE_SPEED = 1f;
     
 
     private void Awake()
@@ -52,6 +35,7 @@ public class GuardStateContext : MonoBehaviour
         ValidateContext();
     }
 
+    // TODO : add assersions for all of the variables to prevent them not being assigned.
     private void ValidateContext()
     {
 
@@ -69,5 +53,14 @@ public class GuardStateContext : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// Turns the fov mesh renderer and fov detection scripts on or off. 
+    /// </summary>
+    /// <param name="fovStatus"> The desired "enabled" status for the fov detection and renderer. </param>
+    public void ToggleFOV( bool fovStatus)
+    {
+        fovMeshRenderer.enabled = fovStatus;
+        guardFOVDetection.enabled = fovStatus;
+    }
 
 }

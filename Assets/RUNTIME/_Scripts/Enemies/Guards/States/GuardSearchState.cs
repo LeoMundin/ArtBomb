@@ -28,7 +28,7 @@ public class GuardSearchState : GuardBaseState
     {
 
         // Move to search Target
-        context.navAgent.SetDestination(context.targetSearchPosition);
+        context.navAgent.SetDestination(context.positionToInvestigate);
 
     }
 
@@ -42,6 +42,7 @@ public class GuardSearchState : GuardBaseState
 
             Debug.Log("Investigating!");
             InvestigateSearchTarget();
+            searchingGridArea = true;
 
             // TODO: Stop and look around
 
@@ -61,17 +62,15 @@ public class GuardSearchState : GuardBaseState
 
 
     /// <summary>
-    /// Move to the search target; Generate a grid area to search, then enable searching.
+    /// Move to the search target; Generate a grid area to search.
     /// </summary>
     private void InvestigateSearchTarget()
     {
-        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, context.targetSearchPosition);
+        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, context.positionToInvestigate);
         if (distanceFromSearchPosition <= MIN_DISTANCE_FROM_SEARCH_TARGET)
         {
 
             gridCorners = GenerateSearchGrid();
-
-            searchingGridArea = true;
 
         }
     }

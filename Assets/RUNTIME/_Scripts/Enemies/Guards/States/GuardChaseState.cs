@@ -15,7 +15,7 @@ public class GuardChaseState : GuardBaseState
     {
 
         // Disable the FOV cone visual.
-        context.fovMeshRenderer.enabled = false;
+        context.ToggleFOV(false);
 
     }
 
@@ -23,7 +23,7 @@ public class GuardChaseState : GuardBaseState
     {
 
         // Move to the detected target.
-        context.navAgent.SetDestination(context.detectedTargetTransform.position);
+        context.navAgent.SetDestination(context.fovTargetTransform.position);
 
     }
 
@@ -31,7 +31,7 @@ public class GuardChaseState : GuardBaseState
     {
 
         // Re-enable the FOV cone visual.
-        context.fovMeshRenderer.enabled = true;
+        context.ToggleFOV(true);
 
     }
 
