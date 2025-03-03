@@ -4,17 +4,21 @@ using UnityEngine;
 
 public class DamageOnCollision : MonoBehaviour
 {
-    private void OnTriggerEnter(Collider other)
+
+    [SerializeField] private float damageAmmount = 1f;
+
+    private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("Hit");
 
-        Health colHealth = other.gameObject.GetComponent<Health>();
+        Health collisionHealth = collision.gameObject.GetComponent<Health>();
 
-        if (colHealth != null)
+        if (collisionHealth != null && collision.gameObject.tag == "Player")
         {
-            colHealth.TakeDamage(1);
+            collisionHealth.TakeDamage(damageAmmount);
             Debug.Log("Hit");
         }
+
+        Destroy(this.gameObject);
     }
 
 }

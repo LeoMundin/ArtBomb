@@ -6,10 +6,10 @@ using UnityEngine;
 public class CameraDetection : FOVDetection
 {
 
-    public override void OnTargetDetection(Transform target)
+    public override void OnTargetDetection(GameObject detectedGameObject)
     {
 
-        Debug.Log(String.Format("{0} has been spotted by {1}", target.name, gameObject.name));
+        Debug.Log(String.Format("{0} has been spotted by {1}", detectedGameObject.name, gameObject.name));
 
     }
 }

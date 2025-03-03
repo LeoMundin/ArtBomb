@@ -30,21 +30,19 @@ public class FOVDetection : MonoBehaviour
     private void CheckFOVCone()
     {
 
-        Collider[] radiusCollisonCheck = Physics.OverlapSphere(transform.position, fovRenderer.coneRadius, targetLayerMask);
+        Collider[] radiusCollisonCheck = Physics.OverlapSphere(fovRenderer.transform.position, fovRenderer.coneRadius, targetLayerMask);
         if (radiusCollisonCheck.Length != 0)
         {
-            
+
             Transform targetTransform = radiusCollisonCheck[0].transform;
             Vector3 directionToTarget = (targetTransform.position - transform.position).normalized;
             float distanceToTarget = Vector3.Distance(transform.position, targetTransform.position);
 
             // Check if the target is within the FOV angle and that there are no obstacles blocking view.
-            if (Vector3.Angle(transform.forward, directionToTarget) < fovRenderer.coneAngle / 2 &&
-                !Physics.Raycast(transform.position, directionToTarget, distanceToTarget, fovRenderer.obstacleLayer)){
+            if (Vector3.Angle(fovRenderer.transform.forward, directionToTarget) < fovRenderer.coneAngle / 2 &&
+                !Physics.Raycast(fovRenderer.transform.position, directionToTarget, distanceToTarget, fovRenderer.obstacleLayer)){
 
-
-                OnTargetDetection(targetTransform);
-
+                OnTargetDetection(targetTransform.gameObject);
 
             }
             
@@ -52,10 +50,10 @@ public class FOVDetection : MonoBehaviour
        
     }
 
-    public virtual void OnTargetDetection(Transform target)
+    public virtual void OnTargetDetection(GameObject detectedGameObject)
     {
 
-        Debug.Log(String.Format("{0} has been spotted", target.name));
+        Debug.Log(String.Format("{0} has been spotted", detectedGameObject.name));
 
     }
 

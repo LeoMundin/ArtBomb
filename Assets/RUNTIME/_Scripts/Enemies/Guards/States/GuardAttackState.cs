@@ -5,72 +5,88 @@ using UnityEngine;
 public class GuardAttackState : GuardBaseState
 {
 
+    /// <summary>
+    /// Constructs this class passing the context to the base constructor.
+    /// </summary>
+    /// <param name="context"> class containing variables needed by guard states. </param>
+    public GuardAttackState(GuardStateContext context) : base(context) { }
+
+    #region Variables
+
     private bool onCooldown;
 
-    public override void EnterState(GuardStateManager manager)
+    #endregion
+
+    public override void EnterState()
     {
 
-        Debug.Log("Attacking");
-
-        manager._fovVisualization.SetActive(false);
+        // Disable the FOV cone.
+        context.ToggleFOV(false);
 
     }
 
-    public override void UpdateState(GuardStateManager manager)
+    public override void UpdateState( )
     {
 
-        manager.transform.LookAt(PlayerSingleton.Instance.playerObj.transform.position);
-
-        // If the player comes close enough to be attacked and can be seen, then the guard will attack.
-        float distanceFromPlayer = Vector3.Distance(manager.transform.position, PlayerSingleton.Instance.transform.position);
-
-
-        if (distanceFromPlayer >= manager._attackRange)
-        {
-            Debug.Log("Searching");
-            manager.SwitchState(manager.searchState);
-        }
-
-
-        
-        if (distanceFromPlayer <= manager._attackRange && manager._targetSpotted && manager._targetTag == "Player")
-        {
-            Debug.DrawLine(manager.transform.position, PlayerSingleton.Instance.transform.position,Color.red);
-            //Attack
-            Attack(manager);
-        }
-        
-
+        // TODO : Play attack ready animation.
+        AttackFOVTarget();
 
     }
 
-    private void Attack(GuardStateManager manager)
+    public override void TransitionState()
     {
 
-        if (!onCooldown) 
-        {
-            PlayerSingleton.Instance.playerObj.GetComponentInChildren<Health>().TakeDamage(manager._attackDamage);
-            manager.StartCoroutine(Cooldown());
-        }
+        // Re-enable the FOV cone.
+        context.ToggleFOV(true);
 
+    }
+
+
+    /// <summary>
+    /// Stops the nav agent, turns to aim at the fov target and fires a projectile in its direction after a cooldown.
+    /// </summary>
+    private void AttackFOVTarget()
+    {
+        
+        context.navAgent.isStopped = true;
+        context.meshTransform.LookAt(context.fovTargetTransform.position);
+
+        if (!onCooldown)
+        {
+            // TODO : Play attacking animation.
+            FireProjectile();
+            context.StartCoroutine(AttackCooldown());
+
+        }
+    }
+
+
+    /// <summary>
+    /// Instatiates the projectile prefab and applies force to it, along its spawn point's forwards direction.
+    /// </summary>
+    private void FireProjectile()
+    {
+        // Instantiate/spawn the bullet prefab.
+        Transform projectileSpawnPoint = context.projectileSpawnPointTransform;
+        GameObject spawnedProjectile = MonoBehaviour.Instantiate(context.projectilePrefab, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
+
+        //  Add force to the bullet prefab
+        spawnedProjectile.GetComponent<Rigidbody>().AddForce(projectileSpawnPoint.forward * context.PROJECTILE_SPEED, ForceMode.Impulse);
     }
 
 
     /// <summary>
     /// Cooldown inbetween each search area
     /// </summary>
-    IEnumerator Cooldown()
+    IEnumerator AttackCooldown()
     {
         onCooldown = true;
 
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(context.ATTACK_COOLDOWN_DURATIION);
 
         onCooldown = false;
     }
 
-    public override void ExitState(GuardStateManager manager)
-    {
-        manager._fovVisualization.SetActive(true);
-    }
+
 
 }
