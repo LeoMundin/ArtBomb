@@ -15146,7 +15146,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 1
-  parent: {fileID: 1925436954}
+  rootObject: {fileID: 0}
+  stateContext: {fileID: 0}
 --- !u!136 &2127948178
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -15296,7 +15297,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 2
-  parent: {fileID: 2340771331569581414}
+  rootObject: {fileID: 0}
+  stateContext: {fileID: 0}
 --- !u!136 &952511914593148213
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -18189,15 +18191,19 @@ MonoBehaviour:
   meshTransform: {fileID: 0}
   fovMeshRenderer: {fileID: 0}
   fovTargetTransform: {fileID: 0}
+  fovTargetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
   patrolCheckpointCollector: {fileID: 0}
-  positionToInvestigate: {x: 0, y: 0, z: 0}
   guardFOVDetection: {fileID: 0}
   projectileSpawnPointTransform: {fileID: 0}
   projectilePrefab: {fileID: 0}
   ATTACK_COOLDOWN_DURATIION: 1.5
   PROJECTILE_SPEED: 1
+  ATTACK_RANGE: 4
   stunDuration: 3
   STUN_REDUCTION_AMOUNT: 0.5
+  CHASE_RANGE: 5
 --- !u!1 &7442304408644057632
 GameObject:
   m_ObjectHideFlags: 0
