@@ -22,26 +22,24 @@ public class GuardStunState : GuardBaseState
     public override void EnterState()
     {
 
-        Debug.Log("Stunned");
         // Starts the stun cooldown.
-        context.StartCoroutine(StunCooldown());
+        context.StartCoroutine(StunnedPeriod());
+
 
     }
 
     public override void UpdateState()
     {
 
-        // Waits for the stun duration before setting value back to false and returning to the previous state.
-        if (!isStunned)
-        {
-            context.stateMachine.SwitchToPreviousState();
-        }
+
+
+        
 
     }
 
     public override void TransitionState()
     {
-
+     
     }
 
     public override void HandleTransitions()
@@ -49,18 +47,21 @@ public class GuardStunState : GuardBaseState
 
     }
 
-    /// <summary>
-    /// Sets the "isStunned" bool to true for the length of the stun duration, then reduces the stun duration by the reduction amount.
-    /// </summary>
-    IEnumerator StunCooldown()
+
+    IEnumerator StunnedPeriod()
     {
-        isStunned = true;
+
+        context.navAgent.isStopped = true;
+        context.ToggleFOV(false);
 
         yield return new WaitForSeconds(context.stunDuration);
 
-        context.stunDuration -= context.STUN_REDUCTION_AMOUNT;
+        context.navAgent.isStopped = false;
+        context.ToggleFOV(true);
 
-        isStunned = false;
+        context.stateMachine.SwitchToPreviousState();
+
+        
     }
 
 }

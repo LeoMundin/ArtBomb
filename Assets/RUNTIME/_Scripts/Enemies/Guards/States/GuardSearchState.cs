@@ -19,8 +19,8 @@ public class GuardSearchState : GuardBaseState
 
     private Vector3 naviablePointNearTargetPosition;
 
-    private bool searchingGridArea = false;
     private Queue<Vector3> gridCorners;
+    private bool searchingGridArea = false;
 
     private const float MIN_DISTANCE_FROM_SEARCH_TARGET = 1.5f;
     private const float SEARCH_RANGE = 5f;
@@ -43,24 +43,20 @@ public class GuardSearchState : GuardBaseState
     {
 
 
-        if (!searchingGridArea)
+        if (searchingGridArea)
         {
 
-            // TODO: Play fov cone increase animation.
-            
-            InvestigateSearchTarget();
-
-            // TODO: Stop and look around
-
-
-        }
-        else
-        {
-
-            
             SearchGridArea();
 
        
+        }
+        else
+        {
+            // TODO: Play fov cone increase animation.
+
+            InvestigateSearchTarget();
+
+            // TODO: Stop and look around
         }
     }
 
@@ -68,7 +64,6 @@ public class GuardSearchState : GuardBaseState
     {
         // TODO: reset vision cone
     }
-
 
     public override void HandleTransitions()
     {
@@ -81,9 +76,6 @@ public class GuardSearchState : GuardBaseState
     /// </summary>
     private void InvestigateSearchTarget()
     {
-
-       
-
         float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, naviablePointNearTargetPosition);
         if (distanceFromSearchPosition <= MIN_DISTANCE_FROM_SEARCH_TARGET)
         {
@@ -101,14 +93,12 @@ public class GuardSearchState : GuardBaseState
     private void SearchGridArea()
     {
 
-        
         if (gridCorners.Count > 0)
         {
 
             // Move to the next position in the search grid; Then remove that position from the search grid when the guard has reached it.
             context.navAgent.SetDestination(gridCorners.Peek());
             float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, gridCorners.Peek());
-            Debug.Log(context.navAgent.destination);
             if (distanceFromSearchPosition <= MIN_DISTANCE_FROM_SEARCH_TARGET)
             {
 
@@ -174,7 +164,4 @@ public class GuardSearchState : GuardBaseState
         return Vector3.zero;
 
     }
-
-
-
 }

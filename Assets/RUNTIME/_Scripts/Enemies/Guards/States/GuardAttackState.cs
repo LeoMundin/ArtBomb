@@ -25,6 +25,9 @@ public class GuardAttackState : GuardBaseState
         // Disable the FOV cone.
         context.ToggleFOV(false);
 
+        // Start the cooldown off straight away to prevent "Insta locking" to the target.
+        context.StartCoroutine(AttackCooldown());
+
     }
 
     public override void UpdateState( )
