@@ -6305,6 +6305,11 @@ PrefabInstance:
       objectReference: {fileID: 859894357}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
+      propertyPath: _fovGameobject
+      value: 
+      objectReference: {fileID: 1567202745}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
       propertyPath: _playerAnimator
       value: 
       objectReference: {fileID: 795172430}
@@ -6338,6 +6343,21 @@ PrefabInstance:
       propertyPath: obstaclesParent
       value: 
       objectReference: {fileID: 936784751}
+    - target: {fileID: 5505164641250901675, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5505164641250901675, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: fovRenderer
+      value: 
+      objectReference: {fileID: 1567202749}
+    - target: {fileID: 6675487514738802462, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6986144918531981680, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: m_Name
@@ -6346,7 +6366,7 @@ PrefabInstance:
     - target: {fileID: 7377991725164238174, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.539
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 7377991725164238174, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
@@ -6423,7 +6443,15 @@ PrefabInstance:
         type: 3}
       insertIndex: 0
       addedObject: {fileID: 55649227}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 942233218719070219, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1366932956}
+    - targetCorrespondingSourceObject: {fileID: 6675487514738802462, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1567202749}
   m_SourcePrefab: {fileID: 100100000, guid: 11aa171b34a08c34998fb38abb71b91e, type: 3}
 --- !u!4 &564949388 stripped
 Transform:
@@ -11998,6 +12026,20 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1729250023}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1366932953 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 942233218719070219, guid: 11aa171b34a08c34998fb38abb71b91e,
+    type: 3}
+  m_PrefabInstance: {fileID: 556514087}
+  m_PrefabAsset: {fileID: 0}
+--- !u!81 &1366932956
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1366932953}
+  m_Enabled: 1
 --- !u!1 &1379419080
 GameObject:
   m_ObjectHideFlags: 0
@@ -13121,6 +13163,29 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1729250023}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1567202745 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6675487514738802462, guid: 11aa171b34a08c34998fb38abb71b91e,
+    type: 3}
+  m_PrefabInstance: {fileID: 556514087}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1567202749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1567202745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad837e85570df84d9a2241a5f7313d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coneRadius: 1.5
+  coneAngle: 90
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1001 &1581371052
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15747,18 +15812,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9eef1066db11af408e1487c03cc57be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _navAgent: {fileID: 0}
-  _targetSpotted: 0
-  _targetTag: 
-  hasSpawned: 0
-  _splineAnimator: {fileID: 1925436956}
-  lastPosOnPatrolPath: {x: 0, y: 0, z: 0}
-  _hasLeftPatrol: 0
-  _attackCooldown: 5
-  _attackRange: 10
-  _attackDamage: 1
-  _fovVisualization: {fileID: 1127452663}
-  _chaseRange: 3
 --- !u!114 &1925436956
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18036,6 +18089,8 @@ GameObject:
   - component: {fileID: 7333650434881835979}
   - component: {fileID: 486035424690076686}
   - component: {fileID: 6318894862231652848}
+  - component: {fileID: 7333650434881835981}
+  - component: {fileID: 7333650434881835980}
   m_Layer: 11
   m_Name: Guard
   m_TagString: Untagged
@@ -20624,18 +20679,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9eef1066db11af408e1487c03cc57be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _navAgent: {fileID: 0}
-  _targetSpotted: 0
-  _targetTag: 
-  hasSpawned: 0
-  _splineAnimator: {fileID: 486035424690076686}
-  lastPosOnPatrolPath: {x: 0, y: 0, z: 0}
-  _hasLeftPatrol: 0
-  _attackCooldown: 5
-  _attackRange: 10
-  _attackDamage: 1
-  _fovVisualization: {fileID: 7442304408644057632}
-  _chaseRange: 3
 --- !u!1 &6372996353293058867
 GameObject:
   m_ObjectHideFlags: 0
@@ -20850,6 +20893,44 @@ MonoBehaviour:
   targetLayerMask:
     serializedVersion: 2
     m_Bits: 512
+--- !u!114 &7333650434881835980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2340771331569581414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4edf10a65973d04e9cd20bc8212c945, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7333650434881835981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2340771331569581414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b19b20100643047429f278ef9f37c1a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stateMachine: {fileID: 0}
+  navAgent: {fileID: 0}
+  meshTransform: {fileID: 0}
+  fovMeshRenderer: {fileID: 0}
+  fovTargetTransform: {fileID: 0}
+  patrolCheckpointCollector: {fileID: 0}
+  positionToInvestigate: {x: 0, y: 0, z: 0}
+  guardFOVDetection: {fileID: 0}
+  projectileSpawnPointTransform: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  ATTACK_COOLDOWN_DURATIION: 1.5
+  PROJECTILE_SPEED: 1
+  stunDuration: 3
+  STUN_REDUCTION_AMOUNT: 0.5
 --- !u!1 &7442304408644057632
 GameObject:
   m_ObjectHideFlags: 0

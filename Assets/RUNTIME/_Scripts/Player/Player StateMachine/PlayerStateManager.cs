@@ -49,7 +49,7 @@ public class PlayerStateManager : MonoBehaviour
     public int _sprayCount;
     public bool _sprayUsed = true;
     public FOVDetection _FovVisuals;
-    public GameObject _fovGameobeject;
+    public GameObject _fovGameobject;
     public Image _sprayReload;
 
     [Header("Paint Gun Settings")]
@@ -89,6 +89,7 @@ public class PlayerStateManager : MonoBehaviour
 
     void Awake()
     {
+        _FovVisuals = GetComponent<FOVDetection>();
 
         // Sets intital state to movement
         currentState = idleState;

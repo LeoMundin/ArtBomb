@@ -45,7 +45,7 @@ public class PlayerDefaceState : PlayerBaseState
         sprayRadius = pm._sprayRadius;
         sprayDamage = pm._sprayDamage;
         enableSpray = pm._FovVisuals;
-        Fovgameobject = pm._fovGameobeject;
+        Fovgameobject = pm._fovGameobject;
         sprayReload = pm._sprayReload;
         _animator = pm._playerAnimator;
 
