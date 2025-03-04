@@ -34,6 +34,9 @@ public class GuardStateContext : MonoBehaviour
 
     [Header("Chase")]
     public float CHASE_RANGE = 5f;
+
+    [Header("Search")]
+    public float SEARCH_DURATION = 2f; 
     
 
     private void Awake()

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEditor.Rendering.LookDev;
@@ -16,7 +17,7 @@ public class GuardSearchState : GuardBaseState
 
     #region Variables
 
-    private Vector3 naviableTargetPosition;
+    private Vector3 naviablePointNearTargetPosition;
 
     private bool searchingGridArea = false;
     private Queue<Vector3> gridCorners;
@@ -26,15 +27,14 @@ public class GuardSearchState : GuardBaseState
 
     #endregion
 
-
     public override void EnterState()
     {
 
         Debug.Log("Searching");
 
-        // Move to search Target
-        naviableTargetPosition = GenerateNearestNavigablePositionFromTarget(context.fovTargetTransform.position);
-        context.navAgent.SetDestination(naviableTargetPosition);
+        // Gets a navigable point near the target and moves towards it.
+        naviablePointNearTargetPosition = GenerateNearestNavigablePositionFromTarget(context.fovTargetTransform.position);
+        context.navAgent.SetDestination(naviablePointNearTargetPosition);
         
     }
 
@@ -51,6 +51,7 @@ public class GuardSearchState : GuardBaseState
             InvestigateSearchTarget();
 
             // TODO: Stop and look around
+
 
         }
         else
@@ -83,7 +84,7 @@ public class GuardSearchState : GuardBaseState
 
        
 
-        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, naviableTargetPosition);
+        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, naviablePointNearTargetPosition);
         if (distanceFromSearchPosition <= MIN_DISTANCE_FROM_SEARCH_TARGET)
         {
 
@@ -112,6 +113,7 @@ public class GuardSearchState : GuardBaseState
             {
 
                 // TODO: Stop moving and look around
+
                 gridCorners.Dequeue();
                 Debug.Log("Corner searched!");
 
@@ -172,7 +174,6 @@ public class GuardSearchState : GuardBaseState
         return Vector3.zero;
 
     }
-
 
 
 
