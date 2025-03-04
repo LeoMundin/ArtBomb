@@ -12,17 +12,22 @@ public class LookAtMouse : MonoBehaviour
     [SerializeField] float speed;
     Ray ray;
     RaycastHit hit;
+    [SerializeField] LayerMask ignoredLayers;
+
+    private void Awake()
+    {
+        ignoredLayers = LayerMask.GetMask("Player");
+    }
 
     void Update()
     {
-     
         MouseLookAt();
     }
 
     private void MouseLookAt()
     {
         ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        Physics.Raycast(ray, out hit);
+        Physics.Raycast(ray, out hit, Mathf.Infinity, ~ignoredLayers);
 
         MousePoint = new Vector3(hit.point.x, transform.position.y, hit.point.z);
 
