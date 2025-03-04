@@ -20,6 +20,8 @@ public class GuardAttackState : GuardBaseState
     public override void EnterState()
     {
 
+        Debug.Log("Attacking");
+
         // Disable the FOV cone.
         context.ToggleFOV(false);
 

@@ -22,6 +22,8 @@ public class GuardPatrolState : GuardBaseState
     public override void EnterState() 
     {
 
+        Debug.Log("Patrolling");
+
         patrolCheckpoints = context.patrolCheckpoints;
 
     }
@@ -42,7 +44,7 @@ public class GuardPatrolState : GuardBaseState
             {
                 // Look Around
                 // TODO : Code will need to be added to stop the guard from moving while looking around animation is playing.
-                Debug.Log("Looking around");
+                context.navAgent.SetDestination(Vector3.zero);
             }
 
             // Move top most checkpoint to bottom of the queue.

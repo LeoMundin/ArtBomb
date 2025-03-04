@@ -22,6 +22,7 @@ public class GuardStunState : GuardBaseState
     public override void EnterState()
     {
 
+        Debug.Log("Stunned");
         // Starts the stun cooldown.
         context.StartCoroutine(StunCooldown());
 

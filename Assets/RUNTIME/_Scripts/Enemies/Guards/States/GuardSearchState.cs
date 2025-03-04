@@ -16,6 +16,8 @@ public class GuardSearchState : GuardBaseState
 
     #region Variables
 
+    private Vector3 naviableTargetPosition;
+
     private bool searchingGridArea = false;
     private Queue<Vector3> gridCorners;
 
@@ -28,8 +30,10 @@ public class GuardSearchState : GuardBaseState
     public override void EnterState()
     {
 
+        Debug.Log("Searching");
+
         // Move to search Target
-        Vector3 naviableTargetPosition = GenerateNearestNavigablePositionFromTarget(context.fovTargetTransform.position);
+        naviableTargetPosition = GenerateNearestNavigablePositionFromTarget(context.fovTargetTransform.position);
         context.navAgent.SetDestination(naviableTargetPosition);
         
     }
@@ -41,10 +45,9 @@ public class GuardSearchState : GuardBaseState
 
         if (!searchingGridArea)
         {
-            
-            // TODO: Play fov cone increase animation.
 
-            Debug.Log("Investigating!");
+            // TODO: Play fov cone increase animation.
+            
             InvestigateSearchTarget();
 
             // TODO: Stop and look around
@@ -56,8 +59,7 @@ public class GuardSearchState : GuardBaseState
             
             SearchGridArea();
 
-            context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Patrol);
-
+       
         }
     }
 
@@ -69,7 +71,7 @@ public class GuardSearchState : GuardBaseState
 
     public override void HandleTransitions()
     {
-
+        context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Patrol);
     }
 
 
@@ -78,7 +80,10 @@ public class GuardSearchState : GuardBaseState
     /// </summary>
     private void InvestigateSearchTarget()
     {
-        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, context.fovTargetTransform.position);
+
+       
+
+        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, naviableTargetPosition);
         if (distanceFromSearchPosition <= MIN_DISTANCE_FROM_SEARCH_TARGET)
         {
 
@@ -94,22 +99,28 @@ public class GuardSearchState : GuardBaseState
     /// </summary>
     private void SearchGridArea()
     {
+
+        
         if (gridCorners.Count > 0)
         {
 
             // Move to the next position in the search grid; Then remove that position from the search grid when the guard has reached it.
             context.navAgent.SetDestination(gridCorners.Peek());
             float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, gridCorners.Peek());
+            Debug.Log(context.navAgent.destination);
             if (distanceFromSearchPosition <= MIN_DISTANCE_FROM_SEARCH_TARGET)
             {
 
                 // TODO: Stop moving and look around
-
                 gridCorners.Dequeue();
                 Debug.Log("Corner searched!");
 
             }
 
+        }
+        else
+        {
+            HandleTransitions();
         }
     }
 
@@ -121,7 +132,7 @@ public class GuardSearchState : GuardBaseState
     private Queue<Vector3> GenerateSearchGrid()
     {
 
-        Vector3 meshPosition = context.meshTransform.position;
+        Vector3 meshPosition = GenerateNearestNavigablePositionFromTarget(context.meshTransform.position);
 
         // Generate grid corners.
         Vector3 front = GenerateNearestNavigablePositionFromTarget(meshPosition + new Vector3(0, 0, SEARCH_RANGE));
