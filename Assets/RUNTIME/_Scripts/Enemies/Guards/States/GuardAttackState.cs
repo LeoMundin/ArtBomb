@@ -28,6 +28,8 @@ public class GuardAttackState : GuardBaseState
     public override void UpdateState( )
     {
 
+        HandleTransitions();
+
         // TODO : Play attack ready animation.
         AttackFOVTarget();
 
@@ -41,14 +43,27 @@ public class GuardAttackState : GuardBaseState
 
     }
 
+    public override void HandleTransitions()
+    {
+
+        float distanceFromAttackTarget = Vector3.Distance(context.fovTargetTransform.position, context.meshTransform.position);
+
+        // When the target is out of attack range, chase.
+        if (distanceFromAttackTarget > context.ATTACK_RANGE )
+        {
+            context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Chase);
+        }
+
+
+    }
 
     /// <summary>
     /// Stops the nav agent, turns to aim at the fov target and fires a projectile in its direction after a cooldown.
     /// </summary>
     private void AttackFOVTarget()
     {
-        
-        context.navAgent.isStopped = true;
+
+        context.navAgent.SetDestination(Vector3.zero);
         context.meshTransform.LookAt(context.fovTargetTransform.position);
 
         if (!onCooldown)
@@ -58,8 +73,9 @@ public class GuardAttackState : GuardBaseState
             context.StartCoroutine(AttackCooldown());
 
         }
-    }
 
+
+    }
 
     /// <summary>
     /// Instatiates the projectile prefab and applies force to it, along its spawn point's forwards direction.

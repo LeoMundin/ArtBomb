@@ -28,6 +28,8 @@ public class GuardFOVDetection : FOVDetection
         // Sets the detected transform to be the target of all the detection behaviour for the guard.
         stateContext.fovTargetTransform = detectedGameObject.transform;
 
+        stateContext.fovTargetLayerMask = detectedGameObject.layer;
+
         HandleStateTransitions(detectedGameObject);
 
     }
@@ -45,6 +47,7 @@ public class GuardFOVDetection : FOVDetection
         {
             case "Player":
 
+                // If the player is in chase range, chase the player. Otherwise search the detected position.
                 float distanceFromPlayer = Vector3.Distance(stateContext.meshTransform.position, detectedGameObject.transform.position);
                 if(distanceFromPlayer <= stateContext.CHASE_RANGE)
                 {

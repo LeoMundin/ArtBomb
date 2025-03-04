@@ -29,6 +29,8 @@ public class GuardPatrolState : GuardBaseState
     public override void UpdateState()
     {
 
+        HandleTransitions();
+
         // Move to topmost checkpoint in the queue.
         context.navAgent.SetDestination(patrolCheckpoints.Peek());
 
@@ -55,4 +57,8 @@ public class GuardPatrolState : GuardBaseState
 
     }
 
+    public override void HandleTransitions()
+    {
+
+    }
 }

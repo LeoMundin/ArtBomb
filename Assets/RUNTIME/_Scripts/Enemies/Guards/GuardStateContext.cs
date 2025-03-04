@@ -14,6 +14,7 @@ public class GuardStateContext : MonoBehaviour
     public Transform meshTransform;
     public MeshRenderer fovMeshRenderer;
     public Transform fovTargetTransform;
+    public LayerMask fovTargetLayerMask;
 
     [Header("Patrol")]
     [SerializeField] private PatrolCheckpointCollector patrolCheckpointCollector;
@@ -25,6 +26,7 @@ public class GuardStateContext : MonoBehaviour
     public GameObject projectilePrefab;
     public float ATTACK_COOLDOWN_DURATIION = 1.5f;
     public float PROJECTILE_SPEED = 1f;
+    public float ATTACK_RANGE = 4f;
 
     [Header("Stun")]
     public float stunDuration = 3f;
@@ -65,6 +67,13 @@ public class GuardStateContext : MonoBehaviour
     {
         fovMeshRenderer.enabled = fovStatus;
         guardFOVDetection.enabled = fovStatus;
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        // Draw the chase range
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(meshTransform.position, CHASE_RANGE);
     }
 
 }

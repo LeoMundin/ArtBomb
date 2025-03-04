@@ -37,6 +37,8 @@ public class GuardSearchState : GuardBaseState
 
     public override void UpdateState()
     {
+
+
         if (!searchingGridArea)
         {
             
@@ -54,12 +56,20 @@ public class GuardSearchState : GuardBaseState
             
             SearchGridArea();
 
+            context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Patrol);
+
         }
     }
 
     public override void TransitionState()
     {
         // TODO: reset vision cone
+    }
+
+
+    public override void HandleTransitions()
+    {
+
     }
 
 
