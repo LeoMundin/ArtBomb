@@ -14,6 +14,8 @@ public class PlayerStateManager : MonoBehaviour
 
     [HideInInspector] public PlayerInput input;
     [HideInInspector] public NavMeshAgent navAgent;
+    [HideInInspector] public PlayerMovement movement;
+    [HideInInspector] public LookAtMouse lookToMouse;
 
     [Header("Paint Bomb Settings")]
     [HideInInspector] public Projection projection;
@@ -90,6 +92,8 @@ public class PlayerStateManager : MonoBehaviour
     void Awake()
     {
         _FovVisuals = GetComponent<FOVDetection>();
+        movement = GetComponent<PlayerMovement>();
+        lookToMouse = GetComponent<LookAtMouse>();
 
         // Sets intital state to movement
         currentState = idleState;

@@ -25,6 +25,8 @@ public class PlayerDefaceState : PlayerBaseState
     private GameObject Fovgameobject;
     private Image sprayReload;
     private Animator _animator;
+    private PlayerMovement movement;
+    private LookAtMouse lookToMouse;
 
     #endregion
 
@@ -48,6 +50,8 @@ public class PlayerDefaceState : PlayerBaseState
         Fovgameobject = pm._fovGameobject;
         sprayReload = pm._sprayReload;
         _animator = pm._playerAnimator;
+        movement = pm.movement;
+        lookToMouse = pm.lookToMouse;
 
         enableSpray.enabled = true;
         Fovgameobject.SetActive(true);
@@ -87,6 +91,8 @@ public class PlayerDefaceState : PlayerBaseState
         // if the mouse hits a defaceable objct,the player has provided input, adn the object is in range
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer) && (pm._sprayUsed == true))
         {
+            movement.enabled = false;
+            lookToMouse.enabled = false;
             _animator.SetBool("IsSprey", true);
             _animator.SetBool("IsStopped", false);
             if (inputPressed) return;
@@ -113,6 +119,7 @@ public class PlayerDefaceState : PlayerBaseState
     private void SprayTarget(Health targetHealth)
     {
         Debug.Log("playing");
+
         // Launches spray particle
         sprayEffect.Play();
         // Deals damage to target
@@ -129,6 +136,8 @@ public class PlayerDefaceState : PlayerBaseState
 
         yield return new WaitForSeconds(coolDownTime);
         //sprayEffect.Stop();
+        movement.enabled = true;
+        lookToMouse.enabled = true;
 
         inputPressed = false;
     }
