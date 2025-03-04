@@ -29,7 +29,6 @@ public class ObjectiveContainer : MonoBehaviour
         foreach (GameObject piece in art)
         {
             artTotalHealth += piece.GetComponent<PaintingHealth>().currentHealth;
-            Debug.Log(artTotalHealth);
         }
 
         if (artTotalHealth <= 0)
