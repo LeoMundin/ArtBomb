@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 using UnityEngine.AI;
@@ -15,7 +16,7 @@ public class GuardSearchState : GuardBaseState
 
     #region Variables
 
-    private bool searchingGridArea;
+    private bool searchingGridArea = false;
     private Queue<Vector3> gridCorners;
 
     private const float MIN_DISTANCE_FROM_SEARCH_TARGET = 1.5f;
@@ -28,13 +29,16 @@ public class GuardSearchState : GuardBaseState
     {
 
         // Move to search Target
-        context.navAgent.SetDestination(context.positionToInvestigate);
-
+        Vector3 naviableTargetPosition = GenerateNearestNavigablePositionFromTarget(context.fovTargetTransform.position);
+        context.navAgent.SetDestination(naviableTargetPosition);
+        
     }
 
 
     public override void UpdateState()
     {
+
+
         if (!searchingGridArea)
         {
             
@@ -42,7 +46,6 @@ public class GuardSearchState : GuardBaseState
 
             Debug.Log("Investigating!");
             InvestigateSearchTarget();
-            searchingGridArea = true;
 
             // TODO: Stop and look around
 
@@ -50,7 +53,10 @@ public class GuardSearchState : GuardBaseState
         else
         {
 
+            
             SearchGridArea();
+
+            context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Patrol);
 
         }
     }
@@ -61,16 +67,23 @@ public class GuardSearchState : GuardBaseState
     }
 
 
+    public override void HandleTransitions()
+    {
+
+    }
+
+
     /// <summary>
     /// Move to the search target; Generate a grid area to search.
     /// </summary>
     private void InvestigateSearchTarget()
     {
-        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, context.positionToInvestigate);
+        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, context.fovTargetTransform.position);
         if (distanceFromSearchPosition <= MIN_DISTANCE_FROM_SEARCH_TARGET)
         {
 
             gridCorners = GenerateSearchGrid();
+            searchingGridArea = true;
 
         }
     }

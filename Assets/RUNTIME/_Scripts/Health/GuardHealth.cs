@@ -6,26 +6,21 @@ using UnityEngine.SceneManagement;
 public class GuardHealth : Health
 {
 
-    [SerializeField]private GameObject parent;
-    
-    private GuardStateMachine guardStateManager;
+    [SerializeField]private GameObject rootObject;
+    [SerializeField]private GuardStateContext stateContext;
 
-    private void Start()
-    {
-        guardStateManager = parent.GetComponent<GuardStateMachine>();
-    }
 
     public override void TakeDamage(float damage)
     {
         base.TakeDamage(damage);
 
-        //guardStateManager.SwitchState(guardStateManager.stunState);
+        stateContext.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Stun);
 
     }
 
     public override void OnDie()
     {
         base.OnDie();
-        Destroy(parent);
+        Destroy(rootObject);
     }
 }

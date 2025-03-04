@@ -22,6 +22,8 @@ public class GuardChaseState : GuardBaseState
     public override void UpdateState()
     {
 
+        HandleTransitions();
+
         // Move to the detected target.
         context.navAgent.SetDestination(context.fovTargetTransform.position);
 
@@ -35,4 +37,20 @@ public class GuardChaseState : GuardBaseState
 
     }
 
+    public override void HandleTransitions()
+    {
+
+        float distanceFromChaseTarget = Vector3.Distance(context.fovTargetTransform.position, context.meshTransform.position);
+
+        // When target leaves chase range, search their position.
+        if (distanceFromChaseTarget > context.CHASE_RANGE)
+        {
+            context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
+        }
+        // if target enters attack range, attack them.
+        else if(distanceFromChaseTarget <= context.ATTACK_RANGE)
+        {
+            context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Attack);
+        }
+    }
 }

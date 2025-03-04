@@ -15,4 +15,6 @@ public abstract class GuardBaseState
     public abstract void UpdateState();
 
     public abstract void TransitionState();
+
+    public abstract void HandleTransitions();
 }

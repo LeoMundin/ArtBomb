@@ -43,6 +43,11 @@ public class GuardStunState : GuardBaseState
 
     }
 
+    public override void HandleTransitions()
+    {
+
+    }
+
     /// <summary>
     /// Sets the "isStunned" bool to true for the length of the stun duration, then reduces the stun duration by the reduction amount.
     /// </summary>

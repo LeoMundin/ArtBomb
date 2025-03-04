@@ -51,7 +51,7 @@ public class GuardStateMachine : MonoBehaviour
         InstantiateStates();
 
         Assert.IsNotNull(States[EGuardStateKey.Patrol], string.Format("No Patrol state available for {0}", this.name));
-        currentState = States[EGuardStateKey.Attack];
+        currentState = States[EGuardStateKey.Patrol];
 
     }
 
