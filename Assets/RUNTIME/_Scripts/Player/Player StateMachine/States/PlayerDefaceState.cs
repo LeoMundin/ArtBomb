@@ -14,6 +14,7 @@ public class PlayerDefaceState : PlayerBaseState
     private PlayerStateManager pm;
     private ScoreManager scoreManager;
     private bool inputPressed;
+    private Text reloadText;
 
     [Header("Defacing settings")]
     private LayerMask defaceableLayer;
@@ -25,6 +26,8 @@ public class PlayerDefaceState : PlayerBaseState
     private GameObject Fovgameobject;
     private Image sprayReload;
     private Animator _animator;
+    private PlayerMovement movement;
+    private LookAtMouse lookToMouse;
 
     #endregion
 
@@ -48,6 +51,9 @@ public class PlayerDefaceState : PlayerBaseState
         Fovgameobject = pm._fovGameobject;
         sprayReload = pm._sprayReload;
         _animator = pm._playerAnimator;
+        movement = pm.movement;
+        lookToMouse = pm.lookToMouse;
+        reloadText = pm._sprayReloadText;
 
         enableSpray.enabled = true;
         Fovgameobject.SetActive(true);
@@ -64,6 +70,11 @@ public class PlayerDefaceState : PlayerBaseState
         {
             SoundManager.Playsound(SoundType.SprayReload);
             sprayReload.fillAmount += 0.25f;
+
+            if (sprayReload.fillAmount >= 1)
+            {
+                reloadText.text = "";
+            }
         }
     }
 
@@ -87,6 +98,11 @@ public class PlayerDefaceState : PlayerBaseState
         // if the mouse hits a defaceable objct,the player has provided input, adn the object is in range
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer) && (pm._sprayUsed == true))
         {
+            movement.enabled = false;
+            lookToMouse.enabled = false;
+            //Change this to use the binding in the input system (Commented out line does not work but is on the way to the solution)
+            //reloadText.text = "Mash '" + pm.input.Player.DefaceReload.GetBindingDisplayString(0) + "' to reload";
+            reloadText.text = "Mash 'R' to reload";
             _animator.SetBool("IsSprey", true);
             _animator.SetBool("IsStopped", false);
             if (inputPressed) return;
@@ -113,6 +129,7 @@ public class PlayerDefaceState : PlayerBaseState
     private void SprayTarget(Health targetHealth)
     {
         Debug.Log("playing");
+
         // Launches spray particle
         sprayEffect.Play();
         // Deals damage to target
@@ -129,6 +146,8 @@ public class PlayerDefaceState : PlayerBaseState
 
         yield return new WaitForSeconds(coolDownTime);
         //sprayEffect.Stop();
+        movement.enabled = true;
+        lookToMouse.enabled = true;
 
         inputPressed = false;
     }
