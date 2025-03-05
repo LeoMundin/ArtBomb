@@ -13,8 +13,8 @@ public class GuardStateContext : MonoBehaviour
     public NavMeshAgent navAgent;
     public Transform meshTransform;
     public MeshRenderer fovMeshRenderer;
-    public Transform fovTargetTransform;
-    public LayerMask fovTargetLayerMask;
+    [HideInInspector]public Transform fovTargetTransform;
+    [HideInInspector]public LayerMask fovTargetLayerMask;
 
     [Header("Patrol")]
     [SerializeField] private PatrolCheckpointCollector patrolCheckpointCollector;
@@ -37,7 +37,6 @@ public class GuardStateContext : MonoBehaviour
 
     [Header("Search")]
     public float SEARCH_DURATION = 2f;
-    public bool hasAlreadySeenDefacedPainting;
 
     [Header("Investigate Camera")]
     public Transform controlRoomTransform;

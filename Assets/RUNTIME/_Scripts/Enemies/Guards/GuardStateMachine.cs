@@ -11,7 +11,7 @@ public class GuardStateMachine : MonoBehaviour
     #region Variables
 
     private GuardStateContext context;
-    private Dictionary<EGuardStateKey,GuardBaseState> States = new Dictionary<EGuardStateKey,GuardBaseState>();
+    public Dictionary<EGuardStateKey,GuardBaseState> States { get; private set; } = new Dictionary<EGuardStateKey,GuardBaseState>();
 
     public GuardBaseState currentState { get; private set; }
     public GuardBaseState previousState { get; private set; }

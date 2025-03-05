@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 
 [RequireComponent(typeof(GuardStateMachine), typeof(GuardStateContext))]
@@ -20,6 +21,7 @@ public class GuardFOVDetection : FOVDetection
         stateContext = GetComponent<GuardStateContext>();
     }
 
+
     /// <summary>
     /// Sets the guard's fov target to be the decteted object, then initiates the chase state.
     /// </summary>
@@ -29,12 +31,14 @@ public class GuardFOVDetection : FOVDetection
 
         // Sets the detected transform to be the target of all the detection behaviour for the guard.
         stateContext.fovTargetTransform = detectedGameObject.transform;
-
         stateContext.fovTargetLayerMask = detectedGameObject.layer;
+
+        Debug.Log("Something was detected");
 
         HandleStateTransitions(detectedGameObject);
 
     }
+
 
     /// <summary>
     /// Checks the tag of the detected object, transitioning to different states based off of the tag and other conditions.
@@ -47,9 +51,9 @@ public class GuardFOVDetection : FOVDetection
         
         switch (detectedTag)
         {
+            // If the player is in chase range, chase the player. Otherwise search the detected position.
             case "Player":
 
-                // If the player is in chase range, chase the player. Otherwise search the detected position.
                 float distanceFromPlayer = Vector3.Distance(stateContext.meshTransform.position, detectedGameObject.transform.position);
                 if(distanceFromPlayer <= stateContext.CHASE_RANGE)
                 {
@@ -62,19 +66,19 @@ public class GuardFOVDetection : FOVDetection
 
                 break;
 
+            // When a defaced painting is spotted, search that paintings area.
             case "DefacedPainting":
 
                 stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
 
                 break;
 
+            // if a broken camera is found, investigate the control room.
             case "CamDisabled":
 
                 stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.InvestigateCam);
                 break;
 
-
-            // Cases for other object tags here...
         }
     }
 

@@ -14,8 +14,6 @@ public class GuardChaseState : GuardBaseState
     public override void EnterState()
     {
 
-        Debug.Log("Chasing");
-
         // Disable the FOV cone visual.
         context.ToggleFOV(false);
 
@@ -39,6 +37,10 @@ public class GuardChaseState : GuardBaseState
 
     }
 
+
+    /// <summary>
+    /// Handles the condtions under which the guard will change states.
+    /// </summary>
     public override void HandleTransitions()
     {
 
@@ -54,5 +56,6 @@ public class GuardChaseState : GuardBaseState
         {
             context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Attack);
         }
+
     }
 }
