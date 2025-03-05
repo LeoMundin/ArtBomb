@@ -13,8 +13,7 @@ public class GuardStateContext : MonoBehaviour
     public NavMeshAgent navAgent;
     public Transform meshTransform;
     public MeshRenderer fovMeshRenderer;
-    [HideInInspector]public Transform fovTargetTransform;
-    [HideInInspector]public LayerMask fovTargetLayerMask;
+    public Transform fovTargetTransform;
 
     [Header("Patrol")]
     [SerializeField] private PatrolCheckpointCollector patrolCheckpointCollector;
