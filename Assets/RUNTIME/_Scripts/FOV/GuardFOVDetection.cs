@@ -7,6 +7,8 @@ using UnityEngine;
 public class GuardFOVDetection : FOVDetection
 {
 
+
+
     GuardStateMachine stateMachine;
     GuardStateContext stateContext;
 
@@ -42,7 +44,7 @@ public class GuardFOVDetection : FOVDetection
     {
 
         string detectedTag = detectedGameObject.tag;
-
+        
         switch (detectedTag)
         {
             case "Player":
@@ -59,6 +61,18 @@ public class GuardFOVDetection : FOVDetection
                 }
 
                 break;
+
+            case "DefacedPainting":
+
+                stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
+
+                break;
+
+            case "CamDisabled":
+
+                stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.InvestigateCam);
+                break;
+
 
             // Cases for other object tags here...
         }

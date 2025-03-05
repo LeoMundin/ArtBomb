@@ -22,7 +22,7 @@ public class GuardSearchState : GuardBaseState
     private Queue<Vector3> gridCorners;
     private bool searchingGridArea = false;
 
-    private const float MIN_DISTANCE_FROM_SEARCH_TARGET = 1.5f;
+    private const float MIN_DISTANCE_FROM_SEARCH_TARGET = 2f;
     private const float SEARCH_RANGE = 5f;
 
     #endregion
@@ -32,9 +32,8 @@ public class GuardSearchState : GuardBaseState
 
         Debug.Log("Searching");
 
-        // Gets a navigable point near the target and moves towards it.
-        naviablePointNearTargetPosition = GenerateNearestNavigablePositionFromTarget(context.fovTargetTransform.position);
-        context.navAgent.SetDestination(naviablePointNearTargetPosition);
+        // Navigates towards the fove target.
+        context.navAgent.SetDestination(context.fovTargetTransform.position);
         
     }
 
@@ -45,15 +44,12 @@ public class GuardSearchState : GuardBaseState
 
         if (searchingGridArea)
         {
-
             SearchGridArea();
-
-       
         }
         else
         {
             // TODO: Play fov cone increase animation.
-
+            Debug.Log("Investigating");
             InvestigateSearchTarget();
 
             // TODO: Stop and look around
@@ -76,7 +72,7 @@ public class GuardSearchState : GuardBaseState
     /// </summary>
     private void InvestigateSearchTarget()
     {
-        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, naviablePointNearTargetPosition);
+        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, context.fovTargetTransform.position);
         if (distanceFromSearchPosition <= MIN_DISTANCE_FROM_SEARCH_TARGET)
         {
 

@@ -5,6 +5,10 @@ using UnityEngine;
 
 public class SecurityInteract : InteractBase
 {
+
+    [SerializeField] private string CAM_DISABLED_TAG = "CamDisabled";
+    [SerializeField] private string CAM_ENABLED_TAG = "CamEnabled";
+
     private GameObject[] cameraList;
     private GameObject[] motionList;
     [Range(0,30)]
@@ -45,6 +49,7 @@ public class SecurityInteract : InteractBase
         {
             cam.transform.Find("FOV Visualization").gameObject.SetActive(false);
             cam.GetComponent<FOVDetection>().enabled = false;
+            cam.tag = CAM_DISABLED_TAG;
             StartCoroutine(timer());
         }
         foreach (GameObject motion in motionList)
@@ -64,6 +69,7 @@ public class SecurityInteract : InteractBase
         {
             cam.transform.Find("FOV Visualization").gameObject.SetActive(true);
             cam.GetComponent<FOVDetection>().enabled = true;
+            cam.tag = CAM_ENABLED_TAG;
         }
         foreach (GameObject motion in motionList)
         {

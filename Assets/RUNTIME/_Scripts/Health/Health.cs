@@ -26,6 +26,9 @@ public class Health : MonoBehaviour
         
     }
 
+    /// <summary>
+    /// Called when the current health is 0. Base function prints a string saying that the object has died.
+    /// </summary>
     public virtual void OnDie() 
     { 
         Debug.Log(string.Format("{0} has died!", gameObject.name));

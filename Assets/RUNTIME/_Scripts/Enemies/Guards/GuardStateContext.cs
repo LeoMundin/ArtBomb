@@ -36,8 +36,12 @@ public class GuardStateContext : MonoBehaviour
     public float CHASE_RANGE = 5f;
 
     [Header("Search")]
-    public float SEARCH_DURATION = 2f; 
-    
+    public float SEARCH_DURATION = 2f;
+    public bool hasAlreadySeenDefacedPainting;
+
+    [Header("Investigate Camera")]
+    public Transform controlRoomTransform;
+
 
     private void Awake()
     {

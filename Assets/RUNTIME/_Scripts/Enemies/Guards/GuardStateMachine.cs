@@ -23,7 +23,8 @@ public class GuardStateMachine : MonoBehaviour
         Search,
         Attack,
         Chase,
-        Stun
+        Stun,
+        InvestigateCam
     }
 
     #endregion
@@ -39,6 +40,7 @@ public class GuardStateMachine : MonoBehaviour
         States.Add(EGuardStateKey.Attack, new GuardAttackState(context));
         States.Add(EGuardStateKey.Chase, new GuardChaseState(context));
         States.Add(EGuardStateKey.Stun, new GuardStunState(context));
+        States.Add(EGuardStateKey.InvestigateCam, new GuardInvestigateCameraState(context));
     }
 
 

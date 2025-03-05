@@ -6,24 +6,24 @@ using UnityEngine;
 
 public class ScoreObject : MonoBehaviour
 {
-    [SerializeField] GameObject ScorePopUp;
-    static int scoreValue;
-    [SerializeField] private int _score;
+    [SerializeField] private GameObject ScorePopUp;
+    [SerializeField] private int SCORE_VALUE;
 
-    private void Awake()
-    {
-        scoreValue = _score;
-    }
-
-    public int addScore(int score)
+    /// <summary>
+    /// Increments the highscore by the value of the ScoreObject.
+    /// </summary>
+    /// <param name="currentHighScore"> The value which needs to be increased. </param>
+    /// <returns> Returns the increased score value. </returns>
+    public int addScore(int currentHighScore)
     {
         // adds the scoreValues to score
-        score += _score;
+        currentHighScore += SCORE_VALUE;
 
+        // Spawns pop up for the value of score added
         GameObject instatiatedObject = Instantiate(ScorePopUp, transform.position, Quaternion.identity);
-        instatiatedObject.GetComponent<TextMeshPro>().text = "$" + _score;
+        instatiatedObject.GetComponent<TextMeshPro>().text = "$" + SCORE_VALUE;
 
-        return score;
+        return currentHighScore;
     }
 }
 
