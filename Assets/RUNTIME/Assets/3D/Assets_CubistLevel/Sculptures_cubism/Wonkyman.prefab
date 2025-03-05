@@ -83,6 +83,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wonkyman
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2b86a247f7011bc40af9eb0f3933bd10,
+        type: 3}
+      propertyPath: m_Layer
+      value: 17
+      objectReference: {fileID: 0}
     - target: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
         type: 3}
       propertyPath: m_Name
@@ -91,7 +96,7 @@ PrefabInstance:
     - target: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
         type: 3}
       propertyPath: m_Layer
-      value: 11
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
         type: 3}
@@ -169,6 +174,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 1
+  DEFACED_PAINGING_TAG: DefacedPainting
 --- !u!114 &5030397113834963380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,7 +189,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ScorePopUp: {fileID: 4072255579097652399, guid: 72b8e04c9d521c8458dceb0888100b77,
     type: 3}
-  _score: 500
+  SCORE_VALUE: 0
 --- !u!64 &5827836197682950581
 MeshCollider:
   m_ObjectHideFlags: 0

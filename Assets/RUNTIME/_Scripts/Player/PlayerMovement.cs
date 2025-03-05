@@ -7,7 +7,7 @@ using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
-    #region veriables
+    #region Variables
 
     private PlayerInput input;
 
