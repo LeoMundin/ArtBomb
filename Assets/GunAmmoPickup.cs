@@ -4,19 +4,30 @@ using UnityEngine;
 
 public class GunAmmoPickup : MonoBehaviour
 {
-    [SerializeField] int newAmmo = 2;
-    PlayerSingleton playerSingleton;
+    #region Variables
 
-    void Start()
-    {
-        playerSingleton = FindFirstObjectByType<PlayerSingleton>();
-    }
+    [SerializeField] private int AMMO_PICKUP_VALUE = 2;
+
+    #endregion
 
     private void OnTriggerEnter()
     {
-        playerSingleton.gameObject.GetComponent<PlayerStateManager>()._ammoCount += newAmmo;
+        IncreaseGunAmmo();
+
         SoundManager.Playsound(SoundType.AmmoPickUp);
+
         Destroy(gameObject);
     }
 
+
+    /// <summary> 
+    /// it increases the ammo by the pick up and ui value above
+    /// </summary>
+    private void IncreaseGunAmmo()
+    {
+        PlayerStateManager pm = PlayerSingleton.Instance.gameObject.GetComponent<PlayerStateManager>();
+
+        pm._ammoCount += AMMO_PICKUP_VALUE;
+        pm._ammoCountTextUI.text = pm._ammoCount.ToString();
+    }
 }

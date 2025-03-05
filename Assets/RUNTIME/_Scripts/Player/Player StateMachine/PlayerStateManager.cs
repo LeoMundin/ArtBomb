@@ -24,7 +24,7 @@ public class PlayerStateManager : MonoBehaviour
     public float _force = 20;
     public float _rotateSpeed = 30;
     public int _bombAmmo;
-    public Text _bombAmmoText;
+    public Text _bombAmmoTextUI;
 
 
     [Header("Movement Settings")]
@@ -61,7 +61,7 @@ public class PlayerStateManager : MonoBehaviour
     [HideInInspector] public bool _shootCooldown;
     public float _cooldownLength;
     public int _ammoCount;
-    public Text _ammoCountText;
+    public Text _ammoCountTextUI;
 
     [Header("Interaction Settings")]
     public float _interactRange;
