@@ -1353,6 +1353,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 167786530}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &183965374 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7599451954197654474, guid: 907e4379a3325f74b9d4eba9f97d658d,
+    type: 3}
+  m_PrefabInstance: {fileID: 993069214}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b19b20100643047429f278ef9f37c1a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &224613684
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3411,6 +3423,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wonkyman
       objectReference: {fileID: 0}
+    - target: {fileID: 5030397113834963380, guid: 59d18381db455dd46a69017cac612c12,
+        type: 3}
+      propertyPath: SCORE_VALUE
+      value: 500
+      objectReference: {fileID: 0}
     - target: {fileID: 5195692773487503614, guid: 59d18381db455dd46a69017cac612c12,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -3511,9 +3528,29 @@ PrefabInstance:
       objectReference: {fileID: 859894357}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
+      propertyPath: _interactRange
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _bombAmmoTextUI
+      value: 
+      objectReference: {fileID: 928739665}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _ammoCountTextUI
+      value: 
+      objectReference: {fileID: 859894357}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
       propertyPath: _sprayReloadText
       value: 
       objectReference: {fileID: 1555059731}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _defaceableLayer.m_Bits
+      value: 133120
+      objectReference: {fileID: 0}
     - target: {fileID: 4587155045541800945, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: Pause
@@ -5054,6 +5091,11 @@ PrefabInstance:
       propertyPath: _score
       value: 500
       objectReference: {fileID: 0}
+    - target: {fileID: 296784636938235959, guid: b667455d06987314684f8e60a49e0410,
+        type: 3}
+      propertyPath: SCORE_VALUE
+      value: 500
+      objectReference: {fileID: 0}
     - target: {fileID: 735362829709762500, guid: b667455d06987314684f8e60a49e0410,
         type: 3}
       propertyPath: m_Name
@@ -5841,6 +5883,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 296784636938235959, guid: b667455d06987314684f8e60a49e0410,
+        type: 3}
+      propertyPath: SCORE_VALUE
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 735362829709762500, guid: b667455d06987314684f8e60a49e0410,
         type: 3}
@@ -6836,6 +6883,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1192913356}
     m_Modifications:
+    - target: {fileID: 925881941588963403, guid: a67415bdb3e42ba4f8f71dd303dfd764,
+        type: 3}
+      propertyPath: headGuardStateContext
+      value: 
+      objectReference: {fileID: 183965374}
     - target: {fileID: 3328432874013822802, guid: a67415bdb3e42ba4f8f71dd303dfd764,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -6974,6 +7026,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3582798257721888722, guid: d1ce4eb3a71c87f4391bd6d0cc88454b,
+        type: 3}
+      propertyPath: SCORE_VALUE
+      value: 500
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8444,6 +8501,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 413976415}
     m_Modifications:
+    - target: {fileID: -2112411827902906719, guid: fa9353c4ee8e2b449a6113376ea213d9,
+        type: 3}
+      propertyPath: SCORE_VALUE
+      value: 500
+      objectReference: {fileID: 0}
     - target: {fileID: 4912063347291823386, guid: fa9353c4ee8e2b449a6113376ea213d9,
         type: 3}
       propertyPath: m_Name
@@ -8525,6 +8587,11 @@ PrefabInstance:
     - target: {fileID: 3396701952427963606, guid: b04021b2d360355488a9e1c7c8f99e6a,
         type: 3}
       propertyPath: _score
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 3396701952427963606, guid: b04021b2d360355488a9e1c7c8f99e6a,
+        type: 3}
+      propertyPath: SCORE_VALUE
       value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 7121438683177390362, guid: b04021b2d360355488a9e1c7c8f99e6a,
@@ -11730,6 +11797,11 @@ PrefabInstance:
       propertyPath: _score
       value: 1000
       objectReference: {fileID: 0}
+    - target: {fileID: 523120668343892088, guid: 5cf8601d12b02184a817a7339b21c842,
+        type: 3}
+      propertyPath: SCORE_VALUE
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 2691970772102141978, guid: 5cf8601d12b02184a817a7339b21c842,
         type: 3}
       propertyPath: m_Name
@@ -13536,6 +13608,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: painting_frame_cubism_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8505474439222439044, guid: f573cc49e13b9aa468e3340245d4f204,
+        type: 3}
+      propertyPath: SCORE_VALUE
+      value: 500
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7746910650893134494, guid: f573cc49e13b9aa468e3340245d4f204, type: 3}
@@ -15615,6 +15692,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 413976415}
     m_Modifications:
+    - target: {fileID: 523120668343892088, guid: 5cf8601d12b02184a817a7339b21c842,
+        type: 3}
+      propertyPath: SCORE_VALUE
+      value: 500
+      objectReference: {fileID: 0}
     - target: {fileID: 2691970772102141978, guid: 5cf8601d12b02184a817a7339b21c842,
         type: 3}
       propertyPath: m_Name
@@ -15736,6 +15818,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 413976415}
     m_Modifications:
+    - target: {fileID: 3396701952427963606, guid: b04021b2d360355488a9e1c7c8f99e6a,
+        type: 3}
+      propertyPath: SCORE_VALUE
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 7121438683177390362, guid: b04021b2d360355488a9e1c7c8f99e6a,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -16202,6 +16289,11 @@ PrefabInstance:
       propertyPath: _score
       value: 500
       objectReference: {fileID: 0}
+    - target: {fileID: 296784636938235959, guid: b667455d06987314684f8e60a49e0410,
+        type: 3}
+      propertyPath: SCORE_VALUE
+      value: 500
+      objectReference: {fileID: 0}
     - target: {fileID: 735362829709762500, guid: b667455d06987314684f8e60a49e0410,
         type: 3}
       propertyPath: m_Name
@@ -16278,6 +16370,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1192913356}
     m_Modifications:
+    - target: {fileID: 925881941588963403, guid: a67415bdb3e42ba4f8f71dd303dfd764,
+        type: 3}
+      propertyPath: headGuardStateContext
+      value: 
+      objectReference: {fileID: 183965374}
     - target: {fileID: 3328432874013822802, guid: a67415bdb3e42ba4f8f71dd303dfd764,
         type: 3}
       propertyPath: m_LocalPosition.x

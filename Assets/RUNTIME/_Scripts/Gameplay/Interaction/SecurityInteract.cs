@@ -19,7 +19,7 @@ public class SecurityInteract : InteractBase
 
     private void Awake()
     {
-        cameraList = GameObject.FindGameObjectsWithTag("SecurityCam");
+        cameraList = GameObject.FindGameObjectsWithTag("CamEnabled");
         motionList = GameObject.FindGameObjectsWithTag("MotionSensor");
         timerText = GetComponentsInChildren<TextMeshPro>()[1];
     }
@@ -48,7 +48,7 @@ public class SecurityInteract : InteractBase
         foreach (GameObject cam in cameraList)
         {
             cam.transform.Find("FOV Visualization").gameObject.SetActive(false);
-            cam.GetComponent<FOVDetection>().enabled = false;
+            cam.GetComponent<CameraDetection>().enabled = false;
             cam.tag = CAM_DISABLED_TAG;
             StartCoroutine(timer());
         }

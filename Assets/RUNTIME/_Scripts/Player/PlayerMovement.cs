@@ -36,8 +36,18 @@ public class PlayerMovement : MonoBehaviour
     }
     private void Update()
     {
-
+        if (navAgent.velocity.magnitude < 0.01f)
+        {
+            playerAnimator.SetBool("IsWalking", false);
+            playerAnimator.SetBool("IsStopped", true);
+        }
+        else
+        {
+            playerAnimator.SetBool("IsWalking", true);
+            playerAnimator.SetBool("IsStopped", false);
+        }
     }
+
     // Update is called once per frame
     void LateUpdate()
     {
