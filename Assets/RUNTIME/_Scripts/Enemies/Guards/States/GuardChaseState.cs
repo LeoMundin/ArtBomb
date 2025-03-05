@@ -14,6 +14,8 @@ public class GuardChaseState : GuardBaseState
     public override void EnterState()
     {
 
+        Debug.Log("Chasing");
+
         // Disable the FOV cone visual.
         context.ToggleFOV(false);
 

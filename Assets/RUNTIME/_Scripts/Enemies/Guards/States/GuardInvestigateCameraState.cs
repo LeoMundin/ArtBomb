@@ -22,6 +22,8 @@ public class GuardInvestigateCameraState : GuardBaseState
 
     public override void EnterState()
     {
+
+        Debug.Log("Investigating");
         // Sets the fov target to be the control room then searches that point
         context.fovTargetTransform = context.controlRoomTransform;
         context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);

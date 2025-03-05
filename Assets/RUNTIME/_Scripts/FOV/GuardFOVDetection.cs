@@ -48,7 +48,7 @@ public class GuardFOVDetection : FOVDetection
     {
 
         string detectedTag = detectedGameObject.tag;
-        
+        Debug.Log(detectedTag);
         switch (detectedTag)
         {
             // If the player is in chase range, chase the player. Otherwise search the detected position.
