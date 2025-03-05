@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2990951489481369154}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ref_CursorController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41,12 +41,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 259066544519587506}
+  - component: {fileID: 2181815666486821780}
   - component: {fileID: 601314464492541616}
   - component: {fileID: 5873274369580048773}
   - component: {fileID: 426290299545196747}
   - component: {fileID: 5935280585952106412}
   m_Layer: 9
-  m_Name: Mesh
+  m_Name: PlayerMesh
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61,14 +62,37 @@ Transform:
   m_GameObject: {fileID: 805337642759072849}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.13, z: 0}
-  m_LocalScale: {x: 1.0619, y: 1.0619, z: 1.0619}
+  m_LocalPosition: {x: 0, y: 1.376, z: 0}
+  m_LocalScale: {x: 2.0755897, y: 2.0755897, z: 2.0755897}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4579295448984402305}
   - {fileID: 6546592814710447649}
   m_Father: {fileID: 6801776737674845369}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &2181815666486821780
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805337642759072849}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.28
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: -0.23, z: 0}
 --- !u!54 &601314464492541616
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -150,7 +174,7 @@ GameObject:
   - component: {fileID: 1854845811934088620}
   - component: {fileID: 5437897931714916660}
   - component: {fileID: 6644893284752707812}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -334,7 +358,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5942449732783351005}
   - component: {fileID: 7017333246325360137}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Marker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -389,7 +413,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5989089676439794882}
   - component: {fileID: 6782494595362981319}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: GunLine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -526,7 +550,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7121149700242841331}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: BallSpawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -558,7 +582,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7559639977202144075}
   - component: {fileID: 2882021322805661583}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Camera Controller
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -622,7 +646,7 @@ GameObject:
   - component: {fileID: 8229455106937552387}
   - component: {fileID: 173147207927746081}
   - component: {fileID: 5505164641250901675}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ref_PlayerController
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -705,7 +729,7 @@ MonoBehaviour:
   pathMaterial: {fileID: 0}
   nonNavigable:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 131648
   playerAnimator: {fileID: 316528322538356649}
 --- !u!114 &3185294557383063361
 MonoBehaviour:
@@ -720,6 +744,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   navAgent: {fileID: 0}
+  movement: {fileID: 0}
+  lookToMouse: {fileID: 0}
   projection: {fileID: 0}
   _ballPrefab: {fileID: 7161659507915591203, guid: a8a49d60a5917f141b03f4704e6c7232,
     type: 3}
@@ -729,7 +755,7 @@ MonoBehaviour:
   _force: 10
   _rotateSpeed: 30
   _bombAmmo: 2
-  _bombAmmoText: {fileID: 0}
+  _bombAmmoTextUI: {fileID: 0}
   _outTravelRangeColour: {r: 1, g: 0.3160377, b: 0.3160377, a: 0}
   _inTravelRangeColour: {r: 0.59523076, g: 1, b: 0.4292453, a: 0}
   _destinationMarker: {fileID: 2507724072012105837}
@@ -742,7 +768,7 @@ MonoBehaviour:
   _pathHeight: 0.2
   _defaceableLayer:
     serializedVersion: 2
-    m_Bits: 2048
+    m_Bits: 133120
   _sprayEffect: {fileID: 844380066242502619}
   _sprayRadius: 2
   _coolDownTime: 3
@@ -752,6 +778,7 @@ MonoBehaviour:
   _FovVisuals: {fileID: 0}
   _fovGameobject: {fileID: 6675487514738802462}
   _sprayReload: {fileID: 0}
+  _sprayReloadText: {fileID: 0}
   _bulletSpeed: 10
   _playerTransform: {fileID: 6801776737674845369}
   _gunLineRenderer: {fileID: 6782494595362981319}
@@ -761,8 +788,8 @@ MonoBehaviour:
   _shootCooldown: 0
   _cooldownLength: 0
   _ammoCount: 2
-  _ammoCountText: {fileID: 0}
-  _interactRange: 2
+  _ammoCountTextUI: {fileID: 0}
+  _interactRange: 1.5
   _playerAnimator: {fileID: 316528322538356649}
 --- !u!114 &5258014277639471782
 MonoBehaviour:
@@ -1047,7 +1074,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8167870808003007071}
   - component: {fileID: 4513968193876748614}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Line
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1182,7 +1209,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5793453513610609534}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: MovementObjects
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1218,7 +1245,7 @@ GameObject:
   - component: {fileID: 4806425150607850034}
   - component: {fileID: 306879241298223544}
   - component: {fileID: 3409543788100978728}
-  m_Layer: 11
+  m_Layer: 0
   m_Name: FOV Visualization
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1319,9 +1346,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7846312122350537051}
   - component: {fileID: 4587155045541800945}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1356,9 +1383,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd11c691393bb2d4c980a65f8c6e7d14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tIME: 0.00001
+  time: 0
   Pause: {fileID: 0}
-  pm: {fileID: 0}
 --- !u!1 &8016187313191037717
 GameObject:
   m_ObjectHideFlags: 0
@@ -1368,7 +1394,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6546592814710447649}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: BulletSpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1384,7 +1410,7 @@ Transform:
   m_GameObject: {fileID: 8016187313191037717}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.196, z: 0.613}
+  m_LocalPosition: {x: 0, y: 0.107, z: 0.348}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1417,6 +1443,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Paint Particle
+      objectReference: {fileID: 0}
+    - target: {fileID: 967472291893856167, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
+        type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
         type: 3}
@@ -1581,7 +1612,7 @@ PrefabInstance:
     - target: {fileID: 7999848475613818977, guid: f58fa68c93b93104b96de0a5a192b550,
         type: 3}
       propertyPath: m_Layer
-      value: 9
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2447,6 +2478,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6319964240315259243, guid: 6e0b46f631855414e9aefd7f4fd35f1c,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7dd1bf667b57c6b499d00ef813ec0f6a, type: 2}
     - target: {fileID: 919132149155446097, guid: 6e0b46f631855414e9aefd7f4fd35f1c,
         type: 3}
       propertyPath: m_Name
