@@ -53,6 +53,7 @@ public class PlayerStateManager : MonoBehaviour
     public FOVDetection _FovVisuals;
     public GameObject _fovGameobject;
     public Image _sprayReload;
+    public Text _sprayReloadText;
 
     [Header("Paint Gun Settings")]
     public int _bulletSpeed;
