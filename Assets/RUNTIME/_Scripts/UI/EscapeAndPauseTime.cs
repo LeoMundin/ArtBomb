@@ -5,11 +5,15 @@ using UnityEngine.InputSystem;
 
 public class EscapeAndPauseTime : MonoBehaviour
 {
-    [SerializeField] private float tIME;
+    #region Variables
+
+    [SerializeField] private float time;
     [SerializeField] private GameObject Pause;
     private PlayerStateManager pm;
     private bool isPaused;
     private CameraController cc;
+
+    #endregion
 
     private void Start()
     {
@@ -30,13 +34,14 @@ public class EscapeAndPauseTime : MonoBehaviour
         }
     }
 
+    //These functions need to be public as they are used by the pause menu
     public void pauseGame()
     {
         pm.enabled = false;
         cc.enabled = false;
         Pause.SetActive(true);
         isPaused = true;
-        Time.timeScale = tIME;
+        Time.timeScale = time;
     }
 
     public void resumeGame()
