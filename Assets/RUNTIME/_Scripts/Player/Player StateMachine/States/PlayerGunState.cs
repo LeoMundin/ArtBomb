@@ -20,8 +20,8 @@ public class PlayerGunState : PlayerBaseState
         pm = manager;
         pm._gunLineRenderer.enabled = true;
         pm._shootCooldown = false;
-        pm._ammoCountText.enabled = true;
-        pm._ammoCountText.text = pm._ammoCount.ToString();
+        pm._ammoCountTextUI.enabled = true;
+        pm._ammoCountTextUI.text = pm._ammoCount.ToString();
         _animator = pm._playerAnimator;
 
         mask = LayerMask.GetMask("Floor");
@@ -42,7 +42,7 @@ public class PlayerGunState : PlayerBaseState
             pm._shootCooldown = true;
             Shoot();
             SoundManager.Playsound(SoundType.GunFire);
-            pm._ammoCountText.text = pm._ammoCount.ToString();
+            pm._ammoCountTextUI.text = pm._ammoCount.ToString();
             pm.EngageCooldown();
         }
         else if (pm.input.Player.Fire.WasReleasedThisFrame() && pm._ammoCount <= 0)
@@ -68,7 +68,7 @@ public class PlayerGunState : PlayerBaseState
     {
         //Disable line renderer when not in use
         pm._gunLineRenderer.enabled = false;
-        pm._ammoCountText.enabled = false;
+        pm._ammoCountTextUI.enabled = false;
         _animator.SetBool("IsStopped", true);
         _animator.SetBool("IsShooting", false);
     }

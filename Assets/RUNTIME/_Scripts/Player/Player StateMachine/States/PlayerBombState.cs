@@ -29,8 +29,8 @@ public class PlayerBombState : PlayerBaseState
         cooldownLength = _timer_cooldown;
         _animator = pm._playerAnimator;
         pm.projection.line.enabled = true;
-        pm._bombAmmoText.enabled = true;
-        pm._bombAmmoText.text = pm._bombAmmo.ToString();
+        pm._bombAmmoTextUI.enabled = true;
+        pm._bombAmmoTextUI.text = pm._bombAmmo.ToString();
 
     }
 
@@ -57,7 +57,7 @@ public class PlayerBombState : PlayerBaseState
 
         pm.projection.line.positionCount = 0;
         pm.projection.line.enabled = false;
-        pm._bombAmmoText.enabled = false;
+        pm._bombAmmoTextUI.enabled = false;
 
     }
 
@@ -130,7 +130,7 @@ public class PlayerBombState : PlayerBaseState
 
         // Update ammo count and UI
         pm._bombAmmo -= 1;
-        pm._bombAmmoText.text = pm._bombAmmo.ToString();
+        pm._bombAmmoTextUI.text = pm._bombAmmo.ToString();
 
         // TODO : Add launch particles
 

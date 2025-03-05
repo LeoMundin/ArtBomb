@@ -1,21 +1,34 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BombAmmoPickup : MonoBehaviour
 {
-    [SerializeField] int newAmmo = 2;
-    PlayerSingleton playerSingleton;
+    #region Variables
 
-    void Start()
-    {
-        playerSingleton = FindFirstObjectByType<PlayerSingleton>();
-    }
+    [SerializeField] private int AMMO_PICKUP_VALUE = 2;
+
+    #endregion
 
     private void OnTriggerEnter()
     {
-        playerSingleton.gameObject.GetComponent<PlayerStateManager>()._bombAmmo += newAmmo;
+        IncreaseBombAmmo();
+
         SoundManager.Playsound(SoundType.AmmoPickUp);
+
         Destroy(gameObject);
+    }
+
+
+    /// <summary> 
+    /// it increases the ammo by the pick up and ui value above
+    /// </summary>
+    private void IncreaseBombAmmo() 
+    {
+        PlayerStateManager pm = PlayerSingleton.Instance.gameObject.GetComponent<PlayerStateManager>();
+
+        pm._bombAmmo += AMMO_PICKUP_VALUE;
+        pm._bombAmmoTextUI.text = pm._bombAmmo.ToString();
     }
 }

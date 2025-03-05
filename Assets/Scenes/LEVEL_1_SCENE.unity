@@ -4602,6 +4602,21 @@ PrefabInstance:
       propertyPath: _ammoCountText
       value: 
       objectReference: {fileID: 859894357}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _bombAmmoTextUI
+      value: 
+      objectReference: {fileID: 928739665}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _ammoCountTextUI
+      value: 
+      objectReference: {fileID: 859894357}
+    - target: {fileID: 3283470640360235417, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4587155045541800945, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: Pause
@@ -4714,10 +4729,35 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3131823376591276829, guid: 904e5da638867784fa7ccf031d608f97,
+        type: 3}
+      propertyPath: _bombAmmo
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131823376591276829, guid: 904e5da638867784fa7ccf031d608f97,
+        type: 3}
+      propertyPath: _bombAmmoText
+      value: 
+      objectReference: {fileID: 928739665}
     - target: {fileID: 3531264895162633696, guid: 904e5da638867784fa7ccf031d608f97,
         type: 3}
       propertyPath: m_Name
       value: BombAmmoPickUp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3531264895162633696, guid: 904e5da638867784fa7ccf031d608f97,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6141760340402403602, guid: 904e5da638867784fa7ccf031d608f97,
+        type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6141760340402403602, guid: 904e5da638867784fa7ccf031d608f97,
+        type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7467041644379332830, guid: 904e5da638867784fa7ccf031d608f97,
         type: 3}
@@ -4727,7 +4767,7 @@ PrefabInstance:
     - target: {fileID: 7467041644379332830, guid: 904e5da638867784fa7ccf031d608f97,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.3001308
+      value: 2.83
       objectReference: {fileID: 0}
     - target: {fileID: 7467041644379332830, guid: 904e5da638867784fa7ccf031d608f97,
         type: 3}
@@ -11967,6 +12007,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2882379345179566077, guid: 74fc854fd2314044b878f6221a9a3e00,
+        type: 3}
+      propertyPath: m_ProvidesContacts
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8605122206908160882, guid: 74fc854fd2314044b878f6221a9a3e00,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -11975,7 +12020,7 @@ PrefabInstance:
     - target: {fileID: 8605122206908160882, guid: 74fc854fd2314044b878f6221a9a3e00,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.3001318
+      value: 2.817
       objectReference: {fileID: 0}
     - target: {fileID: 8605122206908160882, guid: 74fc854fd2314044b878f6221a9a3e00,
         type: 3}
@@ -12021,6 +12066,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: GunAmmoPickUp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8631348230485371663, guid: 74fc854fd2314044b878f6221a9a3e00,
+        type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15146,7 +15196,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 1
-  parent: {fileID: 1925436954}
+  rootObject: {fileID: 0}
+  stateContext: {fileID: 0}
 --- !u!136 &2127948178
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -15296,7 +15347,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 2
-  parent: {fileID: 2340771331569581414}
+  rootObject: {fileID: 0}
+  stateContext: {fileID: 0}
 --- !u!136 &952511914593148213
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -18189,15 +18241,19 @@ MonoBehaviour:
   meshTransform: {fileID: 0}
   fovMeshRenderer: {fileID: 0}
   fovTargetTransform: {fileID: 0}
+  fovTargetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
   patrolCheckpointCollector: {fileID: 0}
-  positionToInvestigate: {x: 0, y: 0, z: 0}
   guardFOVDetection: {fileID: 0}
   projectileSpawnPointTransform: {fileID: 0}
   projectilePrefab: {fileID: 0}
   ATTACK_COOLDOWN_DURATIION: 1.5
   PROJECTILE_SPEED: 1
+  ATTACK_RANGE: 4
   stunDuration: 3
   STUN_REDUCTION_AMOUNT: 0.5
+  CHASE_RANGE: 5
 --- !u!1 &7442304408644057632
 GameObject:
   m_ObjectHideFlags: 0
