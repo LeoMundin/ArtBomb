@@ -2780,7 +2780,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 425060405}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Guard Checkpoint (3)
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
@@ -3035,7 +3035,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 518111563}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Guard Checkpoint (5)
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
@@ -5036,7 +5036,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 705912849}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Guard Checkpoint (4)
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
@@ -6905,6 +6905,11 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.379
       objectReference: {fileID: 0}
+    - target: {fileID: 4317145864761751334, guid: 907e4379a3325f74b9d4eba9f97d658d,
+        type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6562771796846627201, guid: 907e4379a3325f74b9d4eba9f97d658d,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -6955,10 +6960,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6741391263476210914, guid: 907e4379a3325f74b9d4eba9f97d658d,
+        type: 3}
+      propertyPath: targetLayerMask.m_Bits
+      value: 131584
+      objectReference: {fileID: 0}
     - target: {fileID: 6866952265279710896, guid: 907e4379a3325f74b9d4eba9f97d658d,
         type: 3}
       propertyPath: m_Name
       value: Basic Security Guard
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869709321313184777, guid: 907e4379a3325f74b9d4eba9f97d658d,
+        type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7599451954197654474, guid: 907e4379a3325f74b9d4eba9f97d658d,
         type: 3}
@@ -7938,10 +7953,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
+  m_Radius: 0.28
   m_Height: 1
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: -0.23, z: 0}
 --- !u!1 &1166523205
 GameObject:
   m_ObjectHideFlags: 0
@@ -8425,7 +8440,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1210275669}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Guard Checkpoint (1)
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
@@ -9722,7 +9737,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1482176133}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Guard Checkpoint (2)
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}

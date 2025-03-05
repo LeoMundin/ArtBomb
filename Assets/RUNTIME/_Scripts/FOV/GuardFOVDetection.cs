@@ -45,9 +45,6 @@ public class GuardFOVDetection : FOVDetection
     {
 
         string detectedTag = detectedGameObject.tag;
-        
-
-        Debug.Log(detectedTag);
 
         switch (detectedTag)
         {
