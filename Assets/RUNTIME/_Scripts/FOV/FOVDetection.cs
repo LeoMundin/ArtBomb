@@ -35,12 +35,13 @@ public class FOVDetection : MonoBehaviour
         {
 
             Transform targetTransform = radiusCollisonCheck[0].transform;
-            Vector3 directionToTarget = (targetTransform.position - transform.position).normalized;
-            float distanceToTarget = Vector3.Distance(transform.position, targetTransform.position);
+            Debug.Log(targetTransform.gameObject.name);
+            Vector3 directionToTarget = (targetTransform.position - fovRenderer.transform.position);
+            
 
             // Check if the target is within the FOV angle and that there are no obstacles blocking view.
             if (Vector3.Angle(fovRenderer.transform.forward, directionToTarget) < fovRenderer.coneAngle / 2 &&
-                !Physics.Raycast(fovRenderer.transform.position, directionToTarget, distanceToTarget, fovRenderer.obstacleLayer)){
+                !Physics.Raycast(fovRenderer.transform.position, directionToTarget, fovRenderer.coneRadius, fovRenderer.obstacleLayer)){
 
                 OnTargetDetection(targetTransform.gameObject);
 

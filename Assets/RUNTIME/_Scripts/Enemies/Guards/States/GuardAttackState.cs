@@ -69,7 +69,7 @@ public class GuardAttackState : GuardBaseState
     {
 
         context.navAgent.SetDestination(Vector3.zero);
-        context.meshTransform.LookAt(context.fovTargetTransform.position);
+        context.meshTransform.LookAt(context.fovTargetTransform.position,Vector3.up);
 
         if (!onCooldown)
         {
