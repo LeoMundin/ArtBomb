@@ -83,6 +83,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wonkyman
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2b86a247f7011bc40af9eb0f3933bd10,
+        type: 3}
+      propertyPath: m_Layer
+      value: 17
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2b86a247f7011bc40af9eb0f3933bd10,
+        type: 3}
+      propertyPath: m_TagString
+      value: Art
+      objectReference: {fileID: 0}
     - target: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
         type: 3}
       propertyPath: m_Name
@@ -91,7 +101,7 @@ PrefabInstance:
     - target: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
         type: 3}
       propertyPath: m_Layer
-      value: 11
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
         type: 3}
@@ -114,10 +124,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2346762815857557922}
-    - targetCorrespondingSourceObject: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
-        type: 3}
-      insertIndex: -1
       addedObject: {fileID: 6926509980833329679}
     - targetCorrespondingSourceObject: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
         type: 3}
@@ -126,7 +132,11 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5827836197682950581}
+      addedObject: {fileID: 5411108754198760117}
+    - targetCorrespondingSourceObject: {fileID: 6878044628325844903, guid: 2b86a247f7011bc40af9eb0f3933bd10,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2233930700704577366}
   m_SourcePrefab: {fileID: 100100000, guid: 2b86a247f7011bc40af9eb0f3933bd10, type: 3}
 --- !u!1 &1217044284940830898 stripped
 GameObject:
@@ -134,28 +144,6 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 5733212556893622037}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &2346762815857557922
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1217044284940830898}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -7950265389527758294, guid: 2b86a247f7011bc40af9eb0f3933bd10, type: 3}
 --- !u!114 &6926509980833329679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,6 +157,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 1
+  DEFACED_PAINGING_TAG: DefacedPainting
 --- !u!114 &5030397113834963380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,9 +172,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ScorePopUp: {fileID: 4072255579097652399, guid: 72b8e04c9d521c8458dceb0888100b77,
     type: 3}
-  _score: 500
---- !u!64 &5827836197682950581
-MeshCollider:
+  SCORE_VALUE: 1000
+--- !u!208 &5411108754198760117
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1217044284940830898}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 0
+  m_Extents: {x: 0.02, y: 0.019000001, z: 0.02}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.007, y: 0, z: 0.002}
+  m_TimeToStationary: 0.5
+--- !u!65 &2233930700704577366
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -202,10 +207,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -7950265389527758294, guid: 2b86a247f7011bc40af9eb0f3933bd10, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.03166225, y: 0.038599476, z: 0.029050874}
+  m_Center: {x: 0.0071792156, y: 0.017831868, z: 0.0006241696}
 --- !u!1 &4850693046640652868 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2b86a247f7011bc40af9eb0f3933bd10,

@@ -16,8 +16,8 @@ public class GuardSearchState : GuardBaseState
 
     #region Variables
 
+    private Vector3 detectedTargetLastKnownPosition;
     private Queue<Vector3> gridCornerPositions;
-
     private bool gridSearchRequired = false;
 
     #endregion
@@ -25,10 +25,9 @@ public class GuardSearchState : GuardBaseState
     public override void EnterState()
     {
 
-        Debug.Log("Searching");
-
-        // Navigates towards the detected target.
-        context.navAgent.SetDestination(context.detectedTargetTransform.position);
+        // Stores a navigable last known position for the detected target, then navigates to that point.
+        detectedTargetLastKnownPosition = GenerateNearestNavigablePositionFromTarget(context.detectedTargetTransform.position);
+        context.navAgent.SetDestination(detectedTargetLastKnownPosition);
         
     }
 
@@ -70,7 +69,7 @@ public class GuardSearchState : GuardBaseState
     private void InvestigateDetectedPosition()
     {
 
-        float distanceFromSearchPosition = Vector3.Distance(context.guardMeshTransform.position, context.detectedTargetTransform.position);
+        float distanceFromSearchPosition = Vector3.Distance(context.guardMeshTransform.position, detectedTargetLastKnownPosition);
         if (distanceFromSearchPosition <= context.DESTINATION_ACCEPTANCE_RANGE)
         {
 
