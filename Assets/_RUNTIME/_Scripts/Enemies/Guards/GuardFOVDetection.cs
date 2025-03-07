@@ -61,7 +61,7 @@ public class GuardFOVDetection : FOVDetection
 
     private void HandlePlayerTransitions()
     {
-        float distanceFromPlayer = Vector3.Distance(stateContext.meshTransform.position, stateContext.detectedTargetTransform.position);
+        float distanceFromPlayer = Vector3.Distance(stateContext.guardMeshTransform.position, stateContext.detectedTargetTransform.position);
         if (distanceFromPlayer <= stateContext.CHASE_RANGE)
         {
             stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Chase);

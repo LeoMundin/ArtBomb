@@ -13,34 +13,20 @@ public class GuardInvestigateCameraState : GuardBaseState
     public GuardInvestigateCameraState(GuardStateContext context) : base(context) { }
 
 
-    #region Variables
-
-    private const float MIN_DISTANCE_FROM_SEARCH_TARGET = 2f;
-
-    #endregion
-
     public override void EnterState()
     {
-        // Sets the fov target to be the control room then searches that point
+
+        Debug.Log("Checking out painting");
+
+        // Sets the fov target to be the control room then searches that point.
         context.detectedTargetTransform = context.controlRoomTransform;
         context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
-    }
-
-
-    public override void UpdateState()
-    {
 
     }
 
-    public override void TransitionState()
-    {
-        
-    }
-
-    public override void HandleTransitions()
-    {
-       
-    }
+    public override void UpdateState() { }
+    public override void TransitionState(){}
+    public override void HandleTransitions(){}
 
 
 }

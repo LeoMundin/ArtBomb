@@ -20,8 +20,6 @@ public class GuardAttackState : GuardBaseState
     public override void EnterState()
     {
 
-        Debug.Log("Attacking");
-
         // Disable the FOV cone.
         context.ToggleFOV(false);
 
@@ -35,7 +33,6 @@ public class GuardAttackState : GuardBaseState
 
         HandleTransitions();
 
-        // TODO : Play attack ready animation.
         AttackFOVTarget();
 
     }
@@ -51,9 +48,8 @@ public class GuardAttackState : GuardBaseState
     public override void HandleTransitions()
     {
 
-        float distanceFromAttackTarget = Vector3.Distance(context.detectedTargetTransform.position, context.meshTransform.position);
-
-        // When the target is out of attack range, chase.
+        // When within attack range, attack.
+        float distanceFromAttackTarget = Vector3.Distance(context.detectedTargetTransform.position, context.guardMeshTransform.position);
         if (distanceFromAttackTarget > context.ATTACK_RANGE )
         {
             context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Chase);
@@ -62,6 +58,7 @@ public class GuardAttackState : GuardBaseState
 
     }
 
+
     /// <summary>
     /// Stops the nav agent, turns to aim at the fov target and fires a projectile in its direction after a cooldown.
     /// </summary>
@@ -69,18 +66,20 @@ public class GuardAttackState : GuardBaseState
     {
 
         context.navAgent.SetDestination(Vector3.zero);
-        Vector3 temp = new Vector3(context.detectedTargetTransform.position.x, context.detectedTargetTransform.position.y - 1.4f, context.detectedTargetTransform.position.z);
-        context.meshTransform.LookAt(temp);
+
+        Vector3 adjustedTargetPosition = new Vector3(context.detectedTargetTransform.position.x, context.detectedTargetTransform.position.y - 1.4f, context.detectedTargetTransform.position.z);
+        context.guardMeshTransform.LookAt(adjustedTargetPosition);
 
         if (!onCooldown)
         {
+
             // TODO : Play attacking animation.
+
             FireProjectile();
+
             context.StartCoroutine(AttackCooldown());
 
         }
-
-
     }
 
     /// <summary>
@@ -88,12 +87,14 @@ public class GuardAttackState : GuardBaseState
     /// </summary>
     private void FireProjectile()
     {
+
         // Instantiate/spawn the bullet prefab.
         Transform projectileSpawnPoint = context.projectileSpawnPointTransform;
         GameObject spawnedProjectile = MonoBehaviour.Instantiate(context.projectilePrefab, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
 
         //  Add force to the bullet prefab
         spawnedProjectile.GetComponent<Rigidbody>().AddForce(projectileSpawnPoint.forward * context.PROJECTILE_SPEED, ForceMode.Impulse);
+
     }
 
 

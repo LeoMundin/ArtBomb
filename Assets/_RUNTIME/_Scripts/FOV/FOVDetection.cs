@@ -33,9 +33,7 @@ public class FOVDetection : MonoBehaviour
             {
 
                 Transform targetTransform = collider.transform;
-                Debug.Log(targetTransform.gameObject.name);
                 Vector3 directionToTarget = (targetTransform.position - fovRenderer.transform.position);
-
 
                 // Check if the target is within the FOV angle and that there are no obstacles blocking view.
                 if (Vector3.Angle(fovRenderer.transform.forward, directionToTarget) < fovRenderer.coneAngle / 2 &&

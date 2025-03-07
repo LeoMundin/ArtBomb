@@ -11,11 +11,12 @@ public class GuardStateMachine : MonoBehaviour
     #region Variables
 
     private GuardStateContext context;
-    public Dictionary<EGuardStateKey,GuardBaseState> States { get; private set; } = new Dictionary<EGuardStateKey,GuardBaseState>();
 
+    public Dictionary<EGuardStateKey,GuardBaseState> States { get; private set; } = new Dictionary<EGuardStateKey,GuardBaseState>();
     public GuardBaseState currentState { get; private set; }
     public GuardBaseState previousState { get; private set; }
 
+    #endregion
 
     public enum EGuardStateKey
     {
@@ -26,9 +27,6 @@ public class GuardStateMachine : MonoBehaviour
         Stun,
         InvestigateCam
     }
-
-    #endregion
-
 
     /// <summary>
     /// Constructs an instance of each state, adding it to the dictionary, passing it this objects context and assigning them each to the correct state key.
@@ -69,7 +67,6 @@ public class GuardStateMachine : MonoBehaviour
 
     public void SwitchState(EGuardStateKey stateKey)
     {
-
         previousState = currentState;
 
         currentState.TransitionState();

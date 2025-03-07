@@ -11,6 +11,7 @@ public class GuardChaseState : GuardBaseState
     /// <param name="context"> class containing variables needed by guard states. </param>
     public GuardChaseState(GuardStateContext context) : base(context) { }
 
+
     public override void EnterState()
     {
 
@@ -44,17 +45,20 @@ public class GuardChaseState : GuardBaseState
     public override void HandleTransitions()
     {
 
-        float distanceFromChaseTarget = Vector3.Distance(context.detectedTargetTransform.position, context.meshTransform.position);
-
         // When target leaves chase range, search their position.
+        float distanceFromChaseTarget = Vector3.Distance(context.detectedTargetTransform.position, context.guardMeshTransform.position);
         if (distanceFromChaseTarget > context.CHASE_RANGE)
         {
+
             context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
+
         }
         // if target enters attack range, attack them.
         else if(distanceFromChaseTarget <= context.ATTACK_RANGE)
         {
+
             context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Attack);
+
         }
 
     }

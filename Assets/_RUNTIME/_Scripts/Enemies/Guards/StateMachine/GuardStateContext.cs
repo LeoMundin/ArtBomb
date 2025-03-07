@@ -1,66 +1,128 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Splines;
 using UnityEngine.Assertions;
+using UnityEngine.Assertions.Must;
 
 public class GuardStateContext : MonoBehaviour
 {
 
+    #region Variables
+
     [Header("General")]
+    public float DESTINATION_ACCEPTANCE_RANGE = 2f;
     public GuardStateMachine stateMachine;
     public NavMeshAgent navAgent;
-    public Transform meshTransform;
+    public FOVDetection guardFOVDetection;
     public MeshRenderer fovMeshRenderer;
     public Transform detectedTargetTransform;
+    public Transform guardMeshTransform; 
 
     [Header("Patrol")]
+    public int LOOK_AROUND_CHANCE = 50;
     [SerializeField] private PatrolCheckpointCollector patrolCheckpointCollector;
-    public Queue<Vector3> patrolCheckpoints { get; private set; }
-
-    [Header("Attack")]
-    public FOVDetection guardFOVDetection;
-    public Transform projectileSpawnPointTransform;
-    public GameObject projectilePrefab;
-    public float ATTACK_COOLDOWN_DURATIION = 1.5f;
-    public float PROJECTILE_SPEED = 1f;
-    public float ATTACK_RANGE = 4f;
-
-    [Header("Stun")]
-    public float stunDuration = 3f;
-    public float STUN_REDUCTION_AMOUNT = 0.5f;
-
-    [Header("Chase")]
-    public float CHASE_RANGE = 5f;
+    [HideInInspector] public Queue<Vector3> patrolCheckpoints {get;private set;}
 
     [Header("Search")]
-    public float SEARCH_DURATION = 2f;
+    public float GRID_SEARCH_RANGE = 5f;
+
+    [Header("Attack")]
+    public float ATTACK_COOLDOWN_DURATIION = 1.5f;
+    public float ATTACK_RANGE = 4f;
+    public float PROJECTILE_SPEED = 1f;
+    public Transform projectileSpawnPointTransform;
+    public GameObject projectilePrefab;
+
+    [Header("Chase")]
+    public float CHASE_RANGE  = 5f;
+
+    [Header("Stun")]
+    public float STUN_REDUCTION_AMOUNT = 0.5f;
+    public float stunDuration = 3f;
 
     [Header("Investigate Camera")]
     public Transform controlRoomTransform;
 
+    #endregion
+
 
     private void Awake()
     {
-        ValidateContext();
+
+        patrolCheckpoints = patrolCheckpointCollector.patrolCheckpoints;
+
+        AssertContext();
     }
 
-    // TODO : add assersions for all of the variables to prevent them not being assigned.
-    private void ValidateContext()
+    /// <summary>
+    /// Asserts all of the variables used in the Guard State context, to ensure that everything is assigned an appropriate value.
+    /// </summary>
+    private void AssertContext()
     {
 
+        string NOT_NULL_MESSAGE_FORMAT = "No {0} assigned to {1}.";
+        string NOT_EQUAL_MESSAGE_FORMAT = "{0} cannot be equal to 0 on {1}";
+
         #region General
-        Assert.IsNotNull(stateMachine, string.Format("No {0} assigned to {1}", stateMachine, this.name));
-        Assert.IsNotNull(navAgent, string.Format("No {0} assigned to {1}", navAgent, this.name));
-        Assert.IsNotNull(meshTransform, string.Format("No {0} assigned to {1}", meshTransform, this.name));
+
+        Assert.IsNotNull(stateMachine, string.Format(NOT_NULL_MESSAGE_FORMAT, stateMachine, this.name));
+        Assert.IsNotNull(navAgent, string.Format(NOT_NULL_MESSAGE_FORMAT, navAgent, this.name));
+        Assert.IsNotNull(guardFOVDetection, string.Format(NOT_NULL_MESSAGE_FORMAT, guardFOVDetection, this.name));
+        Assert.IsNotNull(fovMeshRenderer, string.Format(NOT_NULL_MESSAGE_FORMAT, fovMeshRenderer, this.name));
+        Assert.IsNotNull(guardMeshTransform, string.Format(NOT_NULL_MESSAGE_FORMAT, guardMeshTransform, this.name));
+        Assert.AreNotEqual(0, DESTINATION_ACCEPTANCE_RANGE, string.Format(NOT_EQUAL_MESSAGE_FORMAT, DESTINATION_ACCEPTANCE_RANGE, this.name));
+
         #endregion
 
 
-        #region Patrolling
-        Assert.IsNotNull(patrolCheckpointCollector, string.Format("No {0} assigned to {1}", patrolCheckpointCollector, this.name));
-        patrolCheckpoints = patrolCheckpointCollector.patrolCheckpoints;
+        #region Patrol
+
+        Assert.AreNotEqual(0, LOOK_AROUND_CHANCE, string.Format(NOT_EQUAL_MESSAGE_FORMAT, LOOK_AROUND_CHANCE, this.name));
+        Assert.IsNotNull(patrolCheckpointCollector, string.Format(NOT_NULL_MESSAGE_FORMAT, patrolCheckpointCollector, this.name));
+        Assert.IsNotNull(patrolCheckpoints, string.Format("{0} failed to fill on {1}, please check that the {2} has child objects assigend to it.", patrolCheckpoints, this.name, patrolCheckpointCollector));
+
         #endregion
+
+
+        #region Search
+
+        Assert.AreNotEqual(0, GRID_SEARCH_RANGE, string.Format(NOT_EQUAL_MESSAGE_FORMAT, GRID_SEARCH_RANGE, this.name));
+
+        #endregion
+
+
+        #region Attack
+
+        Assert.AreNotEqual(0, ATTACK_COOLDOWN_DURATIION, string.Format(NOT_EQUAL_MESSAGE_FORMAT, ATTACK_COOLDOWN_DURATIION, this.name));
+        Assert.AreNotEqual(0, ATTACK_RANGE, string.Format(NOT_EQUAL_MESSAGE_FORMAT, ATTACK_RANGE, this.name));
+        Assert.AreNotEqual(0, PROJECTILE_SPEED, string.Format(NOT_EQUAL_MESSAGE_FORMAT, PROJECTILE_SPEED, this.name));
+        Assert.IsNotNull(projectileSpawnPointTransform, string.Format(NOT_NULL_MESSAGE_FORMAT, projectileSpawnPointTransform, this.name));
+        Assert.IsNotNull(projectilePrefab, string.Format(NOT_NULL_MESSAGE_FORMAT, projectilePrefab, this.name));
+
+        #endregion
+
+
+        #region Chase
+
+        Assert.AreNotEqual(0, CHASE_RANGE, string.Format(NOT_EQUAL_MESSAGE_FORMAT, CHASE_RANGE, this.name));
+
+        #endregion
+
+
+        #region Stun
+
+        Assert.AreNotEqual(0, STUN_REDUCTION_AMOUNT, string.Format(NOT_EQUAL_MESSAGE_FORMAT, STUN_REDUCTION_AMOUNT, this.name));
+        Assert.AreNotEqual(0, stunDuration, string.Format(NOT_EQUAL_MESSAGE_FORMAT, stunDuration, this.name));
+
+        #endregion
+
+
+        #region Investigate Camera
+
+        Assert.IsNotNull(controlRoomTransform, string.Format(NOT_NULL_MESSAGE_FORMAT, controlRoomTransform, this.name));
+
+        #endregion
+
 
     }
 
@@ -72,13 +134,6 @@ public class GuardStateContext : MonoBehaviour
     {
         fovMeshRenderer.enabled = fovStatus;
         guardFOVDetection.enabled = fovStatus;
-    }
-
-    void OnDrawGizmosSelected()
-    {
-        // Draw the chase range
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(meshTransform.position, CHASE_RANGE);
     }
 
 }
