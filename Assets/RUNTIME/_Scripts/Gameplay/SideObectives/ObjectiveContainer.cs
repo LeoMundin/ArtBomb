@@ -19,7 +19,7 @@ public class ObjectiveContainer : MonoBehaviour
 
     private void Awake()
     {
-        //Change this to be conditional based on if the side objective is present
+        //TODO: Change this to be conditional based on if the side objective is present
         art = GameObject.FindGameObjectsWithTag("Art");
         cams = GameObject.FindGameObjectsWithTag("CamEnabled");
         guards = GameObject.FindGameObjectsWithTag("Sentur-E");
