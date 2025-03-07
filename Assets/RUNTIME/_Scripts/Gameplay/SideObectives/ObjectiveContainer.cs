@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.Burst.Intrinsics;
 using UnityEngine;
 
@@ -13,12 +14,22 @@ public class ObjectiveContainer : MonoBehaviour
     GameObject[] art;
     GameObject[] cams;
     GameObject[] guards;
+    
+    GameObject[] objTexts;
+    [HideInInspector] public TextMeshProUGUI objText1;
+    [HideInInspector] public TextMeshProUGUI objText2;
+    [HideInInspector] public TextMeshProUGUI objText3;
 
     bool hasBeenSpotted = false;
     #endregion
 
     private void Awake()
     {
+        objTexts = GameObject.FindGameObjectsWithTag("SideObjectiveText");
+        objText1 = objTexts[2].GetComponent<TextMeshProUGUI>();
+        objText2 = objTexts[1].GetComponent<TextMeshProUGUI>();
+        objText3 = objTexts[0].GetComponent<TextMeshProUGUI>();
+
         //TODO: Change this to be conditional based on if the side objective is present
         art = GameObject.FindGameObjectsWithTag("Art");
         cams = GameObject.FindGameObjectsWithTag("CamEnabled");
@@ -39,6 +50,7 @@ public class ObjectiveContainer : MonoBehaviour
 
         if (artTotalHealth <= 0)
         {
+            objText1.fontStyle = FontStyles.Strikethrough;
             Debug.Log("Side objective complete");
         }
     }

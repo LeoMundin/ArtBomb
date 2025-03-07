@@ -21,8 +21,6 @@ public class ObjectiveManager : MonoBehaviour
     private delegate void Obj3Delegate();
     Obj3Delegate obj3;
 
-    public GameObject[] objTexts;
-
     string vandalText = "Vandalise every artpiece";
     string killText = "Paint all of the cameras";
     string undetectedText = "Don't get spotted by any guards";
@@ -31,7 +29,6 @@ public class ObjectiveManager : MonoBehaviour
     private void Awake()
     {
         oc = GetComponent<ObjectiveContainer>();
-        objTexts = GameObject.FindGameObjectsWithTag("SideObjectiveText");
     }
 
     private void Start()
@@ -41,16 +38,15 @@ public class ObjectiveManager : MonoBehaviour
         {
             case 0:
                 obj1 = oc.VandalAll;
-
-                objTexts[2].GetComponent<TextMeshProUGUI>().text = vandalText;
+                oc.objText1.text = vandalText;
                 break;
             case 1:
                 obj1 = oc.KillCams;
-                objTexts[2].GetComponent<TextMeshProUGUI>().text = killText;
+                oc.objText1.text = killText;
                 break;
             case 2:
                 obj1 = oc.BeUndetected;
-                objTexts[2].GetComponent<TextMeshProUGUI>().text = undetectedText;
+                oc.objText1.text = undetectedText;
                 break;
         }
 
@@ -58,15 +54,15 @@ public class ObjectiveManager : MonoBehaviour
         {
             case 0:
                 obj2 = oc.VandalAll;
-                objTexts[1].GetComponent<TextMeshProUGUI>().text = vandalText;
+                oc.objText2.text = vandalText;
                 break;
             case 1:
                 obj2 = oc.KillCams;
-                objTexts[1].GetComponent<TextMeshProUGUI>().text = killText;
+                oc.objText2.text = killText;
                 break;
             case 2:
                 obj2 = oc.BeUndetected;
-                objTexts[1].GetComponent<TextMeshProUGUI>().text = undetectedText;
+                oc.objText2.text = undetectedText;
                 break;
         }
 
@@ -74,15 +70,15 @@ public class ObjectiveManager : MonoBehaviour
         {
             case 0:
                 obj3 = oc.VandalAll;
-                objTexts[0].GetComponent<TextMeshProUGUI>().text = vandalText;
+                oc.objText3.text = vandalText;
                 break;
             case 1:
                 obj3 = oc.KillCams;
-                objTexts[0].GetComponent<TextMeshProUGUI>().text = killText;
+                oc.objText3.text = killText;
                 break;
             case 2:
                 obj3 = oc.BeUndetected;
-                objTexts[0].GetComponent<TextMeshProUGUI>().text = undetectedText;
+                oc.objText3.text = undetectedText;
                 break;
         }
     }
@@ -93,7 +89,5 @@ public class ObjectiveManager : MonoBehaviour
         obj2();
         obj3();
     }
-
-
 
 }
