@@ -32,7 +32,7 @@ public class GuardSearchState : GuardBaseState
         Debug.Log("Searching");
 
         // Navigates towards the fove target.
-        context.navAgent.SetDestination(context.fovTargetTransform.position);
+        context.navAgent.SetDestination(context.detectedTargetTransform.position);
         
     }
 
@@ -71,7 +71,7 @@ public class GuardSearchState : GuardBaseState
     /// </summary>
     private void InvestigateSearchTarget()
     {
-        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, context.fovTargetTransform.position);
+        float distanceFromSearchPosition = Vector3.Distance(context.meshTransform.position, context.detectedTargetTransform.position);
         if (distanceFromSearchPosition <= MIN_DISTANCE_FROM_SEARCH_TARGET)
         {
 

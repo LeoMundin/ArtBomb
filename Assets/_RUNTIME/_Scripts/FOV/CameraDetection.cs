@@ -36,7 +36,7 @@ public class CameraDetection : FOVDetection
 
         if(headGuardStateContext.stateMachine.currentState == headGuardStateContext.stateMachine.States[GuardStateMachine.EGuardStateKey.Patrol])
         {
-            headGuardStateContext.fovTargetTransform = gameObject.transform;
+            headGuardStateContext.detectedTargetTransform = gameObject.transform;
             headGuardStateContext.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
 
         }

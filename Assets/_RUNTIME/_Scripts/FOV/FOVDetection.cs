@@ -1,20 +1,15 @@
-using NUnit.Framework.Constraints;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.SceneManagement;
+
 
 public class FOVDetection : MonoBehaviour
 {
     #region Variables
 
-    public FOVRenderer fovRenderer;
+    [Tooltip("The layers which will trigger detection.")]
+    [SerializeField] private LayerMask detectableLayerMask;
 
-    // Layer masks to determine what is considered a target and what can obstruct the view
-    [Tooltip("target mask is put on the player allowing the fov to find the player/target")]
-    [SerializeField] private LayerMask targetLayerMask;
+    [SerializeField] protected FOVRenderer fovRenderer;
 
     #endregion
 
@@ -23,34 +18,42 @@ public class FOVDetection : MonoBehaviour
         CheckFOVCone();
     }
 
+
     /// <summary>
-    /// Detects if the player is in the field of view and calculates the distance to the player.
-    /// If the player is detected, it updates the visibility state.
+    /// Performs a sphere cast, filerting out the detectable colliders then filters through all of the detected colliders,
+    /// to see if they are in the detection area and not obscured by a wall.
     /// </summary>
     private void CheckFOVCone()
     {
 
-        Collider[] radiusCollisonCheck = Physics.OverlapSphere(fovRenderer.transform.position, fovRenderer.coneRadius, targetLayerMask);
+        Collider[] radiusCollisonCheck = Physics.OverlapSphere(fovRenderer.transform.position, fovRenderer.coneRadius, detectableLayerMask);
         if (radiusCollisonCheck.Length != 0)
         {
+            foreach (Collider collider in radiusCollisonCheck)
+            {
 
-            Transform targetTransform = radiusCollisonCheck[0].transform;
-            Debug.Log(targetTransform.gameObject.name);
-            Vector3 directionToTarget = (targetTransform.position - fovRenderer.transform.position);
-            
+                Transform targetTransform = collider.transform;
+                Debug.Log(targetTransform.gameObject.name);
+                Vector3 directionToTarget = (targetTransform.position - fovRenderer.transform.position);
 
-            // Check if the target is within the FOV angle and that there are no obstacles blocking view.
-            if (Vector3.Angle(fovRenderer.transform.forward, directionToTarget) < fovRenderer.coneAngle / 2 &&
-                !Physics.Raycast(fovRenderer.transform.position, directionToTarget, fovRenderer.coneRadius, fovRenderer.obstacleLayer)){
 
-                OnTargetDetection(targetTransform.gameObject);
+                // Check if the target is within the FOV angle and that there are no obstacles blocking view.
+                if (Vector3.Angle(fovRenderer.transform.forward, directionToTarget) < fovRenderer.coneAngle / 2 &&
+                    !Physics.Raycast(fovRenderer.transform.position, directionToTarget, fovRenderer.coneRadius, fovRenderer.obstacleLayer))
+                {
 
+                    OnTargetDetection(targetTransform.gameObject);
+
+                }
             }
-            
         }
-       
     }
 
+
+    /// <summary>
+    /// The base function for any code that needs to be performed when a detectable object falls into the FOV cone area.
+    /// </summary>
+    /// <param name="detectedGameObject">Refernce to the GameObject which was detected.</param>
     public virtual void OnTargetDetection(GameObject detectedGameObject)
     {
 

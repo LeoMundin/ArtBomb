@@ -51,7 +51,7 @@ public class GuardAttackState : GuardBaseState
     public override void HandleTransitions()
     {
 
-        float distanceFromAttackTarget = Vector3.Distance(context.fovTargetTransform.position, context.meshTransform.position);
+        float distanceFromAttackTarget = Vector3.Distance(context.detectedTargetTransform.position, context.meshTransform.position);
 
         // When the target is out of attack range, chase.
         if (distanceFromAttackTarget > context.ATTACK_RANGE )
@@ -69,7 +69,7 @@ public class GuardAttackState : GuardBaseState
     {
 
         context.navAgent.SetDestination(Vector3.zero);
-        Vector3 temp = new Vector3(context.fovTargetTransform.position.x, context.fovTargetTransform.position.y - 1.4f, context.fovTargetTransform.position.z);
+        Vector3 temp = new Vector3(context.detectedTargetTransform.position.x, context.detectedTargetTransform.position.y - 1.4f, context.detectedTargetTransform.position.z);
         context.meshTransform.LookAt(temp);
 
         if (!onCooldown)

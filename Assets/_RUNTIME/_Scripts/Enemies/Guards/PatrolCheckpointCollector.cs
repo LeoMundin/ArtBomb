@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Assertions;
 
+/// <summary>
+/// Collates all child objects in the hierachy, into a queue of points which can be used for navigation in the guard patrol state.
+/// </summary>
 public class PatrolCheckpointCollector : MonoBehaviour 
 {
 

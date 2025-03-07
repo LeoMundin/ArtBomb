@@ -25,7 +25,7 @@ public class GuardChaseState : GuardBaseState
         HandleTransitions();
 
         // Move to the detected target.
-        context.navAgent.SetDestination(context.fovTargetTransform.position);
+        context.navAgent.SetDestination(context.detectedTargetTransform.position);
 
     }
 
@@ -44,7 +44,7 @@ public class GuardChaseState : GuardBaseState
     public override void HandleTransitions()
     {
 
-        float distanceFromChaseTarget = Vector3.Distance(context.fovTargetTransform.position, context.meshTransform.position);
+        float distanceFromChaseTarget = Vector3.Distance(context.detectedTargetTransform.position, context.meshTransform.position);
 
         // When target leaves chase range, search their position.
         if (distanceFromChaseTarget > context.CHASE_RANGE)

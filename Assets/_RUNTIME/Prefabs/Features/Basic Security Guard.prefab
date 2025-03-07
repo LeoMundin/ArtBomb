@@ -4563,9 +4563,6 @@ MonoBehaviour:
   meshTransform: {fileID: 2268502870232770168}
   fovMeshRenderer: {fileID: 2006469465904312516}
   fovTargetTransform: {fileID: 0}
-  fovTargetLayerMask:
-    serializedVersion: 2
-    m_Bits: 0
   patrolCheckpointCollector: {fileID: 6488107747086148942}
   guardFOVDetection: {fileID: 6741391263476210914}
   projectileSpawnPointTransform: {fileID: 6250028036000199483}
@@ -4578,7 +4575,6 @@ MonoBehaviour:
   STUN_REDUCTION_AMOUNT: 0.5
   CHASE_RANGE: 5
   SEARCH_DURATION: 2
-  hasAlreadySeenDefacedPainting: 0
   controlRoomTransform: {fileID: 0}
 --- !u!114 &8152456434501468711
 MonoBehaviour:
@@ -4604,10 +4600,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c741dbde39562d4db3c58b308749964, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fovRenderer: {fileID: 1249534602256797870}
-  targetLayerMask:
+  detectableLayerMask:
     serializedVersion: 2
     m_Bits: 131584
+  fovRenderer: {fileID: 1249534602256797870}
 --- !u!1 &6878772508612839397
 GameObject:
   m_ObjectHideFlags: 0
