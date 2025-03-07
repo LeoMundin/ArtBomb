@@ -9,14 +9,20 @@ public class ObjectiveContainer : MonoBehaviour
     #region Variables
 
     float artTotalHealth;
+    float camTotalHealth;
     GameObject[] art;
+    GameObject[] cams;
+    GameObject[] guards;
 
+    bool hasBeenSpotted = false;
     #endregion
 
     private void Awake()
     {
         //Change this to be conditional based on if the side objective is present
         art = GameObject.FindGameObjectsWithTag("Art");
+        cams = GameObject.FindGameObjectsWithTag("CamEnabled");
+        guards = GameObject.FindGameObjectsWithTag("Sentur-E");
     }
 
     #region Objectives
@@ -34,6 +40,41 @@ public class ObjectiveContainer : MonoBehaviour
         if (artTotalHealth <= 0)
         {
             Debug.Log("Side objective complete");
+        }
+    }
+
+    //Paint over all the cameras in the level
+    public void KillCams()
+    {
+        camTotalHealth = 0;
+
+        foreach (GameObject cam in cams)
+        {
+            camTotalHealth += cam.GetComponent<SecurityCamHealth>().currentHealth;
+        }
+
+        if (camTotalHealth <= 0)
+        {
+            Debug.Log("Side objective complete");
+        }
+    }
+
+    //Don't get spotted by the guard
+    public void BeUndetected()
+    {
+
+        if (!hasBeenSpotted)
+        {
+            foreach (GameObject guard in guards)
+            {
+                GuardStateMachine gsm = guard.GetComponentInChildren<GuardStateMachine>();
+
+                if (gsm.currentState.ToString() == "GuardChaseState")
+                {
+                    hasBeenSpotted = true;
+                    //TODO: Fail side objective here
+                }
+            }
         }
     }
 
