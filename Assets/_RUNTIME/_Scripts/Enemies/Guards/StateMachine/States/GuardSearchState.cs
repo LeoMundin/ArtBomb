@@ -93,7 +93,6 @@ public class GuardSearchState : GuardBaseState
             // Move to the next grid corner
             context.navAgent.SetDestination(gridCornerPositions.Peek());
             float distanceFromGridCorner = Vector3.Distance(context.guardMeshTransform.position, gridCornerPositions.Peek());
-            Debug.Log(gridCornerPositions.Peek());
             if (distanceFromGridCorner <= context.DESTINATION_ACCEPTANCE_RANGE)
             {
 

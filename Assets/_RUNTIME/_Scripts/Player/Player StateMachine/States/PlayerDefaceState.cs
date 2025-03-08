@@ -128,7 +128,7 @@ public class PlayerDefaceState : PlayerBaseState
 
     private void SprayTarget(Health targetHealth)
     {
-        Debug.Log("playing");
+
 
         // Launches spray particle
         sprayEffect.Play();

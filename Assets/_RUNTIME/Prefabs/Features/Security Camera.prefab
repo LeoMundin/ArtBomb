@@ -165,7 +165,7 @@ Transform:
   m_GameObject: {fileID: 2358277490781465878}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: -0.697, z: -0}
+  m_LocalPosition: {x: -0, y: -0.02, z: -0.01}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -752,10 +752,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72bf001b2e108064b934f366e27bba5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fovRenderer: {fileID: 8166777221608353068}
-  targetLayerMask:
+  detectableLayerMask:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 0
+  fovRenderer: {fileID: 8166777221608353068}
   headGuardStateContext: {fileID: 0}
 --- !u!208 &7581529689143974926
 NavMeshObstacle:
@@ -883,7 +883,7 @@ Transform:
   m_GameObject: {fileID: 8690361657943112370}
   serializedVersion: 2
   m_LocalRotation: {x: 0.114993885, y: 0.000000029802322, z: -0.000000011175871, w: 0.99336624}
-  m_LocalPosition: {x: -0, y: 1.08, z: -0.476}
+  m_LocalPosition: {x: -0, y: 1.74, z: -0.48}
   m_LocalScale: {x: 13.742682, y: 13.742682, z: 13.742682}
   m_ConstrainProportionsScale: 0
   m_Children:
