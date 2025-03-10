@@ -8,6 +8,7 @@ public class SecurityInteract : InteractBase
 
     [SerializeField] private string CAM_DISABLED_TAG = "CamDisabled";
     [SerializeField] private string CAM_ENABLED_TAG = "CamEnabled";
+    [SerializeField] private string MOTION_SENSOR_TAG = "MotionSensor";
 
     private GameObject[] cameraList;
     private GameObject[] motionList;
@@ -19,8 +20,8 @@ public class SecurityInteract : InteractBase
 
     private void Awake()
     {
-        cameraList = GameObject.FindGameObjectsWithTag("CamEnabled");
-        motionList = GameObject.FindGameObjectsWithTag("MotionSensor");
+        cameraList = GameObject.FindGameObjectsWithTag(CAM_ENABLED_TAG);
+        motionList = GameObject.FindGameObjectsWithTag(MOTION_SENSOR_TAG);
         timerText = GetComponentsInChildren<TextMeshPro>()[1];
     }
 
