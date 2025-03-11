@@ -13,7 +13,7 @@ public class UIHealthManager : MonoBehaviour
         _uiText = GetComponentInChildren<TextMeshProUGUI>();
     }
 
-    private void LateUpdate()
+    private void Update()
     {
         if (_uiText != null && playerHealth != null)
         {

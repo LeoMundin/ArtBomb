@@ -17,6 +17,7 @@ public class AbilityButtons : MonoBehaviour
         pm.SwitchState(pm.defaceState);
     }
 
+    //These functions are called by the ability buttons on the UI
     public void GunButton()
     {
         pm.SwitchState(pm.gunState);
@@ -27,6 +28,7 @@ public class AbilityButtons : MonoBehaviour
         pm.SwitchState(pm.bombState);
     }
 
+    //These functions are called on hover over the ability buttons
     public void DisableMovement()
     {
         moveScript.enabled = false;
