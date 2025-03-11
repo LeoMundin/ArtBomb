@@ -7,13 +7,14 @@ public class MotionSensorIdleState : MotionSensorBaseState
     /// <summary>
     /// Constructs this class passing the context to the base constructor.
     /// </summary>
-    /// <param name="context"> class containing variables needed by guard states. </param>
+    /// <param name="context"> class containing variables needed by motion sensor states. </param>
     public MotionSensorIdleState(MotionSensorStateContext context) : base(context) { }
 
 
     public override void EnterState()
     {
 
+        // Do nothing, just wait for a change in the enviroment.
         Debug.Log("Idling");
 
     }

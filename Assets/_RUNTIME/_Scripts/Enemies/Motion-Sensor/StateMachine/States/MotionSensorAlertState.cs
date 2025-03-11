@@ -8,7 +8,7 @@ public class MotionSensorAlertState : MotionSensorBaseState
     /// <summary>
     /// Constructs this class passing the context to the base constructor.
     /// </summary>
-    /// <param name="context"> class containing variables needed by guard states. </param>
+    /// <param name="context"> class containing variables needed by motion sensor states. </param>
     public MotionSensorAlertState(MotionSensorStateContext context) : base(context) { }
 
 
