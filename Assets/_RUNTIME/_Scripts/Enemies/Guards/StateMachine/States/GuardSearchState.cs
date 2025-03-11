@@ -31,6 +31,7 @@ public class GuardSearchState : GuardBaseState
         detectedTargetLastKnownPosition = GenerateNearestNavigablePositionFromTarget(context.detectedTargetTransform.position);
         context.navAgent.SetDestination(detectedTargetLastKnownPosition);
 
+        //Creates the "searching" particle effect on the guard
         stateEffect = GameObject.Instantiate(context.searchEffect, context.guardMeshTransform.position + new Vector3(0,2.5f,0), Quaternion.identity, context.guardMeshTransform);
     }
 
@@ -59,7 +60,6 @@ public class GuardSearchState : GuardBaseState
     {
         // TODO: reset vision cone
         GameObject.Destroy(stateEffect);
-        Debug.Log("DESTROYED");
     }
 
     public override void HandleTransitions()

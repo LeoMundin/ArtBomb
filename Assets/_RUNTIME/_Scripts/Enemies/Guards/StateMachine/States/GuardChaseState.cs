@@ -16,8 +16,8 @@ public class GuardChaseState : GuardBaseState
     {
 
         // Disable the FOV cone visual.
-        context.ToggleFOV(false);
-
+        //context.ToggleFOV(false);
+        context.fovMeshRenderer.material.color = new Color(1, 0, 0, 0.5f);
     }
 
     public override void UpdateState()
@@ -34,7 +34,7 @@ public class GuardChaseState : GuardBaseState
     {
 
         // Re-enable the FOV cone visual.
-        context.ToggleFOV(true);
+        //context.ToggleFOV(true);
 
     }
 
