@@ -4558,15 +4558,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b19b20100643047429f278ef9f37c1a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DESTINATION_ACCEPTANCE_RANGE: 2
   stateMachine: {fileID: 8152456434501468711}
   navAgent: {fileID: 5527413284300685915}
   guardFOVDetection: {fileID: 6741391263476210914}
   fovMeshRenderer: {fileID: 2006469465904312516}
   detectedTargetTransform: {fileID: 0}
   guardMeshTransform: {fileID: 2268502870232770168}
+  LOOK_AROUND_CHANCE: 50
   patrolCheckpointCollector: {fileID: 6488107747086148942}
-  DESTINATION_ACCEPTANCE_RANGE: 2
   GRID_SEARCH_RANGE: 5
+  searchEffect: {fileID: 2257005079160478463, guid: 18cdbd266c9fb7b419e54458debefc17,
+    type: 3}
   ATTACK_COOLDOWN_DURATIION: 1.5
   ATTACK_RANGE: 3
   PROJECTILE_SPEED: 20

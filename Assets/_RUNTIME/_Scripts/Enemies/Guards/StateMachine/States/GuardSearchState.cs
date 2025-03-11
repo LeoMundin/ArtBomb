@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -19,6 +20,7 @@ public class GuardSearchState : GuardBaseState
     private Vector3 detectedTargetLastKnownPosition;
     private Queue<Vector3> gridCornerPositions;
     private bool gridSearchRequired = false;
+    private GameObject stateEffect;
 
     #endregion
 
@@ -28,7 +30,8 @@ public class GuardSearchState : GuardBaseState
         // Stores a navigable last known position for the detected target, then navigates to that point.
         detectedTargetLastKnownPosition = GenerateNearestNavigablePositionFromTarget(context.detectedTargetTransform.position);
         context.navAgent.SetDestination(detectedTargetLastKnownPosition);
-        
+
+        stateEffect = GameObject.Instantiate(context.searchEffect, context.guardMeshTransform.position + new Vector3(0,2.5f,0), Quaternion.identity, context.guardMeshTransform);
     }
 
 
@@ -55,6 +58,8 @@ public class GuardSearchState : GuardBaseState
     public override void TransitionState()
     {
         // TODO: reset vision cone
+        GameObject.Destroy(stateEffect);
+        Debug.Log("DESTROYED");
     }
 
     public override void HandleTransitions()

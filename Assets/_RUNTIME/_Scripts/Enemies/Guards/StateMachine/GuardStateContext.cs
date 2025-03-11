@@ -25,6 +25,7 @@ public class GuardStateContext : MonoBehaviour
 
     [Header("Search")]
     public float GRID_SEARCH_RANGE = 5f;
+    public GameObject searchEffect;
 
     [Header("Attack")]
     public float ATTACK_COOLDOWN_DURATIION = 1.5f;
