@@ -20,11 +20,13 @@ public class CameraDetection : FOVDetection
 
     public override void OnTargetDetection(GameObject detectedGameObject)
     {
+        fovRenderer.GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 0.5f);
 
         AlertHeadGuardToInvestigateCam();
 
         Debug.Log(String.Format("{0} has been spotted by {1}", detectedGameObject.name, gameObject.name));
 
+        fovRenderer.GetComponent<MeshRenderer>().material.color = new Color(0.65f, 0.65f, 0.65f, 0.5f);
     }
 
 

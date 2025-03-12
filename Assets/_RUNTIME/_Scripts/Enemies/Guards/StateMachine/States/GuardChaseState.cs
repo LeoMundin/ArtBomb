@@ -35,7 +35,7 @@ public class GuardChaseState : GuardBaseState
 
         // Re-enable the FOV cone visual.
         //context.ToggleFOV(true);
-
+        
     }
 
 
@@ -51,7 +51,7 @@ public class GuardChaseState : GuardBaseState
         {
 
             context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
-
+            context.fovMeshRenderer.material.color = new Color(0.65f, 0.65f, 0.65f, 0.5f);
         }
         // if target enters attack range, attack them.
         else if(distanceFromChaseTarget <= context.ATTACK_RANGE)

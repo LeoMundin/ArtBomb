@@ -15,12 +15,14 @@ public class GuardStunState : GuardBaseState
     #region Variables
 
     private bool isStunned;
+    private GameObject stateEffect;
 
     #endregion
 
 
     public override void EnterState()
     {
+        stateEffect = GameObject.Instantiate(context.stunEffect, context.guardMeshTransform.position + new Vector3(0, 1f, 0), Quaternion.identity, context.guardMeshTransform);
 
         // Starts the stun cooldown.
         context.StartCoroutine(StunnedPeriod());
@@ -58,6 +60,8 @@ public class GuardStunState : GuardBaseState
 
         context.navAgent.isStopped = false;
         context.ToggleFOV(true);
+
+        GameObject.Destroy(stateEffect);
 
         context.stateMachine.SwitchToPreviousState();
 

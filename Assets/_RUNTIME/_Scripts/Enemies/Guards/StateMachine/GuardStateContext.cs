@@ -40,6 +40,7 @@ public class GuardStateContext : MonoBehaviour
     [Header("Stun")]
     public float STUN_REDUCTION_AMOUNT = 0.5f;
     public float stunDuration = 3f;
+    public GameObject stunEffect;
 
     [Header("Investigate Camera")]
     public Transform controlRoomTransform;

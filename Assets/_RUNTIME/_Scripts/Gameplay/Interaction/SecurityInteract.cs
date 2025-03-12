@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class SecurityInteract : InteractBase
 {
-
+    #region Variables
     [SerializeField] private string CAM_DISABLED_TAG = "CamDisabled";
     [SerializeField] private string CAM_ENABLED_TAG = "CamEnabled";
     [SerializeField] private string MOTION_SENSOR_TAG = "MotionSensor";
@@ -15,8 +15,12 @@ public class SecurityInteract : InteractBase
     [Range(0,30)]
     [SerializeField] private float seconds = 15f;
     [SerializeField] private TextMeshPro timerText;
+
+    [SerializeField] private GameObject disableEffect;
+
     //secondsValue is the value used in the timer
     private float secondsValue;
+    #endregion
 
     private void Awake()
     {
@@ -48,10 +52,11 @@ public class SecurityInteract : InteractBase
         //Disables all cameras and motion sensors
         foreach (GameObject cam in cameraList)
         {
+            GameObject stunEffect = GameObject.Instantiate(disableEffect, cam.transform.position + new Vector3(-0.1f, 2f, -0.2f), Quaternion.identity, cam.transform);
             cam.transform.Find("FOV Visualization").gameObject.SetActive(false);
             cam.GetComponent<CameraDetection>().enabled = false;
             cam.tag = CAM_DISABLED_TAG;
-            StartCoroutine(timer());
+            StartCoroutine(timer(stunEffect));
         }
         foreach (GameObject motion in motionList)
         {
@@ -62,7 +67,7 @@ public class SecurityInteract : InteractBase
     }
 
     //Waits "seconds" amount of time and then renables all cameras and motion sensors
-    IEnumerator timer() 
+    IEnumerator timer(GameObject effect) 
     {
         yield return new WaitForSeconds(seconds);
         Debug.Log(seconds);
@@ -71,6 +76,7 @@ public class SecurityInteract : InteractBase
             cam.transform.Find("FOV Visualization").gameObject.SetActive(true);
             cam.GetComponent<FOVDetection>().enabled = true;
             cam.tag = CAM_ENABLED_TAG;
+            GameObject.Destroy(effect);
         }
         foreach (GameObject motion in motionList)
         {
