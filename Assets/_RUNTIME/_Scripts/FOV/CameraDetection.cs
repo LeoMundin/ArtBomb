@@ -9,24 +9,29 @@ public class CameraDetection : FOVDetection
 
     #region Global Variables
 
+    [SerializeField] private Transform controlRoomTransform;
     [SerializeField] private GuardStateContext headGuardStateContext;
+    [SerializeField] private float headGuardAlertCooldownDuration = 5f;
+
+    private bool onCooldown;
 
     #endregion
 
     private void Awake()
     {
         Assert.IsNotNull(headGuardStateContext, String.Format("{0} has not had a Head Guard assigned to it.", gameObject.name));
+        Assert.IsNotNull(controlRoomTransform, String.Format("{0} has no Conrol Room Transform assigned to it.", gameObject.name));
     }
 
     public override void OnTargetDetection(GameObject detectedGameObject)
     {
+
         fovRenderer.GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 0.5f);
 
         AlertHeadGuardToInvestigateCam();
 
-        Debug.Log(String.Format("{0} has been spotted by {1}", detectedGameObject.name, gameObject.name));
-
         fovRenderer.GetComponent<MeshRenderer>().material.color = new Color(0.65f, 0.65f, 0.65f, 0.5f);
+
     }
 
 
@@ -35,13 +40,38 @@ public class CameraDetection : FOVDetection
     /// </summary>
     private void AlertHeadGuardToInvestigateCam()
     {
-
-        if(headGuardStateContext.stateMachine.currentState == headGuardStateContext.stateMachine.States[GuardStateMachine.EGuardStateKey.Patrol])
+        if(headGuardStateContext.stateMachine.currentState == headGuardStateContext.stateMachine.States[GuardStateMachine.EGuardStateKey.Patrol] && !onCooldown)
         {
+            Debug.Log("Spotted player");
+            StartCoroutine(Cooldown());
             headGuardStateContext.detectedTargetTransform = gameObject.transform;
             headGuardStateContext.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
 
         }
+    }
 
+
+    /// <summary>
+    /// Sets the search target of the head guard to be the control rooms transform, then set them to search the area around the control room.
+    /// </summary>
+    public void AlertHeadGuardToInvestigateControlRoom()
+    {
+        if (headGuardStateContext.stateMachine.currentState == headGuardStateContext.stateMachine.States[GuardStateMachine.EGuardStateKey.Patrol])
+        {
+
+            headGuardStateContext.detectedTargetTransform = controlRoomTransform;
+            headGuardStateContext.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
+
+        }
+    }
+
+    /// <summary>
+    /// Starts a cooldown delay between each detection of the player.
+    /// </summary>
+    IEnumerator Cooldown()
+    {
+        onCooldown = true;
+        yield return new WaitForSeconds(headGuardAlertCooldownDuration);
+        onCooldown = false;
     }
 }
