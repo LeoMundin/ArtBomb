@@ -5,13 +5,11 @@ using UnityEngine.SceneManagement;
 
 public class SceneController : MonoBehaviour
 {
-    //Assign in inspector
-    [SerializeField] private string sceneName; 
 
-    public void LoadScene()
+    public void LoadScene(string scene)
     {
         Debug.Log("Attempt to load scene");
-        SceneManager.LoadScene(sceneName);
+        SceneManager.LoadScene(scene);
     }
 
     public void CloseGame()
