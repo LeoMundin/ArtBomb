@@ -1489,7 +1489,7 @@ GameObject:
   - component: {fileID: 4370481049664392745}
   - component: {fileID: 9078825379859852145}
   m_Layer: 5
-  m_Name: Text (Legacy)
+  m_Name: OptionsText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1696,13 +1696,13 @@ MonoBehaviour:
       - m_Target: {fileID: 6589671599174144842}
         m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
         m_MethodName: LoadScene
-        m_Mode: 1
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: MAIN_MENU_SCENE
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &6589671599174144842
@@ -1717,7 +1717,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 165699118055d66468adf9b953079bdb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: MAIN_MENU_SCENE
 --- !u!1 &7736914645422120154
 GameObject:
   m_ObjectHideFlags: 0
@@ -1730,7 +1729,7 @@ GameObject:
   - component: {fileID: 3544628335004993408}
   - component: {fileID: 4378744272267830210}
   m_Layer: 5
-  m_Name: Text (Legacy) (1)
+  m_Name: GraphicsText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1848,7 +1847,7 @@ GameObject:
   - component: {fileID: 5721092195641649169}
   - component: {fileID: 892216395881339347}
   m_Layer: 5
-  m_Name: Button (Legacy) (2)
+  m_Name: OptionsButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1992,18 +1991,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 8569760670621942816}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 7279794563993851769}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -2039,6 +2026,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 8569760670621942816}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &8882063123296363000
 GameObject:
