@@ -6,8 +6,9 @@ using UnityEngine;
 
 public class ObjectiveContainer : MonoBehaviour
 {
-    //This script will store ALL of the code for the side objectives which can then be accessed from the ObjectiveManager script
+    //This script will store all of the code for the side objectives which can then be accessed from the ObjectiveManager script
     #region Variables
+    ObjectiveManager om;
 
     float artTotalHealth;
     float camTotalHealth;
@@ -25,15 +26,22 @@ public class ObjectiveContainer : MonoBehaviour
 
     private void Awake()
     {
+        om = GetComponent<ObjectiveManager>();
+
         objTexts = GameObject.FindGameObjectsWithTag("SideObjectiveText");
-        objText1 = objTexts[2].GetComponent<TextMeshProUGUI>();
-        objText2 = objTexts[1].GetComponent<TextMeshProUGUI>();
+        objText1 = objTexts[1].GetComponent<TextMeshProUGUI>();
+        objText2 = objTexts[2].GetComponent<TextMeshProUGUI>();
         objText3 = objTexts[0].GetComponent<TextMeshProUGUI>();
 
         //TODO: Change this to be conditional based on if the side objective is present
         art = GameObject.FindGameObjectsWithTag("Art");
         cams = GameObject.FindGameObjectsWithTag("CamEnabled");
         guards = GameObject.FindGameObjectsWithTag("Sentur-E");
+    }
+
+    public void objComplete(TextMeshProUGUI text)
+    {
+        text.fontStyle = FontStyles.Strikethrough;
     }
 
     #region Objectives
@@ -50,8 +58,7 @@ public class ObjectiveContainer : MonoBehaviour
 
         if (artTotalHealth <= 0)
         {
-            objText1.fontStyle = FontStyles.Strikethrough;
-            Debug.Log("Side objective complete");
+            objComplete(om.vandalSlot);
         }
     }
 
@@ -67,7 +74,7 @@ public class ObjectiveContainer : MonoBehaviour
 
         if (camTotalHealth <= 0)
         {
-            Debug.Log("Side objective complete");
+            objComplete(om.killSlot);
         }
     }
 
