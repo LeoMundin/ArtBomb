@@ -9,6 +9,7 @@ public class CameraDetection : FOVDetection
 
     #region Global Variables
 
+    [SerializeField] private Transform controlRoomTransform;
     [SerializeField] private GuardStateContext headGuardStateContext;
     [SerializeField] private float headGuardAlertCooldownDuration = 5f;
 
@@ -19,6 +20,7 @@ public class CameraDetection : FOVDetection
     private void Awake()
     {
         Assert.IsNotNull(headGuardStateContext, String.Format("{0} has not had a Head Guard assigned to it.", gameObject.name));
+        Assert.IsNotNull(controlRoomTransform, String.Format("{0} has no Conrol Room Transform assigned to it.", gameObject.name));
     }
 
     public override void OnTargetDetection(GameObject detectedGameObject)
@@ -38,7 +40,6 @@ public class CameraDetection : FOVDetection
     /// </summary>
     private void AlertHeadGuardToInvestigateCam()
     {
-
         if(headGuardStateContext.stateMachine.currentState == headGuardStateContext.stateMachine.States[GuardStateMachine.EGuardStateKey.Patrol] && !onCooldown)
         {
             Debug.Log("Spotted player");
@@ -47,7 +48,21 @@ public class CameraDetection : FOVDetection
             headGuardStateContext.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
 
         }
+    }
 
+
+    /// <summary>
+    /// Sets the search target of the head guard to be the control rooms transform, then set them to search the area around the control room.
+    /// </summary>
+    public void AlertHeadGuardToInvestigateControlRoom()
+    {
+        if (headGuardStateContext.stateMachine.currentState == headGuardStateContext.stateMachine.States[GuardStateMachine.EGuardStateKey.Patrol])
+        {
+
+            headGuardStateContext.detectedTargetTransform = controlRoomTransform;
+            headGuardStateContext.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
+
+        }
     }
 
     /// <summary>

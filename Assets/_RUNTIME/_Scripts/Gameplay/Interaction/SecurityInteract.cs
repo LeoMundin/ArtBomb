@@ -76,6 +76,7 @@ public class SecurityInteract : InteractBase
             cam.transform.Find("FOV Visualization").gameObject.SetActive(true);
             cam.GetComponent<FOVDetection>().enabled = true;
             cam.tag = CAM_ENABLED_TAG;
+            cam.GetComponent<CameraDetection>().AlertHeadGuardToInvestigateControlRoom();
             GameObject.Destroy(effect);
         }
         foreach (GameObject motion in motionList)
