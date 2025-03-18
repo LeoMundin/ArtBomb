@@ -14,7 +14,7 @@ public class SecurityCamHealth : Health{
 
     public override void OnDie()
     {
-
+        IncreaseHighScore();
         DisableCamera();
 
         // TODO : Add some sort of dead animation.
@@ -31,4 +31,10 @@ public class SecurityCamHealth : Health{
         fovRenderer.enabled = false;
     }
 
+    private void IncreaseHighScore()
+    {
+        ScoreManager scoreManager = GameManagerSingleton.Instance.gameObject.GetComponent<ScoreManager>();
+        ScoreObject scoreObject = GetComponent<ScoreObject>();
+        scoreManager.highScore = scoreObject.addScore(scoreManager.highScore);
+    }
 }

@@ -541,6 +541,7 @@ GameObject:
   - component: {fileID: 4064271358173384709}
   - component: {fileID: 925881941588963403}
   - component: {fileID: 7581529689143974926}
+  - component: {fileID: 2550555899860469190}
   m_Layer: 17
   m_Name: Security Camera
   m_TagString: CamEnabled
@@ -637,6 +638,21 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: -0.36}
   m_TimeToStationary: 0.5
+--- !u!114 &2550555899860469190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6245703710481577970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b314ccce0711e194ba5afcd4e3c815b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ScorePopUp: {fileID: 4072255579097652399, guid: 72b8e04c9d521c8458dceb0888100b77,
+    type: 3}
+  SCORE_VALUE: 50
 --- !u!1 &7527844619987824469
 GameObject:
   m_ObjectHideFlags: 0
