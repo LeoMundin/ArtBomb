@@ -64,22 +64,25 @@ public class GuardAttackState : GuardBaseState
     /// </summary>
     private void AttackFOVTarget()
     {
-
-        context.navAgent.SetDestination(Vector3.zero);
-
-        Vector3 adjustedTargetPosition = new Vector3(context.detectedTargetTransform.position.x, context.detectedTargetTransform.position.y - 1.4f, context.detectedTargetTransform.position.z);
-        context.guardMeshTransform.LookAt(adjustedTargetPosition);
-
-        if (!onCooldown)
+        if(context.detectedTargetTransform.tag == "Player")
         {
+            context.navAgent.SetDestination(Vector3.zero);
 
-            // TODO : Play attacking animation.
+            Vector3 adjustedTargetPosition = new Vector3(context.detectedTargetTransform.position.x, context.detectedTargetTransform.position.y - 1.4f, context.detectedTargetTransform.position.z);
+            context.guardMeshTransform.LookAt(adjustedTargetPosition);
 
-            FireProjectile();
+            if (!onCooldown)
+            {
 
-            context.StartCoroutine(AttackCooldown());
+                // TODO : Play attacking animation.
 
+                FireProjectile();
+
+                context.StartCoroutine(AttackCooldown());
+
+            }
         }
+        
     }
 
     /// <summary>
