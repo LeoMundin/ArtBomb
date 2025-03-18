@@ -10,6 +10,9 @@ public class CameraDetection : FOVDetection
     #region Global Variables
 
     [SerializeField] private GuardStateContext headGuardStateContext;
+    [SerializeField] private float headGuardAlertCooldownDuration = 5f;
+
+    private bool onCooldown;
 
     #endregion
 
@@ -20,13 +23,13 @@ public class CameraDetection : FOVDetection
 
     public override void OnTargetDetection(GameObject detectedGameObject)
     {
+
         fovRenderer.GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 0.5f);
 
         AlertHeadGuardToInvestigateCam();
 
-        Debug.Log(String.Format("{0} has been spotted by {1}", detectedGameObject.name, gameObject.name));
-
         fovRenderer.GetComponent<MeshRenderer>().material.color = new Color(0.65f, 0.65f, 0.65f, 0.5f);
+
     }
 
 
@@ -36,12 +39,24 @@ public class CameraDetection : FOVDetection
     private void AlertHeadGuardToInvestigateCam()
     {
 
-        if(headGuardStateContext.stateMachine.currentState == headGuardStateContext.stateMachine.States[GuardStateMachine.EGuardStateKey.Patrol])
+        if(headGuardStateContext.stateMachine.currentState == headGuardStateContext.stateMachine.States[GuardStateMachine.EGuardStateKey.Patrol] && !onCooldown)
         {
+            Debug.Log("Spotted player");
+            StartCoroutine(Cooldown());
             headGuardStateContext.detectedTargetTransform = gameObject.transform;
             headGuardStateContext.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
 
         }
 
+    }
+
+    /// <summary>
+    /// Starts a cooldown delay between each detection of the player.
+    /// </summary>
+    IEnumerator Cooldown()
+    {
+        onCooldown = true;
+        yield return new WaitForSeconds(headGuardAlertCooldownDuration);
+        onCooldown = false;
     }
 }
