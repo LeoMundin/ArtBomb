@@ -79,9 +79,9 @@ public class PlayerStateManager : MonoBehaviour
     private int stateIndex;
 
     public PlayerBaseState currentState;
+    public PlayerBaseState previousState;
 
     [HideInInspector] public PlayerDefaceState defaceState = new PlayerDefaceState();
-    //[HideInInspector] public PlayerMoveState moveState = new PlayerMoveState();
     [HideInInspector] public PlayerBombState bombState = new PlayerBombState();
     [HideInInspector] public PlayerIdleState idleState = new PlayerIdleState();
     [HideInInspector] public PlayerGunState gunState = new PlayerGunState();
@@ -98,6 +98,7 @@ public class PlayerStateManager : MonoBehaviour
 
         // Sets intital state to movement
         currentState = idleState;
+        previousState = idleState;
 
         input = new PlayerInput();
 
@@ -119,6 +120,9 @@ public class PlayerStateManager : MonoBehaviour
 
     protected virtual void Update()
     {
+
+        Debug.Log(previousState.ToString());
+
         // Every frame, pass context to the current state from this state manager
         currentState.UpdateState(this);
 
@@ -154,6 +158,24 @@ public class PlayerStateManager : MonoBehaviour
 
     }
 
+    private void Move()
+    {
+        if (currentState != idleState)
+        {
+            previousState = currentState;
+            SwitchState(idleState);
+        }
+        
+    }
+
+    private void ReturnToPreviousState()
+    {
+        if (currentState == idleState)
+        {
+            SwitchState(previousState);
+        }
+    }
+
     #region Input Enable/Disable
 
     /// <summary>
@@ -166,7 +188,8 @@ public class PlayerStateManager : MonoBehaviour
         input.Abilities.PaintBomb.performed += ctx => SwitchState(bombState);
         input.Abilities.Deface.performed += ctx => SwitchState(defaceState);
         input.Abilities.PaintGun.performed += ctx => SwitchState(gunState);
-        //input.Player.Move.performed += ctx => SwitchState(idleState);
+        input.Player.Move.performed += ctx => Move();
+        input.Player.Select.performed += ctx => ReturnToPreviousState();
     }
 
     private void OnDisable()
@@ -175,7 +198,8 @@ public class PlayerStateManager : MonoBehaviour
         input.Abilities.PaintBomb.performed -= ctx => SwitchState(bombState);
         input.Abilities.Deface.performed -= ctx => SwitchState(defaceState);
         input.Abilities.PaintGun.performed -= ctx => SwitchState(gunState);
-        //input.Player.Move.performed -= ctx => SwitchState(idleState);
+        input.Player.Move.performed -= ctx => Move();
+        input.Player.Select.performed -= ctx => ReturnToPreviousState();
     }
 
     #endregion
