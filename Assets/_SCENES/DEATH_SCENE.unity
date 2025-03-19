@@ -370,7 +370,6 @@ GameObject:
   - component: {fileID: 1074299700}
   - component: {fileID: 1074299699}
   - component: {fileID: 1074299698}
-  - component: {fileID: 1074299701}
   m_Layer: 5
   m_Name: Main menu
   m_TagString: Untagged
@@ -442,16 +441,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1074299701}
+      - m_Target: {fileID: 1670145350}
         m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
         m_MethodName: LoadScene
-        m_Mode: 1
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: MAIN_MENU_SCENE
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1074299699
@@ -492,19 +491,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1074299695}
   m_CullTransparentMesh: 1
---- !u!114 &1074299701
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1074299695}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 165699118055d66468adf9b953079bdb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sceneName: MAIN_MENU_SCENE
 --- !u!1 &1368428287
 GameObject:
   m_ObjectHideFlags: 0
@@ -713,6 +699,7 @@ GameObject:
   - component: {fileID: 1670145348}
   - component: {fileID: 1670145347}
   - component: {fileID: 1670145346}
+  - component: {fileID: 1670145350}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -803,6 +790,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1670145350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670145345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 165699118055d66468adf9b953079bdb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1788895723
 GameObject:
   m_ObjectHideFlags: 0
@@ -892,7 +891,6 @@ GameObject:
   - component: {fileID: 1992047672}
   - component: {fileID: 1992047671}
   - component: {fileID: 1992047670}
-  - component: {fileID: 1992047673}
   m_Layer: 5
   m_Name: Back to Game
   m_TagString: Untagged
@@ -964,16 +962,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1992047673}
+      - m_Target: {fileID: 1670145350}
         m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
         m_MethodName: LoadScene
-        m_Mode: 1
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: LEVEL_1_SCENE
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1992047671
@@ -1014,19 +1012,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1992047667}
   m_CullTransparentMesh: 1
---- !u!114 &1992047673
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1992047667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 165699118055d66468adf9b953079bdb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sceneName: LEVEL_1_SCENE
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
