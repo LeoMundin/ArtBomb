@@ -20,6 +20,9 @@ public class FOVRenderer : MonoBehaviour
     private MeshFilter meshFilter;
     private Mesh coneMesh;
 
+    public Color fovConeActiveColour;
+    public Color fovConeInactiveColour;
+
     #region Structs
 
     public struct ViewCastInfo

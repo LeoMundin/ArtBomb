@@ -14,6 +14,7 @@ public class GuardStateContext : MonoBehaviour
     public GuardStateMachine stateMachine;
     public NavMeshAgent navAgent;
     public FOVDetection guardFOVDetection;
+    public FOVRenderer fovRenderer;
     public MeshRenderer fovMeshRenderer;
     public Transform detectedTargetTransform;
     public Transform guardMeshTransform; 
@@ -53,6 +54,8 @@ public class GuardStateContext : MonoBehaviour
 
         patrolCheckpoints = patrolCheckpointCollector.patrolCheckpoints;
 
+        fovMeshRenderer = fovRenderer.GetComponent<MeshRenderer>();
+
         AssertContext();
     }
 
@@ -70,6 +73,7 @@ public class GuardStateContext : MonoBehaviour
         Assert.IsNotNull(stateMachine, string.Format(NOT_NULL_MESSAGE_FORMAT, stateMachine, this.name));
         Assert.IsNotNull(navAgent, string.Format(NOT_NULL_MESSAGE_FORMAT, navAgent, this.name));
         Assert.IsNotNull(guardFOVDetection, string.Format(NOT_NULL_MESSAGE_FORMAT, guardFOVDetection, this.name));
+        Assert.IsNotNull(fovRenderer, string.Format(NOT_NULL_MESSAGE_FORMAT, fovRenderer, this.name));
         Assert.IsNotNull(fovMeshRenderer, string.Format(NOT_NULL_MESSAGE_FORMAT, fovMeshRenderer, this.name));
         Assert.IsNotNull(guardMeshTransform, string.Format(NOT_NULL_MESSAGE_FORMAT, guardMeshTransform, this.name));
         Assert.AreNotEqual(0, DESTINATION_ACCEPTANCE_RANGE, string.Format(NOT_EQUAL_MESSAGE_FORMAT, DESTINATION_ACCEPTANCE_RANGE, this.name));

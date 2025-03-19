@@ -21,7 +21,7 @@ public class GuardAttackState : GuardBaseState
     {
 
         // Disable the FOV cone.
-        context.guardFOVDetection.enabled = false;
+        context.ToggleFOV(false);
 
         // Start the cooldown off straight away to prevent "Insta locking" to the target.
         context.StartCoroutine(AttackCooldown());
@@ -41,7 +41,7 @@ public class GuardAttackState : GuardBaseState
     {
 
         // Re-enable the FOV cone.
-        context.guardFOVDetection.enabled = true;
+        context.ToggleFOV(true);
 
     }
 
@@ -66,9 +66,11 @@ public class GuardAttackState : GuardBaseState
     {
         if(context.detectedTargetTransform.tag == "Player")
         {
+
             context.navAgent.SetDestination(Vector3.zero);
 
-            Vector3 adjustedTargetPosition = new Vector3(context.detectedTargetTransform.position.x, context.detectedTargetTransform.position.y - 1.4f, context.detectedTargetTransform.position.z);
+            // Adjust the position of the target to prevent it from miscalculating its aim.
+            Vector3 adjustedTargetPosition = new Vector3(context.detectedTargetTransform.position.x, context.guardMeshTransform.position.y, context.detectedTargetTransform.position.z);
             context.guardMeshTransform.LookAt(adjustedTargetPosition);
 
             if (!onCooldown)

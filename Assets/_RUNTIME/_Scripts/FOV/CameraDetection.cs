@@ -26,11 +26,10 @@ public class CameraDetection : FOVDetection
     public override void OnTargetDetection(GameObject detectedGameObject)
     {
 
-        fovRenderer.GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 0.5f);
+        fovRenderer.GetComponent<MeshRenderer>().material.color = fovRenderer.fovConeActiveColour;
 
         AlertHeadGuardToInvestigateCam();
 
-        fovRenderer.GetComponent<MeshRenderer>().material.color = new Color(0.65f, 0.65f, 0.65f, 0.5f);
 
     }
 
@@ -72,6 +71,7 @@ public class CameraDetection : FOVDetection
     {
         onCooldown = true;
         yield return new WaitForSeconds(headGuardAlertCooldownDuration);
+        fovRenderer.GetComponent<MeshRenderer>().material.color = fovRenderer.fovConeInactiveColour;
         onCooldown = false;
     }
 }

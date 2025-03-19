@@ -15,9 +15,8 @@ public class GuardChaseState : GuardBaseState
     public override void EnterState()
     {
 
-        // Disable the FOV cone visual.
-        //context.ToggleFOV(false);
-        context.fovMeshRenderer.material.color = new Color(1, 0, 0, 0.5f);
+        // Update the vision cones colour to reflect its status
+        context.fovMeshRenderer.material.color = context.fovRenderer.fovConeActiveColour;
     }
 
     public override void UpdateState()
@@ -32,9 +31,6 @@ public class GuardChaseState : GuardBaseState
 
     public override void TransitionState()
     {
-
-        // Re-enable the FOV cone visual.
-        //context.ToggleFOV(true);
         
     }
 
@@ -51,7 +47,7 @@ public class GuardChaseState : GuardBaseState
         {
 
             context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
-            context.fovMeshRenderer.material.color = new Color(0.65f, 0.65f, 0.65f, 0.5f);
+            context.fovMeshRenderer.material.color = context.fovRenderer.fovConeInactiveColour;
         }
         // if target enters attack range, attack them.
         else if(distanceFromChaseTarget <= context.ATTACK_RANGE)

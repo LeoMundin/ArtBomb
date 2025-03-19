@@ -82,6 +82,7 @@ MonoBehaviour:
   stateMachine: {fileID: 5671796214864599461}
   navAgent: {fileID: 3891229159812286635}
   guardFOVDetection: {fileID: 3299218361203947906}
+  fovRenderer: {fileID: 5999915636147755072}
   fovMeshRenderer: {fileID: 3838844776479985889}
   detectedTargetTransform: {fileID: 0}
   guardMeshTransform: {fileID: 2476576208569315872}
@@ -91,7 +92,7 @@ MonoBehaviour:
   searchEffect: {fileID: 2257005079160478463, guid: 18cdbd266c9fb7b419e54458debefc17,
     type: 3}
   ATTACK_COOLDOWN_DURATIION: 1.5
-  ATTACK_RANGE: 4
+  ATTACK_RANGE: 6
   PROJECTILE_SPEED: 20
   projectileSpawnPointTransform: {fileID: 3789398987915435143}
   projectilePrefab: {fileID: 8139633276513420750, guid: 54783c7645c9c3949ace94d52193e70f,
@@ -950,7 +951,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1336336681158542160}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.31, y: 3.4357, z: -8.2637}
   m_LocalScale: {x: 1.1149, y: 1.1149, z: 1.1149}
   m_ConstrainProportionsScale: 0
@@ -3865,6 +3866,8 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 64
+  fovConeActiveColour: {r: 1, g: 0.18396229, b: 0.18396229, a: 0.6862745}
+  fovConeInactiveColour: {r: 0.735849, g: 0.70461017, b: 0.70461017, a: 0.6862745}
 --- !u!1 &6147792144750934925
 GameObject:
   m_ObjectHideFlags: 0
