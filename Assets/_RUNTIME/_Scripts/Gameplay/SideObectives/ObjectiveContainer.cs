@@ -92,6 +92,7 @@ public class ObjectiveContainer : MonoBehaviour
                 {
                     hasBeenSpotted = true;
                     //TODO: Fail side objective here
+                    om.undetectedSlot.color = Color.red;
                 }
             }
         }
