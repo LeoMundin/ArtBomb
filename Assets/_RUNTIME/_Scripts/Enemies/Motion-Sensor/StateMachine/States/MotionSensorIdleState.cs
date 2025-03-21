@@ -17,6 +17,8 @@ public class MotionSensorIdleState : MotionSensorBaseState
         // Do nothing, just wait for a change in the enviroment.
         Debug.Log("Idling");
 
+        context.detectionAreaMeshRenderer.material.color = context.detectionInactiveColour;
+
     }
 
     public override void UpdateState() { }

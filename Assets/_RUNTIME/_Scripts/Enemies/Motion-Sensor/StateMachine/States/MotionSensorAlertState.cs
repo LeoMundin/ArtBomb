@@ -24,6 +24,8 @@ public class MotionSensorAlertState : MotionSensorBaseState
 
         AlertGuardsInRadius();
 
+        context.detectionAreaMeshRenderer.material.color = context.detectionActiveColour;
+
     }
 
     public override void UpdateState() { }
