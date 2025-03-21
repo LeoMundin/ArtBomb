@@ -21,6 +21,9 @@ public class CameraDetection : FOVDetection
     {
         Assert.IsNotNull(headGuardStateContext, String.Format("{0} has not had a Head Guard assigned to it.", gameObject.name));
         Assert.IsNotNull(controlRoomTransform, String.Format("{0} has no Conrol Room Transform assigned to it.", gameObject.name));
+
+        fovRenderer.GetComponent<MeshRenderer>().material.color = fovRenderer.fovConeInactiveColour;
+
     }
 
     public override void OnTargetDetection(GameObject detectedGameObject)

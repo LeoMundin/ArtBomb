@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7000525663175191114}
   - component: {fileID: 3036074257035442031}
   - component: {fileID: 4230738068793350429}
+  - component: {fileID: 3772802574638302266}
   m_Layer: 0
   m_Name: guard_rail_stand_cubist
   m_TagString: Untagged
@@ -107,3 +108,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.6280786, y: 1.2637787, z: 0.64423054}
   m_Center: {x: 0.00000011920929, y: 0.63188934, z: 0}
+--- !u!208 &3772802574638302266
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5994727173908573888}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.314, y: 0.632, z: 0.32200003}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0.632, z: 0}
+  m_TimeToStationary: 0.5

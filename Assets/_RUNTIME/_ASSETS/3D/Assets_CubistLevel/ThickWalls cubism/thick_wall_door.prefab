@@ -80,11 +80,11 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 39d4f9e8627c91a48be9d4129ab5512c,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4266242963561653154}
+      addedObject: {fileID: 7231633341481070730}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 39d4f9e8627c91a48be9d4129ab5512c,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6651166383157347334}
+      addedObject: {fileID: 8939332427116310321}
   m_SourcePrefab: {fileID: 100100000, guid: 39d4f9e8627c91a48be9d4129ab5512c, type: 3}
 --- !u!1 &1966941509472776480 stripped
 GameObject:
@@ -92,8 +92,8 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 1696330045269036145}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &4266242963561653154
-MeshCollider:
+--- !u!65 &7231633341481070730
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -110,23 +110,27 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1673491614483800401, guid: 39d4f9e8627c91a48be9d4129ab5512c, type: 3}
---- !u!208 &6651166383157347334
-NavMeshObstacle:
+  serializedVersion: 3
+  m_Size: {x: 0.9846163, y: 3.478617, z: 1.0567816}
+  m_Center: {x: -0.49230814, y: 1.7393085, z: -0.5283908}
+--- !u!65 &8939332427116310321
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1966941509472776480}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Shape: 1
-  m_Extents: {x: 1.4990001, y: 1.7390001, z: 0.528}
-  m_MoveThreshold: 0.1
-  m_Carve: 0
-  m_CarveOnlyStationary: 1
-  m_Center: {x: -1.4990001, y: 1.7390001, z: -0.528}
-  m_TimeToStationary: 0.5
+  m_Size: {x: 0.9516387, y: 3.478617, z: 1.0567816}
+  m_Center: {x: -2.5216415, y: 1.7393085, z: -0.5283908}
