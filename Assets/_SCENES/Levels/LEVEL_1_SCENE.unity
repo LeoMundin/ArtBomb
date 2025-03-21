@@ -1720,7 +1720,7 @@ GameObject:
   - component: {fileID: 277824361}
   - component: {fileID: 277824360}
   - component: {fileID: 277824359}
-  - component: {fileID: 277824358}
+  - component: {fileID: 277824362}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -1742,29 +1742,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 906189497}
-  m_LocalEulerAnglesHint: {x: 0, y: -32.118, z: 0}
---- !u!95 &277824358
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 277824356}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 5c3eab830fe6c954394c88d9f9bf8b68, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -32.118, z: 192.00002}
 --- !u!65 &277824359
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1838,6 +1816,23 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 277824356}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!111 &277824362
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277824356}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: 951af196e0ebf26469d9a3ebd8a03c6f, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 951af196e0ebf26469d9a3ebd8a03c6f, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
 --- !u!1 &288701655
 GameObject:
   m_ObjectHideFlags: 0
@@ -12536,6 +12531,29 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4197ef628b3399748922d72f4ea1a824, type: 3}
+--- !u!1 &1526799316 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2816401553032539426, guid: ec37668ccf092b5478a54cef231f51d1,
+    type: 3}
+  m_PrefabInstance: {fileID: 6149485145078039964}
+  m_PrefabAsset: {fileID: 0}
+--- !u!111 &1526799318
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1526799316}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: 8cbde0478a9731e46b3c02da44e4ab74, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 951af196e0ebf26469d9a3ebd8a03c6f, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
 --- !u!4 &1533796250 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2574040768410351170, guid: 4197ef628b3399748922d72f4ea1a824,
@@ -17318,6 +17336,10 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 277824357}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2816401553032539426, guid: ec37668ccf092b5478a54cef231f51d1,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1526799318}
     - targetCorrespondingSourceObject: {fileID: 6394723616893050692, guid: ec37668ccf092b5478a54cef231f51d1,
         type: 3}
       insertIndex: -1
