@@ -8,6 +8,9 @@ public class MotionSensorStateContext : MonoBehaviour
 
     [Header("General")]
     public MotionSensorStateMachine stateMachine;
+    public MeshRenderer detectionAreaMeshRenderer;
+    public Color detectionActiveColour;
+    public Color detectionInactiveColour;
 
     [Header("Alert")]
     public Transform alertOrigin;
@@ -34,6 +37,8 @@ public class MotionSensorStateContext : MonoBehaviour
     {
 
         Assert.IsNotNull(stateMachine,string.Format("State machine cannot be null on {0}.",this.name));
+
+        // TODO : Add other variables
 
     }
 
