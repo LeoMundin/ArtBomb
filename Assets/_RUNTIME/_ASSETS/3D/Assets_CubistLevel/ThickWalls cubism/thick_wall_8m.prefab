@@ -71,7 +71,7 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 0fae770cf9202d244811e0b3a58b629d,
         type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -81,6 +81,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: -1760545312849960730}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0fae770cf9202d244811e0b3a58b629d,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8890102824818623634}
   m_SourcePrefab: {fileID: 100100000, guid: 0fae770cf9202d244811e0b3a58b629d, type: 3}
 --- !u!1 &5085046935231146232 stripped
 GameObject:
@@ -109,3 +113,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 7.9999986, y: 3.4786165, z: 1.055}
   m_Center: {x: -3.9999993, y: 1.7393082, z: -0.5275}
+--- !u!208 &8890102824818623634
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5085046935231146232}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 4, y: 1.7390001, z: 0.527}
+  m_MoveThreshold: 0.1
+  m_Carve: 0
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -4, y: 1.7390001, z: -0.527}
+  m_TimeToStationary: 0.5
