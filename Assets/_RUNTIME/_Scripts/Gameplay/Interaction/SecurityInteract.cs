@@ -12,7 +12,7 @@ public class SecurityInteract : InteractBase
 
     private GameObject[] cameraList;
     private GameObject[] motionList;
-    [Range(0,30)]
+    [Range(0,60)]
     [SerializeField] private float seconds = 15f;
     [SerializeField] private TextMeshPro timerText;
 
