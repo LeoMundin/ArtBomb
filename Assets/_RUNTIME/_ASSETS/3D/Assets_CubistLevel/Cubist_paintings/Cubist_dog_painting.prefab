@@ -464,6 +464,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2d40f2053204a7649a794bb4b23f8602,
         type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2d40f2053204a7649a794bb4b23f8602,
+        type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 42a8086aa25c2f04fb9cf3f2ff9f9b2b, type: 2}
@@ -557,7 +562,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ScorePopUp: {fileID: 4072255579097652399, guid: 72b8e04c9d521c8458dceb0888100b77,
     type: 3}
-  _score: 500
+  SCORE_VALUE: 0
 --- !u!114 &3424480388462564409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -571,6 +576,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 1
+  DEFACED_PAINTING_TAG: DefacedPainting
 --- !u!114 &4806101504879121507
 MonoBehaviour:
   m_ObjectHideFlags: 0
