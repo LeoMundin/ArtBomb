@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GunAmmoPickup : MonoBehaviour
+public class GunAmmoPickup : InteractBase
 {
     #region Variables
 
@@ -10,7 +10,7 @@ public class GunAmmoPickup : MonoBehaviour
 
     #endregion
 
-    private void OnTriggerEnter()
+    public override void OnInteract()
     {
         IncreaseGunAmmo();
 
@@ -18,7 +18,6 @@ public class GunAmmoPickup : MonoBehaviour
 
         Destroy(gameObject);
     }
-
 
     /// <summary> 
     /// it increases the ammo by the pick up and ui value above
