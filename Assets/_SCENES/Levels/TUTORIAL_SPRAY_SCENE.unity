@@ -667,11 +667,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6916771872268910467, guid: 767104af41797564b8e507f941690c4f,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 523453517}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 767104af41797564b8e507f941690c4f, type: 3}
 --- !u!4 &296458751 stripped
 Transform:
@@ -808,34 +804,6 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
---- !u!1 &523453514 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6916771872268910467, guid: 767104af41797564b8e507f941690c4f,
-    type: 3}
-  m_PrefabInstance: {fileID: 296458750}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &523453517
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 523453514}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8897360389503979608, guid: e4fd8193ecea3f2408255d009e79c193, type: 3}
 --- !u!1001 &525080164
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -844,6 +812,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 221294091159919435, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5251326549854668385, guid: 9409da5991850dc4eb3abc034d0cfc19,
         type: 3}
       propertyPath: m_Name
@@ -1214,12 +1187,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 769924811}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &915637512 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6916771872268910467, guid: 767104af41797564b8e507f941690c4f,
-    type: 3}
-  m_PrefabInstance: {fileID: 1038394529}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1038394529
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1296,11 +1263,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6916771872268910467, guid: 767104af41797564b8e507f941690c4f,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1038394533}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 767104af41797564b8e507f941690c4f, type: 3}
 --- !u!4 &1038394530 stripped
 Transform:
@@ -1308,28 +1271,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1038394529}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &1038394533
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 915637512}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8897360389503979608, guid: e4fd8193ecea3f2408255d009e79c193, type: 3}
 --- !u!1 &1103158577
 GameObject:
   m_ObjectHideFlags: 0
@@ -1374,6 +1315,16 @@ PrefabInstance:
       propertyPath: mSlider
       value: 
       objectReference: {fileID: 2143915122}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _bombAmmo
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _ammoCount
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: _sprayReload
@@ -2013,6 +1964,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: door_exit
+      objectReference: {fileID: 0}
+    - target: {fileID: 6482896364775024438, guid: bafa8edb6ffda3e4291bbd1a25505806,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
