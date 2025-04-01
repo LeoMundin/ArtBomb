@@ -681,18 +681,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 296458750}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &416501931 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6302880398928601553, guid: 9409da5991850dc4eb3abc034d0cfc19,
-    type: 3}
-  m_PrefabInstance: {fileID: 525080164}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &485839003
 GameObject:
   m_ObjectHideFlags: 0
@@ -823,10 +811,20 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1762929558349651087, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5251326549854668385, guid: 9409da5991850dc4eb3abc034d0cfc19,
         type: 3}
       propertyPath: m_Name
       value: Ref_Game Imports
+      objectReference: {fileID: 0}
+    - target: {fileID: 5280659370143408132, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7508181012161054029, guid: 9409da5991850dc4eb3abc034d0cfc19,
         type: 3}
@@ -878,11 +876,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7592212765210198218, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7672107301994531056, guid: 9409da5991850dc4eb3abc034d0cfc19,
         type: 3}
       propertyPath: stateManager
       value: 
       objectReference: {fileID: 1397323433}
+    - target: {fileID: 9216452125929079624, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1335,7 +1343,7 @@ PrefabInstance:
         type: 3}
       propertyPath: _sprayReload
       value: 
-      objectReference: {fileID: 416501931}
+      objectReference: {fileID: 1440181835}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: _bombAmmoTextUI
@@ -1590,6 +1598,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a67787a81c30e754b94509be9624d53e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1440181835 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1477707507014547614, guid: 9409da5991850dc4eb3abc034d0cfc19,
+    type: 3}
+  m_PrefabInstance: {fileID: 525080164}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1484176762
