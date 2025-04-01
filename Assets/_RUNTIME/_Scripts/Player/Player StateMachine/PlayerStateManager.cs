@@ -33,7 +33,7 @@ public class PlayerStateManager : MonoBehaviour
     [Header(" - Waypoint")]
     public UnityEngine.Color _outTravelRangeColour;
     public UnityEngine.Color _inTravelRangeColour;
-    public GameObject _destinationMarker; [Tooltip("GameObject for the players target destidnation")]
+    public GameObject _destinationMarker; [Tooltip("GameObject for the players target destination")]
     public LayerMask _nonNavigableLayer; [Tooltip("Mask for any walls or objects that the player does not want to walk on")]
     [Header(" - Path")]
     public LineRenderer _pathLineRenderer;
@@ -131,7 +131,7 @@ public class PlayerStateManager : MonoBehaviour
     /// <summary>
     /// Sets the current state to the new state being passed
     /// </summary>
-    /// <param name="state"> The state being swaped to </param>
+    /// <param name="state"> The state being swapped to </param>
     public void SwitchState(PlayerBaseState state)
     {
         currentState.ExitState(this);
