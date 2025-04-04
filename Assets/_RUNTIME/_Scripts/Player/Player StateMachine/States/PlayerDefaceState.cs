@@ -32,7 +32,7 @@ public class PlayerDefaceState : PlayerBaseState
     #endregion
 
     /// <summary>
-    /// Hugh is commenting This is the enterance state.
+    /// Hugh is commenting This is the entrance state.
     /// Minimal but valid comments - Leo (Lord and master of the code base)
     /// </summary>
     public override void EnterState(PlayerStateManager manager)
@@ -95,7 +95,7 @@ public class PlayerDefaceState : PlayerBaseState
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
         RaycastHit hit;
         
-        // if the mouse hits a defaceable objct,the player has provided input, adn the object is in range
+        // if the mouse hits a defaceable object, the player has provided input, and the object is in range
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer) && (pm._sprayUsed == true))
         {
             movement.enabled = false;

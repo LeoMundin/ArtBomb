@@ -18,10 +18,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LineRenderer pathLineRenderer;
     [SerializeField] private Material pathMaterial;
     [SerializeField] private LayerMask nonNavigable;
+    [SerializeField] private LayerMask defaceObject;
     [SerializeField] Animator playerAnimator;
     private Vector3 playerdestination;
+    private Vector3 standLocation;
 
-    
+
 
     private bool destinationSelected;
     private Vector3 mousePos;
@@ -64,19 +66,42 @@ public class PlayerMovement : MonoBehaviour
         if (!destinationSelected)
         {
 
-            
             RaycastHit hit;
-            if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePos), out hit, Mathf.Infinity, nonNavigable))
+            //If player clicks on a defaceable object
+            if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePos), out hit, Mathf.Infinity, defaceObject))
             {
+                List<Marker> playerspots = new List<Marker>(hit.transform.gameObject.GetComponentsInChildren<Marker>());
 
+                Vector3 tempVector = new Vector3(100,100,100);
+                
+                if (playerspots.Count > 0)
+                {
+                    foreach(Marker t in playerspots)
+                    {
+                        if (tempVector.magnitude >= (transform.position - t.transform.position).magnitude)
+                        {
+                            tempVector = transform.position - t.transform.position;
+                            standLocation = new Vector3(t.transform.position.x, transform.position.y, t.transform.position.z);
+                        }
+                    }
+                }
+                Debug.Log(playerspots);
+                destinationSelected = true;
+                navAgent.SetDestination(standLocation);
+                playerdestination = standLocation;
+
+                StartCoroutine(MovementCooldown());
+            }
+            else if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePos), out hit, Mathf.Infinity, nonNavigable))
+            {
                 // Enable marker.
                 destinationSelected = true;
                 destinationMarker.transform.position = hit.point;
                 destinationMarker.SetActive(true);
-               // playerAnimator.SetBool("IsStopped", false);
-             //   playerAnimator.SetBool("IsWalking", true);
+                // playerAnimator.SetBool("IsStopped", false);
+                //   playerAnimator.SetBool("IsWalking", true);
                 // Move to location.
-                navAgent.SetDestination( hit.point);
+                navAgent.SetDestination(hit.point);
                 playerdestination = hit.point;
 
                 //              playerAnimator.SetBool("IsWalking", false );
@@ -89,7 +114,6 @@ public class PlayerMovement : MonoBehaviour
                 //soundmanager.playsound(soundtype.playerwalk)
 
                 StartCoroutine(MovementCooldown());
-
             }
 
         }
