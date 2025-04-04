@@ -7,7 +7,7 @@ using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
-    #region veriables
+    #region Variables
 
     private PlayerInput input;
 
@@ -22,6 +22,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] Animator playerAnimator;
     private Vector3 playerdestination;
     private Vector3 standLocation;
+    private bool toSpray;
+    private PlayerStateManager pm;
 
 
 
@@ -48,13 +50,13 @@ public class PlayerMovement : MonoBehaviour
             playerAnimator.SetBool("IsWalking", true);
             playerAnimator.SetBool("IsStopped", false);
         }
+
     }
 
-    // Update is called once per frame
     void LateUpdate()
     {
 
-         UpadatePathRenderer();
+         UpdatePathRenderer();
 
     }
 
@@ -73,7 +75,6 @@ public class PlayerMovement : MonoBehaviour
                 List<Marker> playerspots = new List<Marker>(hit.transform.gameObject.GetComponentsInChildren<Marker>());
 
                 Vector3 tempVector = new Vector3(100,100,100);
-                
                 if (playerspots.Count > 0)
                 {
                     foreach(Marker t in playerspots)
@@ -85,12 +86,18 @@ public class PlayerMovement : MonoBehaviour
                         }
                     }
                 }
-                Debug.Log(playerspots);
+
                 destinationSelected = true;
+                destinationMarker.transform.position = standLocation;
+                destinationMarker.SetActive(true);
                 navAgent.SetDestination(standLocation);
                 playerdestination = standLocation;
+                pathLineRenderer.enabled = true;
 
+                toSpray = true;
                 StartCoroutine(MovementCooldown());
+                StartCoroutine(MovingToTarget(hit.collider.GetComponent<Health>()));
+                
             }
             else if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePos), out hit, Mathf.Infinity, nonNavigable))
             {
@@ -121,7 +128,7 @@ public class PlayerMovement : MonoBehaviour
     }
 
 
-    private void UpadatePathRenderer()
+    private void UpdatePathRenderer()
     {
 
         Vector3[] pathCorners = navAgent.path.corners;
@@ -137,6 +144,15 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
+    private void ForceSpray(GameObject sprayTarget)
+    {
+        if (toSpray && transform.position == standLocation)
+        {
+            pm.SwitchState(pm.defaceState);
+            pm.defaceState.Spray(sprayTarget.GetComponent<Health>());
+            toSpray = false;
+        }
+    }
 
     IEnumerator MovementCooldown()
     {
@@ -147,7 +163,20 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
-
+    IEnumerator MovingToTarget(Health health)
+    {
+        while (toSpray)
+        {
+            if (transform.position == standLocation)
+            {
+                pm.SwitchState(pm.defaceState);
+                pm.defaceState.Spray(health);
+                toSpray = false;
+            }
+            yield return null;
+        }
+        
+    }
 
 
     private void OnEnable()
