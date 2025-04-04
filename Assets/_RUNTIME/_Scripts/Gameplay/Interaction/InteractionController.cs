@@ -13,7 +13,7 @@ public class InteractionController : MonoBehaviour
 
     void Awake()
     {
-        _mask = LayerMask.GetMask("Interactable", "SecurityCam");
+        _mask = LayerMask.GetMask("Interactable", "Defaceable");
         _pm = FindFirstObjectByType<PlayerStateManager>();
     }
 
