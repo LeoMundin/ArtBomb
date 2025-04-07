@@ -167,7 +167,7 @@ public class PlayerMovement : MonoBehaviour
     {
         while (toSpray)
         {
-            if (transform.position == standLocation)
+            if (transform.position == standLocation && pm._sprayUsed)
             {
                 Debug.Log("IM DOING THE THING");
                 pm.SwitchState(pm.defaceState);
