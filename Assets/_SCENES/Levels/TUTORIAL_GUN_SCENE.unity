@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 0bf2a5103590ea2408cdaadf9b3fee8e, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -2319,7 +2319,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4188435623637210956, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1973754155}
   m_SourcePrefab: {fileID: 100100000, guid: 11aa171b34a08c34998fb38abb71b91e, type: 3}
 --- !u!114 &822401501 stripped
 MonoBehaviour:
@@ -2327,7 +2331,7 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 822401500}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1973754153}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6ba22c5a14d89b642948f0ff6d600abe, type: 3}
@@ -2497,6 +2501,21 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1477707507014547614, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1703521579274137995, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4498558296510830765, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5251326549854668385, guid: 9409da5991850dc4eb3abc034d0cfc19,
         type: 3}
       propertyPath: m_Name
@@ -2506,6 +2525,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5280659370143408132, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6302880398928601553, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7508181012161054029, guid: 9409da5991850dc4eb3abc034d0cfc19,
         type: 3}
@@ -2562,6 +2591,11 @@ PrefabInstance:
       propertyPath: stateManager
       value: 
       objectReference: {fileID: 822401501}
+    - target: {fileID: 9216452125929079624, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4890,6 +4924,24 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 739287852}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1973754153 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4188435623637210956, guid: 11aa171b34a08c34998fb38abb71b91e,
+    type: 3}
+  m_PrefabInstance: {fileID: 822401500}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1973754155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1973754153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ca100937cb74044a88935583fb34a9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1981625651
 GameObject:
   m_ObjectHideFlags: 0
