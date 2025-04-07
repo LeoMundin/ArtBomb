@@ -37,6 +37,7 @@ public class PlayerMovement : MonoBehaviour
 
         // excludes all layers except the chosen layer
         nonNavigable = ~nonNavigable;
+        pm = GetComponent<PlayerStateManager>();
     }
     private void Update()
     {
@@ -50,7 +51,6 @@ public class PlayerMovement : MonoBehaviour
             playerAnimator.SetBool("IsWalking", true);
             playerAnimator.SetBool("IsStopped", false);
         }
-
     }
 
     void LateUpdate()
@@ -169,6 +169,7 @@ public class PlayerMovement : MonoBehaviour
         {
             if (transform.position == standLocation)
             {
+                Debug.Log("IM DOING THE THING");
                 pm.SwitchState(pm.defaceState);
                 pm.defaceState.Spray(health);
                 toSpray = false;
