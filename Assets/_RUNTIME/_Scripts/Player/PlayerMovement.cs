@@ -7,7 +7,7 @@ using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
-    #region veriables
+    #region Variables
 
     private PlayerInput input;
 
@@ -18,10 +18,14 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LineRenderer pathLineRenderer;
     [SerializeField] private Material pathMaterial;
     [SerializeField] private LayerMask nonNavigable;
+    [SerializeField] private LayerMask defaceObject;
     [SerializeField] Animator playerAnimator;
     private Vector3 playerdestination;
+    private Vector3 standLocation;
+    private bool toSpray;
+    private PlayerStateManager pm;
 
-    
+
 
     private bool destinationSelected;
     private Vector3 mousePos;
@@ -33,6 +37,7 @@ public class PlayerMovement : MonoBehaviour
 
         // excludes all layers except the chosen layer
         nonNavigable = ~nonNavigable;
+        pm = GetComponent<PlayerStateManager>();
     }
     private void Update()
     {
@@ -48,11 +53,10 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void LateUpdate()
     {
 
-         UpadatePathRenderer();
+         UpdatePathRenderer();
 
     }
 
@@ -64,19 +68,47 @@ public class PlayerMovement : MonoBehaviour
         if (!destinationSelected)
         {
 
-            
             RaycastHit hit;
-            if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePos), out hit, Mathf.Infinity, nonNavigable))
+            //If player clicks on a defaceable object
+            if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePos), out hit, Mathf.Infinity, defaceObject))
             {
+                List<Marker> playerspots = new List<Marker>(hit.transform.gameObject.GetComponentsInChildren<Marker>());
 
+                Vector3 tempVector = new Vector3(100,100,100);
+                if (playerspots.Count > 0)
+                {
+                    foreach(Marker t in playerspots)
+                    {
+                        if (tempVector.magnitude >= (transform.position - t.transform.position).magnitude)
+                        {
+                            tempVector = transform.position - t.transform.position;
+                            standLocation = new Vector3(t.transform.position.x, transform.position.y, t.transform.position.z);
+                        }
+                    }
+                }
+
+                destinationSelected = true;
+                destinationMarker.transform.position = standLocation;
+                destinationMarker.SetActive(true);
+                navAgent.SetDestination(standLocation);
+                playerdestination = standLocation;
+                pathLineRenderer.enabled = true;
+
+                toSpray = true;
+                StartCoroutine(MovementCooldown());
+                StartCoroutine(MovingToTarget(hit.collider.GetComponent<Health>()));
+                
+            }
+            else if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePos), out hit, Mathf.Infinity, nonNavigable))
+            {
                 // Enable marker.
                 destinationSelected = true;
                 destinationMarker.transform.position = hit.point;
                 destinationMarker.SetActive(true);
-               // playerAnimator.SetBool("IsStopped", false);
-             //   playerAnimator.SetBool("IsWalking", true);
+                // playerAnimator.SetBool("IsStopped", false);
+                //   playerAnimator.SetBool("IsWalking", true);
                 // Move to location.
-                navAgent.SetDestination( hit.point);
+                navAgent.SetDestination(hit.point);
                 playerdestination = hit.point;
 
                 //              playerAnimator.SetBool("IsWalking", false );
@@ -89,7 +121,6 @@ public class PlayerMovement : MonoBehaviour
                 //soundmanager.playsound(soundtype.playerwalk)
 
                 StartCoroutine(MovementCooldown());
-
             }
 
         }
@@ -97,7 +128,7 @@ public class PlayerMovement : MonoBehaviour
     }
 
 
-    private void UpadatePathRenderer()
+    private void UpdatePathRenderer()
     {
 
         Vector3[] pathCorners = navAgent.path.corners;
@@ -113,6 +144,15 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
+    private void ForceSpray(GameObject sprayTarget)
+    {
+        if (toSpray && transform.position == standLocation)
+        {
+            pm.SwitchState(pm.defaceState);
+            pm.defaceState.Spray(sprayTarget.GetComponent<Health>());
+            toSpray = false;
+        }
+    }
 
     IEnumerator MovementCooldown()
     {
@@ -123,7 +163,21 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
-
+    IEnumerator MovingToTarget(Health health)
+    {
+        while (toSpray)
+        {
+            if (transform.position == standLocation && pm._sprayUsed)
+            {
+                Debug.Log("IM DOING THE THING");
+                pm.SwitchState(pm.defaceState);
+                pm.defaceState.Spray(health);
+                toSpray = false;
+            }
+            yield return null;
+        }
+        
+    }
 
 
     private void OnEnable()
