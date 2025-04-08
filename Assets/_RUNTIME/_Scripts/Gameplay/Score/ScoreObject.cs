@@ -9,6 +9,9 @@ public class ScoreObject : MonoBehaviour
     [SerializeField] private GameObject ScorePopUp;
     [SerializeField] private int SCORE_VALUE;
 
+    private List<Marker> playerspots;
+    private GameObject visuals;
+
     /// <summary>
     /// Increments the highscore by the value of the ScoreObject.
     /// </summary>
@@ -24,6 +27,28 @@ public class ScoreObject : MonoBehaviour
         instatiatedObject.GetComponent<TextMeshPro>().text = "$" + SCORE_VALUE;
 
         return currentHighScore;
+    }
+
+    private void Awake()
+    {
+        playerspots = new List<Marker>(GetComponentsInChildren<Marker>());
+    }
+    private void OnMouseOver()
+    {
+        foreach(Marker marker in playerspots)
+        {
+            visuals = marker.transform.GetChild(0).gameObject;
+            visuals.SetActive(true);
+        }   
+    }
+
+    private void OnMouseExit()
+    {
+        foreach (Marker marker in playerspots)
+        {
+            visuals = marker.transform.GetChild(0).gameObject;
+            visuals.SetActive(false);
+        }
     }
 }
 
