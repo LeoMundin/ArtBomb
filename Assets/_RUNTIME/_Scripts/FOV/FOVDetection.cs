@@ -20,7 +20,7 @@ public class FOVDetection : MonoBehaviour
 
 
     /// <summary>
-    /// Performs a sphere cast, filerting out the detectable colliders then filters through all of the detected colliders,
+    /// Performs a sphere cast, filtering out the detectable colliders then filters through all of the detected colliders,
     /// to see if they are in the detection area and not obscured by a wall.
     /// </summary>
     private void CheckFOVCone()

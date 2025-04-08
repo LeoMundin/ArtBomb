@@ -26,6 +26,7 @@ public class SecurityCamHealth : Health{
     /// </summary>
     private void DisableCamera()
     {
+        gameObject.layer = 19;
         gameObject.tag = CAM_DISABLED_TAG;
         cameraDetection.enabled = false;
         fovRenderer.enabled = false;

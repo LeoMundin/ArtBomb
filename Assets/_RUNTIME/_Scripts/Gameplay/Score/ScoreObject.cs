@@ -35,11 +35,14 @@ public class ScoreObject : MonoBehaviour
     }
     private void OnMouseOver()
     {
-        foreach(Marker marker in playerspots)
+        if(GetComponent<Health>().currentHealth > 0)
         {
-            visuals = marker.transform.GetChild(0).gameObject;
-            visuals.SetActive(true);
-        }   
+            foreach (Marker marker in playerspots)
+            {
+                visuals = marker.transform.GetChild(0).gameObject;
+                visuals.SetActive(true);
+            }
+        }  
     }
 
     private void OnMouseExit()

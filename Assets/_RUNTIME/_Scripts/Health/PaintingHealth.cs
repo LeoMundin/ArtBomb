@@ -16,7 +16,7 @@ public class PaintingHealth : Health
     {
 
         IncreaseHighScore();
-
+        gameObject.layer = 19;
         gameObject.tag = DEFACED_PAINTING_TAG;
 
         Debug.Log("Added Score");
