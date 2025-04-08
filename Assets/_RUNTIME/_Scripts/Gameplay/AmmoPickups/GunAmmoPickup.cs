@@ -1,33 +1,36 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
-public class BombAmmoPickup : InteractBase
+public class GunAmmoPickup : InteractBase
 {
     #region Variables
 
     [SerializeField] private int AMMO_PICKUP_VALUE = 2;
+    [SerializeField] private bool infinite;
 
     #endregion
 
     public override void OnInteract()
     {
-        IncreaseBombAmmo();
+        IncreaseGunAmmo();
 
         SoundManager.Playsound(SoundType.AmmoPickUp);
 
-        Destroy(gameObject);
+        if (!infinite)
+        {
+            Destroy(gameObject);
+        }
     }
 
     /// <summary> 
     /// it increases the ammo by the pick up and ui value above
     /// </summary>
-    private void IncreaseBombAmmo() 
+    private void IncreaseGunAmmo()
     {
         PlayerStateManager pm = PlayerSingleton.Instance.gameObject.GetComponent<PlayerStateManager>();
 
-        pm._bombAmmo += AMMO_PICKUP_VALUE;
-        pm._bombAmmoTextUI.text = pm._bombAmmo.ToString();
+        pm._ammoCount += AMMO_PICKUP_VALUE;
+        pm._ammoCountTextUI.text = pm._ammoCount.ToString();
     }
 }
