@@ -10,15 +10,15 @@ public class BulletCollision : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.GetComponent<Health>())
-        { 
+        if(collision.collider.tag != "Player")
+        {
+            if (collision.gameObject.GetComponent<Health>())
             {
                 collision.gameObject.GetComponent<Health>().TakeDamage(1);
             }
+
+            Instantiate(splatDecals[Random.Range(0, splatDecals.Length)], collision.contacts[0].point, Quaternion.LookRotation(-collision.contacts[0].normal, Vector3.up));
+            Destroy(gameObject);
         }
-
-        Instantiate(splatDecals[Random.Range(0, splatDecals.Length)], collision.contacts[0].point, Quaternion.LookRotation(-collision.contacts[0].normal, Vector3.up));
-
-        Destroy(gameObject);
     }
 }
