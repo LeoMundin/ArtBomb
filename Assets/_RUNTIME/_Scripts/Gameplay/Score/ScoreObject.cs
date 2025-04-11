@@ -11,6 +11,8 @@ public class ScoreObject : MonoBehaviour
 
     private List<Marker> playerspots;
     private GameObject visuals;
+    private GameObject closestMarker;
+    private Transform playerTransform;
 
     /// <summary>
     /// Increments the highscore by the value of the ScoreObject.
@@ -32,16 +34,24 @@ public class ScoreObject : MonoBehaviour
     private void Awake()
     {
         playerspots = new List<Marker>(GetComponentsInChildren<Marker>());
+        playerTransform = FindFirstObjectByType<PlayerSingleton>().transform;
     }
     private void OnMouseOver()
     {
-        if(GetComponent<Health>().currentHealth > 0)
+        Vector3 tempVector = new Vector3(100, 100, 100);
+        if (GetComponent<Health>().currentHealth > 0)
         {
             foreach (Marker marker in playerspots)
             {
-                visuals = marker.transform.GetChild(0).gameObject;
-                visuals.SetActive(true);
+                if (tempVector.magnitude >= (playerTransform.position - marker.transform.position).magnitude)
+                {
+                    tempVector = playerTransform.position - marker.transform.position;
+                    closestMarker = marker.gameObject;
+                }
+                
             }
+            visuals = closestMarker.transform.GetChild(0).gameObject;
+            visuals.SetActive(true);
         }  
     }
 

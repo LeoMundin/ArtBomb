@@ -72,9 +72,11 @@ public class PlayerMovement : MonoBehaviour
             //If player clicks on a defaceable object
             if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePos), out hit, Mathf.Infinity, defaceObject))
             {
+                //Get all of the potential deface spots the player can move to
                 List<Marker> playerspots = new List<Marker>(hit.transform.gameObject.GetComponentsInChildren<Marker>());
 
                 Vector3 tempVector = new Vector3(100,100,100);
+                //Sort through deface spots to find the nearest one to the player
                 if (playerspots.Count > 0)
                 {
                     foreach(Marker t in playerspots)
