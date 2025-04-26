@@ -10,6 +10,7 @@ public class GuardStateContext : MonoBehaviour
     #region Variables
 
     [Header("General")]
+    public GuardAnimatorController animatorController;
     public float DESTINATION_ACCEPTANCE_RANGE = 2f;
     public GuardStateMachine stateMachine;
     public NavMeshAgent navAgent;
@@ -69,7 +70,7 @@ public class GuardStateContext : MonoBehaviour
         string NOT_EQUAL_MESSAGE_FORMAT = "{0} cannot be equal to 0 on {1}";
 
         #region General
-
+        Assert.IsNotNull(animatorController, string.Format(NOT_NULL_MESSAGE_FORMAT, animatorController, this.name));
         Assert.IsNotNull(stateMachine, string.Format(NOT_NULL_MESSAGE_FORMAT, stateMachine, this.name));
         Assert.IsNotNull(navAgent, string.Format(NOT_NULL_MESSAGE_FORMAT, navAgent, this.name));
         Assert.IsNotNull(guardFOVDetection, string.Format(NOT_NULL_MESSAGE_FORMAT, guardFOVDetection, this.name));

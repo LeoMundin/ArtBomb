@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -49,27 +50,36 @@ public class GuardPatrolState : GuardBaseState
     /// </summary>
     private void Patrol()
     {
-
-        // Move to topmost checkpoint in the queue.
-        context.navAgent.SetDestination(patrolCheckpoints.Peek());
-
-        float distanceFromCheckpoint = Vector3.Distance(context.guardMeshTransform.position, patrolCheckpoints.Peek());
-        if (distanceFromCheckpoint < context.DESTINATION_ACCEPTANCE_RANGE)
+        if (!context.animatorController.investigatingFlag) 
         {
 
-            if (Random.Range(0, 100) <= context.LOOK_AROUND_CHANCE)
+            context.navAgent.isStopped = false;
+
+            // Move to topmost checkpoint in the queue.
+            context.navAgent.SetDestination(patrolCheckpoints.Peek());
+
+            float distanceFromCheckpoint = Vector3.Distance(context.guardMeshTransform.position, patrolCheckpoints.Peek());
+            if (distanceFromCheckpoint < context.DESTINATION_ACCEPTANCE_RANGE)
             {
 
-                Debug.Log("Looking around");
-                // Look Around
-                // TODO : Code will need to be added to stop the guard from moving while looking around animation is playing.
+                if (Random.Range(0, 100) <= context.LOOK_AROUND_CHANCE)
+                {
+
+                    Debug.Log("Looking around");
+                    context.navAgent.isStopped = true;
+                    context.animatorController.TriggerInvestigate();
+
+                }
+
+                // Move top most checkpoint to bottom of the queue.
+                patrolCheckpoints.Enqueue(patrolCheckpoints.Dequeue());
 
             }
-
-            // Move top most checkpoint to bottom of the queue.
-            patrolCheckpoints.Enqueue(patrolCheckpoints.Dequeue());
-
         }
+        
 
     }
+
+
+
 }

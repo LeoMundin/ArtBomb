@@ -23,6 +23,9 @@ public class GuardAttackState : GuardBaseState
         // Disable the FOV cone.
         context.ToggleFOV(false);
 
+        context.navAgent.isStopped = true;
+        context.animatorController.SetHostileCondition(true);
+
         // Start the cooldown off straight away to prevent "Insta locking" to the target.
         context.StartCoroutine(AttackCooldown());
 
@@ -40,6 +43,8 @@ public class GuardAttackState : GuardBaseState
     public override void TransitionState()
     {
 
+        context.navAgent.isStopped = false;
+
         // Re-enable the FOV cone.
         context.ToggleFOV(true);
 
@@ -52,6 +57,8 @@ public class GuardAttackState : GuardBaseState
         float distanceFromAttackTarget = Vector3.Distance(context.detectedTargetTransform.position, context.guardMeshTransform.position);
         if (distanceFromAttackTarget > context.ATTACK_RANGE )
         {
+            Debug.Log("Switching to Chase");
+            context.animatorController.SetHostileCondition(false);
             context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Chase);
         }
 
@@ -67,8 +74,6 @@ public class GuardAttackState : GuardBaseState
         if(context.detectedTargetTransform.tag == "Player")
         {
 
-            context.navAgent.SetDestination(Vector3.zero);
-
             // Adjust the position of the target to prevent it from miscalculating its aim.
             Vector3 adjustedTargetPosition = new Vector3(context.detectedTargetTransform.position.x, context.guardMeshTransform.position.y, context.detectedTargetTransform.position.z);
             context.guardMeshTransform.LookAt(adjustedTargetPosition);
@@ -76,15 +81,15 @@ public class GuardAttackState : GuardBaseState
             if (!onCooldown)
             {
 
-                // TODO : Play attacking animation.
-
                 FireProjectile();
 
                 context.StartCoroutine(AttackCooldown());
 
             }
         }
-        
+
+
+
     }
 
     /// <summary>
