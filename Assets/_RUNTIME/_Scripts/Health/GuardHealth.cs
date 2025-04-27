@@ -14,6 +14,8 @@ public class GuardHealth : Health
     {
         base.TakeDamage(damage);
 
+        stateContext.animatorController.TriggerHit();
+
         stateContext.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Stun);
 
     }

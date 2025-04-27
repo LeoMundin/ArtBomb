@@ -22,6 +22,9 @@ public class GuardStunState : GuardBaseState
 
     public override void EnterState()
     {
+
+        context.animatorController.SetStunnedCondition(true);
+
         stateEffect = GameObject.Instantiate(context.stunEffect, context.guardMeshTransform.position + new Vector3(0, 1f, 0), Quaternion.identity, context.guardMeshTransform);
 
         // Starts the stun cooldown.
@@ -62,6 +65,8 @@ public class GuardStunState : GuardBaseState
         context.ToggleFOV(true);
 
         GameObject.Destroy(stateEffect);
+
+        context.animatorController.SetStunnedCondition(false);
 
         context.stateMachine.SwitchToPreviousState();
 

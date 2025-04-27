@@ -18,7 +18,7 @@ public class GuardChaseState : GuardBaseState
         // Update the vision cones colour to reflect its status
         context.fovMeshRenderer.material.color = context.fovRenderer.fovConeActiveColour;
      
-        context.animatorController.SetChaseCondition(true);
+        context.animatorController.SetHostileCondition(true);
 
     }
 
@@ -49,7 +49,7 @@ public class GuardChaseState : GuardBaseState
         if (distanceFromChaseTarget > context.CHASE_RANGE)
         {
             Debug.Log("Switching to search");
-            context.animatorController.SetChaseCondition(false);
+            context.animatorController.SetHostileCondition(false);
             context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
             context.fovMeshRenderer.material.color = context.fovRenderer.fovConeInactiveColour;
         }

@@ -12,9 +12,13 @@ public class GuardAnimatorController : MonoBehaviour
     [SerializeField] private string INVESTIGATE_TRIGGER = "Investigate";
     [HideInInspector] public bool investigatingFlag;
 
-    [SerializeField] private string CHASE_BOOl = "Chasing";
+    [SerializeField] private string HIT_TRIGGER = "Hit";
 
     [SerializeField] private string HOSTILE_BOOL = "Hostile";
+
+    [SerializeField] private string ATTACKING_BOOL = "Attacking";
+
+    [SerializeField] private string STUNNED_BOOL = "Stunned";
 
     #endregion
 
@@ -49,15 +53,26 @@ public class GuardAnimatorController : MonoBehaviour
     #endregion
 
 
-    public void SetChaseCondition(bool state)
+    public void TriggerHit()
     {
-        anim.SetBool(CHASE_BOOl, state);
+        anim.SetTrigger(HIT_TRIGGER);
     }
 
 
     public void SetHostileCondition(bool state)
     {
         anim.SetBool(HOSTILE_BOOL, state);
+    }
+
+
+    public void SetAttackingCondition(bool state)
+    {
+        anim.SetBool(ATTACKING_BOOL, state);
+    }
+
+    public void SetStunnedCondition(bool state)
+    {
+        anim.SetBool(STUNNED_BOOL,state);
     }
 
 }

@@ -24,7 +24,7 @@ public class GuardAttackState : GuardBaseState
         context.ToggleFOV(false);
 
         context.navAgent.isStopped = true;
-        context.animatorController.SetHostileCondition(true);
+        context.animatorController.SetAttackingCondition(true);
 
         // Start the cooldown off straight away to prevent "Insta locking" to the target.
         context.StartCoroutine(AttackCooldown());
@@ -58,7 +58,7 @@ public class GuardAttackState : GuardBaseState
         if (distanceFromAttackTarget > context.ATTACK_RANGE )
         {
             Debug.Log("Switching to Chase");
-            context.animatorController.SetHostileCondition(false);
+            context.animatorController.SetAttackingCondition(false);
             context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Chase);
         }
 

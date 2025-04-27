@@ -46,12 +46,16 @@ public class GuardFOVDetection : FOVDetection
 
             // When a defaced painting is spotted, search that paintings area.
             case "DefacedPainting":
+                stateContext.animatorController.SetHostileCondition(false);
+                stateContext.animatorController.SetAttackingCondition(false);
                 stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
                 break;
 
 
             // if a broken camera is found, investigate the control room.
             case "CamDisabled":
+                stateContext.animatorController.SetHostileCondition(false);
+                stateContext.animatorController.SetAttackingCondition(false);
                 stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.InvestigateCam);
                 break;
 
@@ -64,10 +68,13 @@ public class GuardFOVDetection : FOVDetection
         float distanceFromPlayer = Vector3.Distance(stateContext.guardMeshTransform.position, stateContext.detectedTargetTransform.position);
         if (distanceFromPlayer <= stateContext.CHASE_RANGE)
         {
+            stateContext.animatorController.SetHostileCondition(true);
             stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Chase);
         }
         else
         {
+            stateContext.animatorController.SetHostileCondition(false);
+            stateContext.animatorController.SetAttackingCondition(false);
             stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
         }
     }
