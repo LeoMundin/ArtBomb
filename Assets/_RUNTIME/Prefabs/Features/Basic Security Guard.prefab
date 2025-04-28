@@ -1615,6 +1615,7 @@ Transform:
   - {fileID: 3923549136186999266}
   - {fileID: 958897411290503367}
   - {fileID: 9000664082370343473}
+  - {fileID: 779935963417508787}
   m_Father: {fileID: 6562771796846627201}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6488107747086148942
@@ -2984,7 +2985,7 @@ Transform:
   m_GameObject: {fileID: 4317145864761751334}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.08, y: 0, z: -2.06}
+  m_LocalPosition: {x: 6.53, y: 0, z: 0.02}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4136,6 +4137,37 @@ Transform:
   - {fileID: 2959234024390321757}
   m_Father: {fileID: 2569145493239380654}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6317592773933639053
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 779935963417508787}
+  m_Layer: 7
+  m_Name: Guard Checkpoint (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &779935963417508787
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6317592773933639053}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.53, y: 0, z: 14.15}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5184979162240963757}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6335917133132998042
 GameObject:
   m_ObjectHideFlags: 0
@@ -4228,7 +4260,7 @@ Transform:
   m_GameObject: {fileID: 6384855040640872947}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5066688, y: 0.49324107, z: 0.5066688, w: 0.49324107}
-  m_LocalPosition: {x: -0.07068148, y: 0.43394202, z: 0}
+  m_LocalPosition: {x: -0.07068148, y: 0.43394202, z: 0.379}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4303,8 +4335,8 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 64
-  fovConeActiveColour: {r: 1, g: 0.18396229, b: 0.18396229, a: 0.6862745}
-  fovConeInactiveColour: {r: 0.9716981, g: 0.371262, b: 0.371262, a: 0.6862745}
+  fovConeActiveColour: {r: 1, g: 0, b: 0, a: 0.6862745}
+  fovConeInactiveColour: {r: 0.7921569, g: 0.38431373, b: 0.38431373, a: 0.6862745}
 --- !u!1 &6468637285886750730
 GameObject:
   m_ObjectHideFlags: 0
@@ -4647,7 +4679,7 @@ MonoBehaviour:
   projectileSpawnPointTransform: {fileID: 6250028036000199483}
   projectilePrefab: {fileID: 8139633276513420750, guid: 54783c7645c9c3949ace94d52193e70f,
     type: 3}
-  CHASE_RANGE: 7
+  CHASE_RANGE: 6
   STUN_REDUCTION_AMOUNT: 0.5
   stunDuration: 3
   stunEffect: {fileID: 615949220651762577, guid: 0958ee7ea06b7e546a26ce389f00afdf,
@@ -5270,8 +5302,8 @@ Transform:
   m_GameObject: {fileID: 7694926233355048539}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.88, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -1.03, y: -0.38536, z: 1.94}
+  m_LocalScale: {x: 0.67692655, y: 0.67692655, z: 0.67692655}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2251922851651891214}
