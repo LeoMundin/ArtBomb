@@ -54,6 +54,7 @@ public class PlayerStateManager : MonoBehaviour
     public GameObject _fovGameobject;
     public Image _sprayReload;
     public Text _sprayReloadText;
+    public Image _bombImage;
 
     [Header("Paint Gun Settings")]
     public int _bulletSpeed;
