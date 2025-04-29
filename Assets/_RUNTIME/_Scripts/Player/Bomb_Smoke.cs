@@ -17,9 +17,9 @@ public class Bomb_Smoke : Bomb
         bombRadius.radius = _smokeRadius;
         bombRadius.isTrigger = true;
 
-        AudioSource smokeAudio = GetComponent<AudioSource>();
-        smokeAudio.Play();
-        SoundManager.Playsound(SoundType.BombExplode);
+        //AudioSource smokeAudio = GetComponent<AudioSource>();
+        //smokeAudio.Play();
+        //SoundManager.Playsound(SoundType.BombExplode);
     }
 
     public void OnTriggerEnter(Collider other)
