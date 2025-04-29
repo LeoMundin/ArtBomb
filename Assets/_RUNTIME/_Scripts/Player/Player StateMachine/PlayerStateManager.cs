@@ -27,6 +27,7 @@ public class PlayerStateManager : MonoBehaviour
     public float _rotateSpeed = 30;
     public int _bombAmmo;
     public Text _bombAmmoTextUI;
+    public Image _bombImage;
 
 
     [Header("Movement Settings")]
@@ -54,7 +55,7 @@ public class PlayerStateManager : MonoBehaviour
     public GameObject _fovGameobject;
     public Image _sprayReload;
     public Text _sprayReloadText;
-    public Image _bombImage;
+    public Image _spreyCanImage;
 
     [Header("Paint Gun Settings")]
     public int _bulletSpeed;

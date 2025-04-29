@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.Windows;
+using Cinemachine.Utility;
 
 
 public class PlayerDefaceState : PlayerBaseState
@@ -63,7 +63,9 @@ public class PlayerDefaceState : PlayerBaseState
 
     public override void UpdateState(PlayerStateManager manager)
     {
-
+        pm._spreyCanImage.enabled = true;
+        Vector3 cursorPos = Input.mousePosition;
+        pm._spreyCanImage.transform.position = new Vector2(cursorPos.x + 36, cursorPos.y - 32);
         OnSpray();
 
         if (pm.input.Player.DefaceReload.WasPressedThisFrame())
@@ -85,6 +87,7 @@ public class PlayerDefaceState : PlayerBaseState
         pm.input.Player.DefaceReload.performed -= ctx => Reload();
         enableSpray.enabled = false;
         Fovgameobject.SetActive(false);
+        pm._spreyCanImage.enabled = false;
     }
 
     void OnSpray()
