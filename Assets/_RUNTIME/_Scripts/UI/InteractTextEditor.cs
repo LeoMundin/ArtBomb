@@ -14,9 +14,11 @@ public class InteractTextEditor : MonoBehaviour
     {
         pm = FindFirstObjectByType<PlayerStateManager>();
         intText = GetComponent<TextMeshPro>();
+
+        
     }
 
-    void Start()
+    private void Start()
     {
         intText.text = ("Press " + pm.input.Player.Interact.GetBindingDisplayString() + " to interact");
     }
