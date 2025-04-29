@@ -37,11 +37,13 @@ public class ObjectiveContainer : MonoBehaviour
         art = GameObject.FindGameObjectsWithTag("Art");
         cams = GameObject.FindGameObjectsWithTag("CamEnabled");
         guards = GameObject.FindGameObjectsWithTag("Sentur-E");
+
     }
 
-    public void objComplete(TextMeshProUGUI text)
+    public void objComplete(TextMeshProUGUI text, bool complete)
     {
         text.fontStyle = FontStyles.Strikethrough;
+        complete = true;
     }
 
     #region Objectives
@@ -58,7 +60,7 @@ public class ObjectiveContainer : MonoBehaviour
 
         if (artTotalHealth <= 0)
         {
-            objComplete(om.vandalSlot);
+            objComplete(om.vandalSlot, om.vandalComplete);
         }
     }
 
@@ -74,7 +76,7 @@ public class ObjectiveContainer : MonoBehaviour
 
         if (camTotalHealth <= 0)
         {
-            objComplete(om.killSlot);
+            objComplete(om.killSlot, om.killComplete);
         }
     }
 
@@ -91,7 +93,7 @@ public class ObjectiveContainer : MonoBehaviour
                 if (gsm.currentState.ToString() == "GuardChaseState")
                 {
                     hasBeenSpotted = true;
-                    //TODO: Fail side objective here
+                    om.undetectedComplete = false;
                     om.undetectedSlot.color = Color.red;
                 }
             }
