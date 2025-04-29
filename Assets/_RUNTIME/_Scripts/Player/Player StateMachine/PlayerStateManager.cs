@@ -66,6 +66,7 @@ public class PlayerStateManager : MonoBehaviour
     public float _cooldownLength;
     public int _ammoCount;
     public Text _ammoCountTextUI;
+    public Image _gunImage;
 
     [Header("Interaction Settings")]
     public float _interactRange;

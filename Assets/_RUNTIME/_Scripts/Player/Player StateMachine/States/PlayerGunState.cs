@@ -29,6 +29,9 @@ public class PlayerGunState : PlayerBaseState
 
     public override void UpdateState(PlayerStateManager manager)
     {
+        pm._gunImage.enabled = true;
+        Vector3 cursorPos = Input.mousePosition;
+        pm._gunImage.transform.position = new Vector2(cursorPos.x + 36, cursorPos.y - 32);
         //Casts a ray to the current mouse position
         ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         Physics.Raycast(ray, out hit, mask);
@@ -71,6 +74,7 @@ public class PlayerGunState : PlayerBaseState
         pm._ammoCountTextUI.enabled = false;
         _animator.SetBool("IsStopped", true);
         _animator.SetBool("IsShooting", false);
+        pm._gunImage.enabled = false;   
     }
 
     
