@@ -25,10 +25,6 @@ public class ObjectiveManager : MonoBehaviour
     [HideInInspector] public TextMeshProUGUI killSlot;
     [HideInInspector] public TextMeshProUGUI undetectedSlot;
 
-    [HideInInspector] public bool vandalComplete;
-    [HideInInspector] public bool killComplete;
-    [HideInInspector] public bool undetectedComplete = true;
-
     string vandalText = "Vandalise every artpiece";
     string killText = "Paint all of the cameras";
     string undetectedText = "Don't get spotted by any guards";

@@ -40,10 +40,9 @@ public class ObjectiveContainer : MonoBehaviour
 
     }
 
-    public void objComplete(TextMeshProUGUI text, bool complete)
+    public void objComplete(TextMeshProUGUI text)
     {
         text.fontStyle = FontStyles.Strikethrough;
-        complete = true;
     }
 
     #region Objectives
@@ -60,7 +59,7 @@ public class ObjectiveContainer : MonoBehaviour
 
         if (artTotalHealth <= 0)
         {
-            objComplete(om.vandalSlot, om.vandalComplete);
+            objComplete(om.vandalSlot);
         }
     }
 
@@ -76,7 +75,7 @@ public class ObjectiveContainer : MonoBehaviour
 
         if (camTotalHealth <= 0)
         {
-            objComplete(om.killSlot, om.killComplete);
+            objComplete(om.killSlot);
         }
     }
 
@@ -93,7 +92,6 @@ public class ObjectiveContainer : MonoBehaviour
                 if (gsm.currentState.ToString() == "GuardChaseState")
                 {
                     hasBeenSpotted = true;
-                    om.undetectedComplete = false;
                     om.undetectedSlot.color = Color.red;
                 }
             }
