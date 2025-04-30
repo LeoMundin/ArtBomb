@@ -47,7 +47,7 @@ public class PlayerGunState : PlayerBaseState
         }
         else if (pm.input.Player.Fire.WasReleasedThisFrame() && pm._ammoCount <= 0)
         {
-            SoundManager.Playsound(SoundType.GunNoAmmo);
+            AudioManager_.instance.PlayOneShot(FMODEvents.instance.NoAmmo, pm.transform.position);
         }
     }
 

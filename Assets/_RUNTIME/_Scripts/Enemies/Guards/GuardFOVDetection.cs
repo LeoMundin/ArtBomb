@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(GuardStateMachine), typeof(GuardStateContext))]
@@ -9,6 +10,7 @@ public class GuardFOVDetection : FOVDetection
 
     private GuardStateMachine stateMachine;
     private GuardStateContext stateContext;
+    bool onCooldown = false;
 
     #endregion
 
@@ -40,6 +42,7 @@ public class GuardFOVDetection : FOVDetection
         {
             // If the player is in chase range, chase the player. Otherwise search the detected position.
             case "Player":
+                StartCoroutine(playSound());
                 HandlePlayerTransitions();
                 break;
 
@@ -70,5 +73,19 @@ public class GuardFOVDetection : FOVDetection
         {
             stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
         }
+    }
+
+    private IEnumerator playSound()
+    {
+ 
+        if(onCooldown == false)
+        {
+            AudioManager_.instance.PlayOneShot(FMODEvents.instance.SeenByRobot, transform.position);
+            onCooldown = true;
+            yield return new WaitForSeconds(2);
+            onCooldown = false;
+        }
+        
+
     }
 }

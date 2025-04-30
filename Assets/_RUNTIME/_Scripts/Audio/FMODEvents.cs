@@ -5,9 +5,33 @@ using FMODUnity;
 
 public class FMODEvents : MonoBehaviour
 {
-
     [field: Header("gun fire")]
     [field: SerializeField] public EventReference gun_fire { get; private set; }
+
+    [field: Header("NoAmmo")]
+    [field: SerializeField] public EventReference NoAmmo { get; private set; }
+
+    [field: Header("BombExplode")]
+    [field: SerializeField] public EventReference BombExplode { get; private set; }
+
+    [field: Header("AmmoPickUp")]
+    [field: SerializeField] public EventReference AmmoPickUp { get; private set; }
+
+    [field: Header("SprayCan")]
+    [field: SerializeField] public EventReference SprayCan { get; private set; }
+
+    [field: Header("SprayReload")]
+    [field: SerializeField] public EventReference SprayReload { get; private set; }
+
+    [field: Header("SeenByCamera")]
+    [field: SerializeField] public EventReference SeenByCamera { get; private set; }
+
+    [field: Header("SeenByRobot")]
+    [field: SerializeField] public EventReference SeenByRobot { get; private set; }
+
+    [field: Header("BombExplode")]
+    [field: SerializeField] public EventReference mbExplode { get; private set; }
+
 
 
 

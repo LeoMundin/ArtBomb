@@ -68,7 +68,7 @@ public class PlayerDefaceState : PlayerBaseState
 
         if (pm.input.Player.DefaceReload.WasPressedThisFrame())
         {
-            SoundManager.Playsound(SoundType.SprayReload);
+            AudioManager_.instance.PlayOneShot(FMODEvents.instance.SprayReload, pm.transform.position);
             sprayReload.fillAmount += 0.25f;
 
             if (sprayReload.fillAmount >= 1)
@@ -118,7 +118,7 @@ public class PlayerDefaceState : PlayerBaseState
         _animator.SetBool("IsStopped", false);
         if (inputPressed) return;
         pm._sprayUsed = false;
-        SoundManager.Playsound(SoundType.SprayCan);
+        AudioManager_.instance.PlayOneShot(FMODEvents.instance.SprayCan, pm.transform.position);
         Health targetHealth = health;
         sprayReload.fillAmount = 0;
         SprayTarget(targetHealth);

@@ -16,7 +16,7 @@ public class BombAmmoPickup : InteractBase
     {
         IncreaseBombAmmo();
 
-        SoundManager.Playsound(SoundType.AmmoPickUp);
+        AudioManager_.instance.PlayOneShot(FMODEvents.instance.AmmoPickUp, transform.position);
 
         if (!infinite)
         {
