@@ -2264,7 +2264,9 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7882356229854461158, guid: bafa8edb6ffda3e4291bbd1a25505806, type: 3}
+    - {fileID: 6035820514039453458, guid: bafa8edb6ffda3e4291bbd1a25505806, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1700877998106655658, guid: bafa8edb6ffda3e4291bbd1a25505806,
@@ -2401,6 +2403,100 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1001 &638723727560263382
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 513970631303403128, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.39
+      objectReference: {fileID: 0}
+    - target: {fileID: 513970631303403128, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 513970631303403128, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 7.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 513970631303403128, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 513970631303403128, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 513970631303403128, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 513970631303403128, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 513970631303403128, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 513970631303403128, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 513970631303403128, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 894577213811379394, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: m_Name
+      value: tutorial_door
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 894577213811379394, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 638723727560263384}
+  m_SourcePrefab: {fileID: 100100000, guid: 7a1387bf2dd51b840a6546546c57f3a6, type: 3}
+--- !u!1 &638723727560263383 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 894577213811379394, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+    type: 3}
+  m_PrefabInstance: {fileID: 638723727560263382}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &638723727560263384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 638723727560263383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27b7cb23a638121479aa09f21cd9a0e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isInteracted: 0
+  _sm: {fileID: 0}
+  scoreThreshold: 100
+  nextLevel: TUTORIAL_GUN_SCENE
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2416,3 +2512,4 @@ SceneRoots:
   - {fileID: 1166880777}
   - {fileID: 1357135442}
   - {fileID: 193632217}
+  - {fileID: 638723727560263382}
