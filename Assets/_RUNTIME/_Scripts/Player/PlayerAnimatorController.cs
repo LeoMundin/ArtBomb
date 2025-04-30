@@ -1,20 +1,21 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using static UnityEditor.PlayerSettings;
 
 public class PlayerAnimatorController : MonoBehaviour
 {
     #region Variables
 
-    private PlayerInput input;
-
     public Animator anim;
+    public NavMeshAgent agent;
 
-    private Vector2 mousePos;
-
+    private PlayerInput input;
+    private Vector2 cursorPositionDelta;
 
     [SerializeField] private string TURN_X_FLOAT = "X Turn";
+    [SerializeField] private string VELOCITY_FLOAT = "Velocity";
 
 
     #endregion
@@ -26,32 +27,42 @@ public class PlayerAnimatorController : MonoBehaviour
     }
 
 
-    public void TurnStationaryPlayer()
+    private void AnimaterStationaryTurn()
     {
+        if (Mathf.Clamp(cursorPositionDelta.normalized.y, -0.1f, 0.1f) == 0 && agent.velocity.magnitude == 0)
+        {
+            anim.SetFloat(TURN_X_FLOAT, Mathf.Clamp(cursorPositionDelta.normalized.x, -0.1f, 0.1f));
+        }
+    }
 
-        float pos = Mathf.Clamp(mousePos.normalized.x, 0, 1);
-        
-        anim.SetFloat(TURN_X_FLOAT,pos);
+
+    private void AnimateWalk()
+    {
+        anim.SetFloat(VELOCITY_FLOAT, agent.velocity.magnitude);
     }
 
 
     private void Update()
     {
-        TurnStationaryPlayer();
-        Debug.Log(pos);
+
+        AnimaterStationaryTurn();
+
+        AnimateWalk();
+
     }
+
 
 
     private void OnEnable()
     {
         input.Enable();
-        input.Player.Cursor.performed += ctx => mousePos = ctx.ReadValue<Vector2>();
+        input.Player.CursorDelta.performed += ctx => cursorPositionDelta = ctx.ReadValue<Vector2>();
     }
 
     private void OnDisable()
     {
         input.Disable();
-        input.Player.Cursor.performed -= ctx => mousePos = ctx.ReadValue<Vector2>();
+        input.Player.CursorDelta.performed -= ctx => cursorPositionDelta = ctx.ReadValue<Vector2>();
     }
 
 }
