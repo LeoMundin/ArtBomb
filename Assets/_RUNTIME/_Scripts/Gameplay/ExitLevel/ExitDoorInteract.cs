@@ -1,25 +1,49 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class ExitDoorInteract : InteractBase
 {
-    [HideInInspector] public ScoreManager _sm;
+    #region Variables
+    [HideInInspector] public ScoreManager sm;
     [SerializeField] private int scoreThreshold;
     [SerializeField] private string nextLevel;
-    private void Awake()
+    [SerializeField] private TextMeshPro interactText;
+    [SerializeField] private PlayerStateManager pm;
+    [SerializeField] private GameObject exitMenu;
+    [SerializeField] private TextMeshProUGUI exitScore;
+    [SerializeField] private CameraController cc;
+    #endregion
+
+    private void Start()
     {
-        _sm = FindFirstObjectByType<ScoreManager>();
+        sm = FindFirstObjectByType<ScoreManager>();
+        pm = FindFirstObjectByType<PlayerStateManager>();
+        cc = FindFirstObjectByType<CameraController>();
+        interactText.text = "";
+    }
+
+    private void Update()
+    {
+        if (sm.highScore >= scoreThreshold)
+        {
+            interactText.text = "Press " + pm.input.Player.Interact.GetBindingDisplayString() + " to escape";
+        }
     }
 
     public override void OnInteract()
     {
-        Debug.Log("Attempt to score threshold");
-        if (_sm.highScore >= scoreThreshold)
+        if (sm.highScore >= scoreThreshold)
         {
-            Debug.Log("Attempt to change scene");
-            SceneManager.LoadScene(nextLevel);
+            pm.gameObject.SetActive(false);
+            cc.enabled = false;
+            exitMenu.SetActive(true);
+            exitScore.text = "Score: " + sm.highScore.ToString();
+            Time.timeScale = 0.00001f;
+
         }
 
     }

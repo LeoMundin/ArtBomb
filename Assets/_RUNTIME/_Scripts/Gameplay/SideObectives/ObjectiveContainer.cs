@@ -37,6 +37,7 @@ public class ObjectiveContainer : MonoBehaviour
         art = GameObject.FindGameObjectsWithTag("Art");
         cams = GameObject.FindGameObjectsWithTag("CamEnabled");
         guards = GameObject.FindGameObjectsWithTag("Sentur-E");
+
     }
 
     public void objComplete(TextMeshProUGUI text)
@@ -91,7 +92,6 @@ public class ObjectiveContainer : MonoBehaviour
                 if (gsm.currentState.ToString() == "GuardChaseState")
                 {
                     hasBeenSpotted = true;
-                    //TODO: Fail side objective here
                     om.undetectedSlot.color = Color.red;
                 }
             }

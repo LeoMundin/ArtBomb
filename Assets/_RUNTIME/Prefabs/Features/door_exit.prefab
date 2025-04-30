@@ -221,8 +221,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isInteracted: 0
   _sm: {fileID: 0}
-  scoreThreshold: 2500
-  nextLevel: 
+  scoreThreshold: 3500
+  nextLevel: MAIN_MENU_SCENE
+  interactText: {fileID: 2982024020184119739}
+  pm: {fileID: 0}
 --- !u!65 &4300065464187863773
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -560,6 +562,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ffbe51f77b7c0b4793eea66e6da27d6, type: 3}
+--- !u!114 &2982024020184119739 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4974394217159619208, guid: 5ffbe51f77b7c0b4793eea66e6da27d6,
+    type: 3}
+  m_PrefabInstance: {fileID: 7812300747081501491}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &4818832322019292491 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3365649435717451384, guid: 5ffbe51f77b7c0b4793eea66e6da27d6,

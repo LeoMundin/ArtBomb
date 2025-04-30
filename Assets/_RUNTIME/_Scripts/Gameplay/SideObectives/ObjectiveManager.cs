@@ -35,6 +35,7 @@ public class ObjectiveManager : MonoBehaviour
         oc = GetComponent<ObjectiveContainer>();
     }
 
+
     private void Start()
     {
         //Use switch cases to run correct objectives based on the ID variables
