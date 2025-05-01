@@ -13,7 +13,7 @@ public class Guardaudio : MonoBehaviour
     private void Start()
     {
         robotMove = AudioManager_.instance.CreateInstance(FMODEvents.instance.robotMove);
+        robotMove.start();
     }
-
 
 }
