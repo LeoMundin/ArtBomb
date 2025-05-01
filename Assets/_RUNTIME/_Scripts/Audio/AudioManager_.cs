@@ -2,9 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using FMODUnity;
+using FMOD.Studio;
 
 public class AudioManager_ : MonoBehaviour
 {
+
+    private List<EventInstance> eventInstances; 
+
     public static AudioManager_ instance { get; private set; }
 
     private void Awake()
@@ -17,6 +21,8 @@ public class AudioManager_ : MonoBehaviour
 
 
         instance = this;
+
+        eventInstances = new List<EventInstance>();
     
     }
 
@@ -24,6 +30,28 @@ public class AudioManager_ : MonoBehaviour
     public void PlayOneShot(EventReference sound, Vector3 worldPos)
     { 
         RuntimeManager.PlayOneShot(sound, worldPos);
+    }
+
+
+    public EventInstance CreateInstance(EventReference eventReference)
+    {
+        EventInstance eventInstance = RuntimeManager.CreateInstance(eventReference);
+        eventInstances.Add(eventInstance);
+        return eventInstance;
+    }
+    private void CleanUp()
+    {
+        // stop and release any created instances
+        foreach (EventInstance eventInstance in eventInstances)
+        {
+            eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            eventInstance.release();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        CleanUp();
     }
 
 }

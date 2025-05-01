@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,6 +8,8 @@ using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
+
+    
     #region Variables
 
     private PlayerInput input;
@@ -24,6 +27,9 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 standLocation;
     private bool toSpray;
     private PlayerStateManager pm;
+    [SerializeField] private Rigidbody rb;
+    private EventInstance playerFootsteps2;
+
 
 
 
@@ -41,6 +47,7 @@ public class PlayerMovement : MonoBehaviour
     }
     private void Update()
     {
+            UpdateSound();
         if (navAgent.velocity.magnitude < 0.01f)
         {
             playerAnimator.SetBool("IsWalking", false);
@@ -60,6 +67,11 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
+    private void Start()
+    {
+        playerFootsteps2 = AudioManager_.instance.CreateInstance(FMODEvents.instance.PlayerFootSteps2);
+    }
+
 
     public void OnMove()
     {
@@ -73,6 +85,7 @@ public class PlayerMovement : MonoBehaviour
             if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePos), out hit, Mathf.Infinity, defaceObject))
             {
                 List<Marker> playerspots = new List<Marker>(hit.transform.gameObject.GetComponentsInChildren<Marker>());
+                //AudioManager_.instance.PlayOneShot(FMODEvents.instance.PlayerFootSteps, pm.transform.position);
 
                 Vector3 tempVector = new Vector3(100,100,100);
                 if (playerspots.Count > 0)
@@ -105,20 +118,18 @@ public class PlayerMovement : MonoBehaviour
                 destinationSelected = true;
                 destinationMarker.transform.position = hit.point;
                 destinationMarker.SetActive(true);
-                // playerAnimator.SetBool("IsStopped", false);
-                //   playerAnimator.SetBool("IsWalking", true);
+
                 // Move to location.
                 navAgent.SetDestination(hit.point);
                 playerdestination = hit.point;
 
-                //              playerAnimator.SetBool("IsWalking", false );
-                //             playerAnimator.SetBool("IsStopped", true);
-
+                // Play Audio.
+                //UpdateSound();
                 // Enable path line.
                 pathLineRenderer.enabled = true;
 
-                // Play Audio.
-                //soundmanager.playsound(soundtype.playerwalk)
+
+
 
                 StartCoroutine(MovementCooldown());
             }
@@ -177,6 +188,25 @@ public class PlayerMovement : MonoBehaviour
             yield return null;
         }
         
+    }
+
+    private void UpdateSound()
+    {
+        if (navAgent.velocity.magnitude > 0.01f)
+        {
+            PLAYBACK_STATE playbackstate;
+            playerFootsteps2.getPlaybackState(out playbackstate);
+            if (playbackstate.Equals(PLAYBACK_STATE.STOPPED))
+            {
+                playerFootsteps2.start();
+                Debug.Log("play");
+            }
+        }
+        else 
+        {
+            playerFootsteps2.stop(STOP_MODE.IMMEDIATE);
+            Debug.Log("NOTICEABLE MESSAGE");
+        }
     }
 
 

@@ -29,9 +29,11 @@ public class FMODEvents : MonoBehaviour
     [field: Header("SeenByRobot")]
     [field: SerializeField] public EventReference SeenByRobot { get; private set; }
 
-    [field: Header("BombExplode")]
-    [field: SerializeField] public EventReference mbExplode { get; private set; }
+    [field: Header("robotMove")]
+    [field: SerializeField] public EventReference robotMove { get; private set; }
 
+    [field: Header("PlayerFootSteps")]
+    [field: SerializeField] public EventReference PlayerFootSteps2 { get; private set; }
 
 
 

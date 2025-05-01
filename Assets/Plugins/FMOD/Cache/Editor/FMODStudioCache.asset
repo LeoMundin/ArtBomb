@@ -96,11 +96,65 @@ MonoBehaviour:
   Path: C:/Users/jb280992/Desktop/ArtBomb_Fmod/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638816098021449664
+  lastModified: 638817089749083713
   FileSizes:
   - Name: Desktop
     Value: 1036
   Exists: 1
+--- !u!114 &-5112119397585434126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerFootsteps 2
+  m_EditorClassIdentifier: 
+  Path: event:/PlayerFootsteps 2
+  Guid:
+    Data1: 256699814
+    Data2: 1168641126
+    Data3: -193104210
+    Data4: 561092813
+  Banks:
+  - {fileID: 5992684061457599829}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2000
+--- !u!114 &-4456738995432006008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/RobotMove
+  m_EditorClassIdentifier: 
+  Path: event:/RobotMove
+  Guid:
+    Data1: -118730953
+    Data2: 1241924926
+    Data3: -108841545
+    Data4: 707444720
+  Banks:
+  - {fileID: 5992684061457599829}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 8612
 --- !u!114 &-1072823020449683436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153,13 +207,15 @@ MonoBehaviour:
   - {fileID: 5854884574972422053}
   - {fileID: -1072823020449683436}
   - {fileID: 3461218890790842591}
+  - {fileID: -5112119397585434126}
+  - {fileID: -4456738995432006008}
   EditorParameters: []
   MasterBanks:
   - {fileID: -5406112574488598728}
   StringsBanks:
   - {fileID: 2073146570661508087}
   cacheVersion: 131847
-  cacheTime: 638816150328974172
+  cacheTime: 638817089752404476
   SerializableEventsDict:
   - key: event:/GunFire
     index: 0
@@ -177,6 +233,10 @@ MonoBehaviour:
     index: 6
   - key: event:/SeenByRobot
     index: 7
+  - key: event:/PlayerFootsteps 2
+    index: 8
+  - key: event:/RobotMove
+    index: 9
 --- !u!114 &2073146570661508087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192,10 +252,10 @@ MonoBehaviour:
   Path: C:/Users/jb280992/Desktop/ArtBomb_Fmod/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638816098021459637
+  lastModified: 638817089749093414
   FileSizes:
   - Name: Desktop
-    Value: 1128
+    Value: 1216
   Exists: 1
 --- !u!114 &3461218890790842591
 MonoBehaviour:
@@ -266,10 +326,10 @@ MonoBehaviour:
   Path: C:/Users/jb280992/Desktop/ArtBomb_Fmod/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638816150328974172
+  lastModified: 638817089752404476
   FileSizes:
   - Name: Desktop
-    Value: 179136
+    Value: 442720
   Exists: 1
 --- !u!114 &8118279194565619713
 MonoBehaviour:
