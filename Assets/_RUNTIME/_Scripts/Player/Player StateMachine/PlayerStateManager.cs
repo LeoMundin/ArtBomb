@@ -74,7 +74,7 @@ public class PlayerStateManager : MonoBehaviour
 
 
     [Header("animations")]
-    [SerializeField] public Animator _playerAnimator;
+    public PlayerAnimatorController animatorController;
 
     #region States
 
@@ -124,7 +124,7 @@ public class PlayerStateManager : MonoBehaviour
     protected virtual void Update()
     {
 
-        Debug.Log(previousState.ToString());
+        //Debug.Log(previousState.ToString());
 
         // Every frame, pass context to the current state from this state manager
         currentState.UpdateState(this);

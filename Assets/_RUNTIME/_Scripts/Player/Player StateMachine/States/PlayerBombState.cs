@@ -27,10 +27,11 @@ public class PlayerBombState : PlayerBaseState
         // Saves a reference to the player state manager
         pm = manager;
         cooldownLength = _timer_cooldown;
-        _animator = pm._playerAnimator;
         pm.projection.line.enabled = true;
         pm._bombAmmoTextUI.enabled = true;
         pm._bombAmmoTextUI.text = pm._bombAmmo.ToString();
+
+        pm.animatorController.SetBombEquippedCondition(true);
 
     }
 
@@ -56,6 +57,8 @@ public class PlayerBombState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager manager)
     {
+
+        pm.animatorController.SetBombEquippedCondition(false);
 
         pm.projection.line.positionCount = 0;
         pm.projection.line.enabled = false;
@@ -116,6 +119,9 @@ public class PlayerBombState : PlayerBaseState
 
         if (pm.input.Player.Fire.WasReleasedThisFrame() && !onCooldown && pm._bombAmmo > 0)
         {
+
+            pm.animatorController.TriggerThrow();
+
             onCooldown = true;
             OnFire();
         }
@@ -124,8 +130,6 @@ public class PlayerBombState : PlayerBaseState
 
     private void OnFire() 
     {
-        _animator.SetBool("IsThrow", true);
-        _animator.SetBool("IsStopped", false);
 
         // Spawn bomb and add force along trajectory line
         var bombObject = Object.Instantiate(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.rotation);

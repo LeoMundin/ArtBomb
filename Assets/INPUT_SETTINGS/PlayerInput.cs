@@ -293,6 +293,15 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""CursorDelta"",
+                    ""type"": ""PassThrough"",
+                    ""id"": ""6109b23a-c9d9-4da8-bfdd-294a2e4ca03f"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""DefaceReload"",
                     ""type"": ""Button"",
                     ""id"": ""58316677-e5fc-403b-acf4-12b6322dadaf"",
@@ -430,6 +439,17 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""action"": ""Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4b71079f-9eda-499a-bd5f-7b4fb10a670a"",
+                    ""path"": ""<Pointer>/delta"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CursorDelta"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -559,6 +579,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_Player_Aim = m_Player.FindAction("Aim", throwIfNotFound: true);
         m_Player_Fire = m_Player.FindAction("Fire", throwIfNotFound: true);
         m_Player_Cursor = m_Player.FindAction("Cursor", throwIfNotFound: true);
+        m_Player_CursorDelta = m_Player.FindAction("CursorDelta", throwIfNotFound: true);
         m_Player_DefaceReload = m_Player.FindAction("DefaceReload", throwIfNotFound: true);
         m_Player_Interact = m_Player.FindAction("Interact", throwIfNotFound: true);
         m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
@@ -704,6 +725,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Aim;
     private readonly InputAction m_Player_Fire;
     private readonly InputAction m_Player_Cursor;
+    private readonly InputAction m_Player_CursorDelta;
     private readonly InputAction m_Player_DefaceReload;
     private readonly InputAction m_Player_Interact;
     private readonly InputAction m_Player_Pause;
@@ -716,6 +738,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         public InputAction @Aim => m_Wrapper.m_Player_Aim;
         public InputAction @Fire => m_Wrapper.m_Player_Fire;
         public InputAction @Cursor => m_Wrapper.m_Player_Cursor;
+        public InputAction @CursorDelta => m_Wrapper.m_Player_CursorDelta;
         public InputAction @DefaceReload => m_Wrapper.m_Player_DefaceReload;
         public InputAction @Interact => m_Wrapper.m_Player_Interact;
         public InputAction @Pause => m_Wrapper.m_Player_Pause;
@@ -743,6 +766,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Cursor.started += instance.OnCursor;
             @Cursor.performed += instance.OnCursor;
             @Cursor.canceled += instance.OnCursor;
+            @CursorDelta.started += instance.OnCursorDelta;
+            @CursorDelta.performed += instance.OnCursorDelta;
+            @CursorDelta.canceled += instance.OnCursorDelta;
             @DefaceReload.started += instance.OnDefaceReload;
             @DefaceReload.performed += instance.OnDefaceReload;
             @DefaceReload.canceled += instance.OnDefaceReload;
@@ -771,6 +797,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Cursor.started -= instance.OnCursor;
             @Cursor.performed -= instance.OnCursor;
             @Cursor.canceled -= instance.OnCursor;
+            @CursorDelta.started -= instance.OnCursorDelta;
+            @CursorDelta.performed -= instance.OnCursorDelta;
+            @CursorDelta.canceled -= instance.OnCursorDelta;
             @DefaceReload.started -= instance.OnDefaceReload;
             @DefaceReload.performed -= instance.OnDefaceReload;
             @DefaceReload.canceled -= instance.OnDefaceReload;
@@ -881,6 +910,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         void OnAim(InputAction.CallbackContext context);
         void OnFire(InputAction.CallbackContext context);
         void OnCursor(InputAction.CallbackContext context);
+        void OnCursorDelta(InputAction.CallbackContext context);
         void OnDefaceReload(InputAction.CallbackContext context);
         void OnInteract(InputAction.CallbackContext context);
         void OnPause(InputAction.CallbackContext context);

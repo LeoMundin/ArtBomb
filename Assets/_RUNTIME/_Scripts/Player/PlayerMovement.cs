@@ -39,19 +39,7 @@ public class PlayerMovement : MonoBehaviour
         nonNavigable = ~nonNavigable;
         pm = GetComponent<PlayerStateManager>();
     }
-    private void Update()
-    {
-        if (navAgent.velocity.magnitude < 0.01f)
-        {
-            playerAnimator.SetBool("IsWalking", false);
-            playerAnimator.SetBool("IsStopped", true);
-        }
-        else
-        {
-            playerAnimator.SetBool("IsWalking", true);
-            playerAnimator.SetBool("IsStopped", false);
-        }
-    }
+
 
     void LateUpdate()
     {
@@ -107,20 +95,13 @@ public class PlayerMovement : MonoBehaviour
                 destinationSelected = true;
                 destinationMarker.transform.position = hit.point;
                 destinationMarker.SetActive(true);
-                // playerAnimator.SetBool("IsStopped", false);
-                //   playerAnimator.SetBool("IsWalking", true);
+
                 // Move to location.
                 navAgent.SetDestination(hit.point);
                 playerdestination = hit.point;
 
-                //              playerAnimator.SetBool("IsWalking", false );
-                //             playerAnimator.SetBool("IsStopped", true);
-
                 // Enable path line.
                 pathLineRenderer.enabled = true;
-
-                // Play Audio.
-                //soundmanager.playsound(soundtype.playerwalk)
 
                 StartCoroutine(MovementCooldown());
             }

@@ -271,6 +271,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "CursorDelta",
+                    "type": "PassThrough",
+                    "id": "6109b23a-c9d9-4da8-bfdd-294a2e4ca03f",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "DefaceReload",
                     "type": "Button",
                     "id": "58316677-e5fc-403b-acf4-12b6322dadaf",
@@ -406,6 +415,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4b71079f-9eda-499a-bd5f-7b4fb10a670a",
+                    "path": "<Pointer>/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CursorDelta",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

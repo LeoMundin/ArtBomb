@@ -8,7 +8,7 @@ public class PlayerIdleState : PlayerBaseState
     {
 
         // What to do when this entity is active
-        Debug.Log("Idle");
+
     }
 
     public override void UpdateState(PlayerStateManager manager)

@@ -22,8 +22,6 @@ public class GuardPatrolState : GuardBaseState
     public override void EnterState() 
     {
 
-        Debug.Log("Patrolling");
-
         // Get an instance of the patrol checkpoints for readability.
         patrolCheckpoints = context.patrolCheckpoints;
 

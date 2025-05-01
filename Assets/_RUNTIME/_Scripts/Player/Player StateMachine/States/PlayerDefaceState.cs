@@ -50,13 +50,14 @@ public class PlayerDefaceState : PlayerBaseState
         enableSpray = pm._FovVisuals;
         Fovgameobject = pm._fovGameobject;
         sprayReload = pm._sprayReload;
-        _animator = pm._playerAnimator;
         movement = pm.movement;
         lookToMouse = pm.lookToMouse;
         reloadText = pm._sprayReloadText;
 
         enableSpray.enabled = true;
         Fovgameobject.SetActive(true);
+
+        pm.animatorController.SetSprayEquippedCondition(true);
 
 
     }   
@@ -84,6 +85,9 @@ public class PlayerDefaceState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager manager)
     {
+
+        pm.animatorController.SetSprayEquippedCondition(false);
+
         pm.input.Player.DefaceReload.performed -= ctx => Reload();
         enableSpray.enabled = false;
         Fovgameobject.SetActive(false);
@@ -100,7 +104,7 @@ public class PlayerDefaceState : PlayerBaseState
         
         // if the mouse hits a defaceable object, the player has provided input, and the object is in range
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer) && (pm._sprayUsed == true))
-        {
+        { 
             Spray(hit.collider.GetComponent<Health>());
         }
     }
@@ -117,8 +121,6 @@ public class PlayerDefaceState : PlayerBaseState
         //Change this to use the binding in the input system (Commented out line does not work but is on the way to the solution)
         //reloadText.text = "Mash '" + pm.input.Player.DefaceReload.GetBindingDisplayString(0) + "' to reload";
         reloadText.text = "Mash 'R' to reload";
-        _animator.SetBool("IsSprey", true);
-        _animator.SetBool("IsStopped", false);
         if (inputPressed) return;
         pm._sprayUsed = false;
         SoundManager.Playsound(SoundType.SprayCan);
@@ -133,9 +135,11 @@ public class PlayerDefaceState : PlayerBaseState
     private void SprayTarget(Health targetHealth)
     {
 
+        pm.animatorController.TriggerSpray();
 
         // Launches spray particle
         sprayEffect.Play();
+
         // Deals damage to target
         if (targetHealth != null)
         {
