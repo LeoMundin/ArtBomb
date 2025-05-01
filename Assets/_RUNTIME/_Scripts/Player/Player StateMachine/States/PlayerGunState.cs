@@ -80,8 +80,6 @@ public class PlayerGunState : PlayerBaseState
         //Disable line renderer when not in use
         pm._gunLineRenderer.enabled = false;
         pm._ammoCountTextUI.enabled = false;
-        _animator.SetBool("IsStopped", true);
-        _animator.SetBool("IsShooting", false);
         pm._gunImage.enabled = false;   
     }
 
