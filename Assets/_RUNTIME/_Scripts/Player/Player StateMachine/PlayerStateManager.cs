@@ -71,7 +71,7 @@ public class PlayerStateManager : MonoBehaviour
 
 
     [Header("animations")]
-    [SerializeField] public Animator _playerAnimator;
+    public PlayerAnimatorController animatorController;
 
     #region States
 

@@ -704,6 +704,12 @@ MonoBehaviour:
   agent: {fileID: 6017881607037631410}
   TURN_X_FLOAT: X Turn
   VELOCITY_FLOAT: Velocity
+  GUN_EQUIP_BOOL: GunEquiped
+  BOMB_EQUIP_BOOL: BombEquipped
+  SPRAY_EQUIP_BOOL: SprayEquipped
+  GUN_SHOOT_TRIGGER: ShootTrigger
+  THROW_TRIGGER: ThrowTrigger
+  SPRAY_TRIGGER: SprayTrigger
 --- !u!195 &6017881607037631410
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -810,7 +816,7 @@ MonoBehaviour:
   _ammoCount: 5
   _ammoCountTextUI: {fileID: 0}
   _interactRange: 1.5
-  _playerAnimator: {fileID: 4388937786721638393}
+  animatorController: {fileID: 4625794705094721472}
 --- !u!114 &5258014277639471782
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,10 +1,11 @@
 using Cinemachine.Utility;
 using System.Collections;
 using UnityEngine;
-//using UnityEngine.UI;
+
 
 public class PlayerGunState : PlayerBaseState
 {
+
     #region Variables
 
     // put variables that need to be accessed from the inspector on the player state manager and store a refernence to that in here
@@ -12,7 +13,7 @@ public class PlayerGunState : PlayerBaseState
     private Ray ray;
     private RaycastHit hit;
     private LayerMask mask;
-    private Animator _animator;
+
     #endregion
 
     public override void EnterState(PlayerStateManager manager)
@@ -22,13 +23,16 @@ public class PlayerGunState : PlayerBaseState
         pm._shootCooldown = false;
         pm._ammoCountTextUI.enabled = true;
         pm._ammoCountTextUI.text = pm._ammoCount.ToString();
-        _animator = pm._playerAnimator;
-
+        
         mask = LayerMask.GetMask("Floor");
+
+        pm.animatorController.SetGunEquipedCondition(true);
+
     }
 
     public override void UpdateState(PlayerStateManager manager)
     {
+
         //Casts a ray to the current mouse position
         ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         Physics.Raycast(ray, out hit, mask);
@@ -49,12 +53,14 @@ public class PlayerGunState : PlayerBaseState
         {
             SoundManager.Playsound(SoundType.GunNoAmmo);
         }
+
     }
 
     private void Shoot()
     {
-        _animator.SetBool("IsShooting", true);
-        _animator.SetBool("IsStopped", false);
+
+        pm.animatorController.TriggerShoot();
+
         //Instantiate projectile that travels towards hit.point
         GameObject bullet = GameObject.Instantiate(pm._bulletPrefab, pm._bulletSpawn.position, pm._bulletSpawn.rotation);
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
@@ -66,11 +72,13 @@ public class PlayerGunState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager manager)
     {
+
+        pm.animatorController.SetGunEquipedCondition(false);
+
         //Disable line renderer when not in use
         pm._gunLineRenderer.enabled = false;
         pm._ammoCountTextUI.enabled = false;
-        _animator.SetBool("IsStopped", true);
-        _animator.SetBool("IsShooting", false);
+
     }
 
     
