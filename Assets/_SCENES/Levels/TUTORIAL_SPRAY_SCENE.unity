@@ -345,11 +345,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5233383696004991349, guid: f573cc49e13b9aa468e3340245d4f204,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f573cc49e13b9aa468e3340245d4f204, type: 3}
 --- !u!4 &6307861 stripped
 Transform:
@@ -1091,7 +1087,7 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5839072526724262010, guid: 0caceb549652eda4399c7661c4570412,
+    - targetCorrespondingSourceObject: {fileID: 3028125276212194975, guid: 0caceb549652eda4399c7661c4570412,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -1515,14 +1511,24 @@ PrefabInstance:
       propertyPath: m_Name
       value: tutorial_door
       objectReference: {fileID: 0}
+    - target: {fileID: 2133158757079555405, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: exitMenu
+      value: 
+      objectReference: {fileID: 1332445802}
+    - target: {fileID: 2133158757079555405, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: exitScore
+      value: 
+      objectReference: {fileID: 1332445801}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 894577213811379394, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+    - targetCorrespondingSourceObject: {fileID: 2750407447829159566, guid: 7a1387bf2dd51b840a6546546c57f3a6,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 508988469}
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 7a1387bf2dd51b840a6546546c57f3a6, type: 3}
 --- !u!4 &508988467 stripped
 Transform:
@@ -1530,33 +1536,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 508988466}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &508988468 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 894577213811379394, guid: 7a1387bf2dd51b840a6546546c57f3a6,
-    type: 3}
-  m_PrefabInstance: {fileID: 508988466}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &508988469
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 508988468}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27b7cb23a638121479aa09f21cd9a0e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isInteracted: 0
-  sm: {fileID: 0}
-  scoreThreshold: 100
-  nextLevel: TUTORIAL_GUN_SCENE
-  interactText: {fileID: 0}
-  pm: {fileID: 0}
-  exitMenu: {fileID: 0}
-  exitScore: {fileID: 0}
-  cc: {fileID: 0}
 --- !u!1001 &525080164
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2340,6 +2319,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1167577993}
     m_Modifications:
+    - target: {fileID: 2154377922205386644, guid: f573cc49e13b9aa468e3340245d4f204,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154377922205386644, guid: f573cc49e13b9aa468e3340245d4f204,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1.27
+      objectReference: {fileID: 0}
     - target: {fileID: 2881865917926102231, guid: f573cc49e13b9aa468e3340245d4f204,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -2483,7 +2472,7 @@ PrefabInstance:
     - target: {fileID: 6332699938796088996, guid: f573cc49e13b9aa468e3340245d4f204,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.8
+      value: 7.836
       objectReference: {fileID: 0}
     - target: {fileID: 6332699938796088996, guid: f573cc49e13b9aa468e3340245d4f204,
         type: 3}
@@ -2549,7 +2538,7 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8962641170605314601, guid: f573cc49e13b9aa468e3340245d4f204,
+    - targetCorrespondingSourceObject: {fileID: 5233383696004991349, guid: f573cc49e13b9aa468e3340245d4f204,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -2884,6 +2873,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: lamp_wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 7106679727459050982, guid: 0af3809667da8f249bc38a71a3f08514,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7625771899453898588, guid: 0af3809667da8f249bc38a71a3f08514,
         type: 3}
@@ -3709,7 +3703,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 0}
+  m_NavMeshData: {fileID: 23800000, guid: adca05b8a5b067e4794a1f2d1a239c96, type: 2}
   m_BuildHeightMesh: 0
 --- !u!114 &1440181835 stripped
 MonoBehaviour:
@@ -4191,11 +4185,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3028125276212194975, guid: 0caceb549652eda4399c7661c4570412,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0caceb549652eda4399c7661c4570412, type: 3}
 --- !u!4 &1614827253 stripped
 Transform:
@@ -4278,6 +4268,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6109666339076285135, guid: bafa8edb6ffda3e4291bbd1a25505806,
         type: 3}
+      propertyPath: exitMenu
+      value: 
+      objectReference: {fileID: 1332445802}
+    - target: {fileID: 6109666339076285135, guid: bafa8edb6ffda3e4291bbd1a25505806,
+        type: 3}
+      propertyPath: exitScore
+      value: 
+      objectReference: {fileID: 1332445801}
+    - target: {fileID: 6109666339076285135, guid: bafa8edb6ffda3e4291bbd1a25505806,
+        type: 3}
       propertyPath: nextLevel
       value: TUTORIAL_GUN_SCENE
       objectReference: {fileID: 0}
@@ -4302,7 +4302,7 @@ PrefabInstance:
     - {fileID: 6035820514039453458, guid: bafa8edb6ffda3e4291bbd1a25505806, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1700877998106655658, guid: bafa8edb6ffda3e4291bbd1a25505806,
+    - targetCorrespondingSourceObject: {fileID: 290397061642043692, guid: bafa8edb6ffda3e4291bbd1a25505806,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -4460,11 +4460,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1700877998106655658, guid: bafa8edb6ffda3e4291bbd1a25505806,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bafa8edb6ffda3e4291bbd1a25505806, type: 3}
 --- !u!4 &1738736786 stripped
 Transform:
@@ -4660,6 +4656,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: lamp_wall (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7106679727459050982, guid: 0af3809667da8f249bc38a71a3f08514,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7625771899453898588, guid: 0af3809667da8f249bc38a71a3f08514,
         type: 3}
