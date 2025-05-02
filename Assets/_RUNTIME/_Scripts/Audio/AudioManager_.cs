@@ -7,7 +7,8 @@ using FMOD.Studio;
 public class AudioManager_ : MonoBehaviour
 {
 
-    private List<EventInstance> eventInstances; 
+    private List<EventInstance> eventInstances;
+    private List<StudioEventEmitter> eventEmitters;
 
     public static AudioManager_ instance { get; private set; }
 
@@ -23,7 +24,8 @@ public class AudioManager_ : MonoBehaviour
         instance = this;
 
         eventInstances = new List<EventInstance>();
-    
+        eventEmitters = new List<StudioEventEmitter>();
+
     }
 
 
@@ -39,6 +41,14 @@ public class AudioManager_ : MonoBehaviour
         eventInstances.Add(eventInstance);
         return eventInstance;
     }
+
+    public StudioEventEmitter InitializeEventEmitter(EventReference eventReference, GameObject emitterGameObject)
+    {
+        StudioEventEmitter emitter = emitterGameObject.GetComponent<StudioEventEmitter>();
+        emitter.EventReference = eventReference;
+        eventEmitters.Add(emitter);
+        return emitter;
+    }
     private void CleanUp()
     {
         // stop and release any created instances
@@ -46,6 +56,10 @@ public class AudioManager_ : MonoBehaviour
         {
             eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             eventInstance.release();
+        }
+        foreach (StudioEventEmitter emitter in eventEmitters)
+        {
+            emitter.Stop();
         }
     }
 

@@ -180,7 +180,6 @@ public class PlayerMovement : MonoBehaviour
         {
             if (transform.position == standLocation && pm._sprayUsed)
             {
-                Debug.Log("IM DOING THE THING");
                 pm.SwitchState(pm.defaceState);
                 pm.defaceState.Spray(health);
                 toSpray = false;
@@ -199,13 +198,11 @@ public class PlayerMovement : MonoBehaviour
             if (playbackstate.Equals(PLAYBACK_STATE.STOPPED))
             {
                 playerFootsteps2.start();
-                Debug.Log("play");
             }
         }
         else 
         {
             playerFootsteps2.stop(STOP_MODE.IMMEDIATE);
-            Debug.Log("NOTICEABLE MESSAGE");
         }
     }
 
