@@ -23,5 +23,7 @@ public class DecalOnCollision : MonoBehaviour
         particle.GetCollisionEvents(other, collisionEvents);
 
         Instantiate(splatDecals[Random.Range(0, splatDecals.Length)], collisionEvents[0].intersection, Quaternion.LookRotation(-collisionEvents[0].normal, Vector3.up));
+
+
     }
 }
