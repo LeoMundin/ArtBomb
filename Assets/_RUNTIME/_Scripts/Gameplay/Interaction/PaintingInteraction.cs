@@ -10,7 +10,7 @@ public class PaintingInteraction : InteractBase
 
     private void Awake()
     {
-        paintingCanvas = this.gameObject.transform.GetChild(0).gameObject;
+        paintingCanvas = transform.GetChild(0).gameObject;
         isInteracted = false;
     }
 
