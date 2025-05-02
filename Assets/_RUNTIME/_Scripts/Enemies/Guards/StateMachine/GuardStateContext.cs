@@ -33,8 +33,11 @@ public class GuardStateContext : MonoBehaviour
     public float ATTACK_COOLDOWN_DURATIION = 1.5f;
     public float ATTACK_RANGE = 4f;
     public float PROJECTILE_SPEED = 1f;
+    public LayerMask playerLayer;
     public Transform projectileSpawnPointTransform;
     public GameObject projectilePrefab;
+    public GameObject chargingEffectPrefab;
+        
 
     [Header("Chase")]
     public float CHASE_RANGE  = 5f;
