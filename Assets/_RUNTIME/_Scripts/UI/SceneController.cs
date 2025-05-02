@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class SceneController : MonoBehaviour
 {
 
+    //Scene to load must be assigned in the reference to this function
     public void LoadScene(string scene)
     {
         Debug.Log("Attempt to load scene");

@@ -11,6 +11,7 @@ public class TextRotater : MonoBehaviour
         mainCam = Camera.main.GetComponent<Camera>();
     }
 
+    //Rotates the text toward the camera around the Y-axis
     void Update()
     {
         Vector3 direction = mainCam.transform.position - transform.position;

@@ -12,12 +12,13 @@ public class AbilityButtons : MonoBehaviour
         pm = FindFirstObjectByType<PlayerStateManager>();
         moveScript = FindFirstObjectByType<PlayerMovement>();
     }
+
+    //These functions are called by the ability buttons on the UI
     public void SprayButton()
     {
         pm.SwitchState(pm.defaceState);
     }
 
-    //These functions are called by the ability buttons on the UI
     public void GunButton()
     {
         pm.SwitchState(pm.gunState);
