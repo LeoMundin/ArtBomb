@@ -57,6 +57,7 @@ public class SecurityInteract : InteractBase
             cam.GetComponent<CameraDetection>().enabled = false;
             cam.tag = CAM_DISABLED_TAG;
             StartCoroutine(timer(stunEffect));
+            AudioManager_.instance.PlayOneShot(FMODEvents.instance.ButtonClick, gameObject.transform.position);
         }
         foreach (GameObject motion in motionList)
         {

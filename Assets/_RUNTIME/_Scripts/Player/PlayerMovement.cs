@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,6 +8,8 @@ using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
+
+    
     #region Variables
 
     private PlayerInput input;
@@ -24,6 +27,9 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 standLocation;
     private bool toSpray;
     private PlayerStateManager pm;
+    [SerializeField] private Rigidbody rb;
+    private EventInstance playerFootsteps2;
+
 
 
 
@@ -39,13 +45,31 @@ public class PlayerMovement : MonoBehaviour
         nonNavigable = ~nonNavigable;
         pm = GetComponent<PlayerStateManager>();
     }
-
+    private void Update()
+    {
+            UpdateSound();
+        if (navAgent.velocity.magnitude < 0.01f)
+        {
+            playerAnimator.SetBool("IsWalking", false);
+            playerAnimator.SetBool("IsStopped", true);
+        }
+        else
+        {
+            playerAnimator.SetBool("IsWalking", true);
+            playerAnimator.SetBool("IsStopped", false);
+        }
+    }
 
     void LateUpdate()
     {
 
          UpdatePathRenderer();
 
+    }
+
+    private void Start()
+    {
+        playerFootsteps2 = AudioManager_.instance.CreateInstance(FMODEvents.instance.PlayerFootSteps2);
     }
 
 
@@ -62,6 +86,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 //Get all of the potential deface spots the player can move to
                 List<Marker> playerspots = new List<Marker>(hit.transform.gameObject.GetComponentsInChildren<Marker>());
+                //AudioManager_.instance.PlayOneShot(FMODEvents.instance.PlayerFootSteps, pm.transform.position);
 
                 Vector3 tempVector = new Vector3(100,100,100);
                 //Sort through deface spots to find the nearest one to the player
@@ -100,8 +125,13 @@ public class PlayerMovement : MonoBehaviour
                 navAgent.SetDestination(hit.point);
                 playerdestination = hit.point;
 
+                // Play Audio.
+                //UpdateSound();
                 // Enable path line.
                 pathLineRenderer.enabled = true;
+
+
+
 
                 StartCoroutine(MovementCooldown());
             }
@@ -152,7 +182,6 @@ public class PlayerMovement : MonoBehaviour
         {
             if (transform.position == standLocation && pm._sprayUsed)
             {
-                Debug.Log("IM DOING THE THING");
                 pm.SwitchState(pm.defaceState);
                 pm.defaceState.Spray(health);
                 toSpray = false;
@@ -160,6 +189,23 @@ public class PlayerMovement : MonoBehaviour
             yield return null;
         }
         
+    }
+
+    private void UpdateSound()
+    {
+        if (navAgent.velocity.magnitude > 0.01f)
+        {
+            PLAYBACK_STATE playbackstate;
+            playerFootsteps2.getPlaybackState(out playbackstate);
+            if (playbackstate.Equals(PLAYBACK_STATE.STOPPED))
+            {
+                playerFootsteps2.start();
+            }
+        }
+        else 
+        {
+            playerFootsteps2.stop(STOP_MODE.IMMEDIATE);
+        }
     }
 
 

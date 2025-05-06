@@ -8,7 +8,6 @@ public class Bomb_Smoke : Bomb
 
     public override void Expload()
     {
-        Debug.Log("Instantiate");
 
         var smokeEffect = Instantiate(_smokeEffect, transform.position, Quaternion.identity);
         smokeEffect.transform.parent = this.transform;
@@ -17,9 +16,8 @@ public class Bomb_Smoke : Bomb
         bombRadius.radius = _smokeRadius;
         bombRadius.isTrigger = true;
 
-        AudioSource smokeAudio = GetComponent<AudioSource>();
-        smokeAudio.Play();
-        SoundManager.Playsound(SoundType.BombExplode);
+        AudioManager_.instance.PlayOneShot(FMODEvents.instance.BombExplode, gameObject.transform.position);
+
     }
 
     public void OnTriggerEnter(Collider other)

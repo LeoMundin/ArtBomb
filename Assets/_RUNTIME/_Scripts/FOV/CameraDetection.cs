@@ -45,6 +45,7 @@ public class CameraDetection : FOVDetection
         if(headGuardStateContext.stateMachine.currentState == headGuardStateContext.stateMachine.States[GuardStateMachine.EGuardStateKey.Patrol] && !onCooldown)
         {
             Debug.Log("Spotted player");
+            AudioManager_.instance.PlayOneShot(FMODEvents.instance.SeenByCamera, transform.position);
             StartCoroutine(Cooldown());
             headGuardStateContext.detectedTargetTransform = gameObject.transform;
             headGuardStateContext.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
