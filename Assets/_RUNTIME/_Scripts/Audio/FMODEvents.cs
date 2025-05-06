@@ -35,6 +35,15 @@ public class FMODEvents : MonoBehaviour
     [field: Header("PlayerFootSteps")]
     [field: SerializeField] public EventReference PlayerFootSteps2 { get; private set; }
 
+    [field: Header("PlayerHurt")]
+    [field: SerializeField] public EventReference PlayerHurt { get; private set; }
+
+    [field: Header("ButtonClick")]
+    [field: SerializeField] public EventReference ButtonClick{ get; private set; }
+
+    [field: Header("Door")]
+    [field: SerializeField] public EventReference Door { get; private set; }
+
 
 
     public static FMODEvents instance { get; private set; }

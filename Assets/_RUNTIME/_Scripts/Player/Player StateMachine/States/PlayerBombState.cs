@@ -132,8 +132,6 @@ public class PlayerBombState : PlayerBaseState
         pm._bombAmmo -= 1;
         pm._bombAmmoTextUI.text = pm._bombAmmo.ToString();
 
-        AudioManager_.instance.PlayOneShot(FMODEvents.instance.BombExplode, pm.transform.position);
-
         // TODO : Add launch particles
 
     }

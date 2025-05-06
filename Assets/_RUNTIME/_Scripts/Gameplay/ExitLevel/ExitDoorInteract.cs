@@ -20,6 +20,7 @@ public class ExitDoorInteract : InteractBase
         {
             Debug.Log("Attempt to change scene");
             SceneManager.LoadScene(nextLevel);
+            AudioManager_.instance.PlayOneShot(FMODEvents.instance.Door, gameObject.transform.position);
         }
 
     }

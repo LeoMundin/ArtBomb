@@ -96,7 +96,7 @@ MonoBehaviour:
   Path: C:/Users/jb280992/Desktop/ArtBomb_Fmod/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638817089749083713
+  lastModified: 638821250633352238
   FileSizes:
   - Name: Desktop
     Value: 1036
@@ -128,6 +128,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 2000
+--- !u!114 &-4560220879957777574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerHurt
+  m_EditorClassIdentifier: 
+  Path: event:/PlayerHurt
+  Guid:
+    Data1: -880379612
+    Data2: 1292040808
+    Data3: -1425499204
+    Data4: -1445310770
+  Banks:
+  - {fileID: 5992684061457599829}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 3000
 --- !u!114 &-4456738995432006008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155,6 +182,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 8612
+--- !u!114 &-1190525676314357507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Door
+  m_EditorClassIdentifier: 
+  Path: event:/Door
+  Guid:
+    Data1: 598494856
+    Data2: 1075745783
+    Data3: -1987460942
+    Data4: 1810330818
+  Banks:
+  - {fileID: 5992684061457599829}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-1072823020449683436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173,6 +227,33 @@ MonoBehaviour:
     Data2: 1155730067
     Data3: 953636270
     Data4: 1814021444
+  Banks:
+  - {fileID: 5992684061457599829}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-246502414343737885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/ButtonClick
+  m_EditorClassIdentifier: 
+  Path: event:/ButtonClick
+  Guid:
+    Data1: 1169096742
+    Data2: 1102881714
+    Data3: 354620564
+    Data4: -976356857
   Banks:
   - {fileID: 5992684061457599829}
   IsStream: 0
@@ -209,13 +290,16 @@ MonoBehaviour:
   - {fileID: 3461218890790842591}
   - {fileID: -5112119397585434126}
   - {fileID: -4456738995432006008}
+  - {fileID: -4560220879957777574}
+  - {fileID: -246502414343737885}
+  - {fileID: -1190525676314357507}
   EditorParameters: []
   MasterBanks:
   - {fileID: -5406112574488598728}
   StringsBanks:
   - {fileID: 2073146570661508087}
   cacheVersion: 131847
-  cacheTime: 638817878235589094
+  cacheTime: 638821250634809412
   SerializableEventsDict:
   - key: event:/GunFire
     index: 0
@@ -237,6 +321,12 @@ MonoBehaviour:
     index: 8
   - key: event:/RobotMove
     index: 9
+  - key: event:/PlayerHurt
+    index: 10
+  - key: event:/ButtonClick
+    index: 11
+  - key: event:/Door
+    index: 12
 --- !u!114 &2073146570661508087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -252,10 +342,10 @@ MonoBehaviour:
   Path: C:/Users/jb280992/Desktop/ArtBomb_Fmod/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638817089749093414
+  lastModified: 638821250633372250
   FileSizes:
   - Name: Desktop
-    Value: 1216
+    Value: 1350
   Exists: 1
 --- !u!114 &3461218890790842591
 MonoBehaviour:
@@ -326,10 +416,10 @@ MonoBehaviour:
   Path: C:/Users/jb280992/Desktop/ArtBomb_Fmod/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638817878235589094
+  lastModified: 638821250634809412
   FileSizes:
   - Name: Desktop
-    Value: 443264
+    Value: 462144
   Exists: 1
 --- !u!114 &8118279194565619713
 MonoBehaviour:
