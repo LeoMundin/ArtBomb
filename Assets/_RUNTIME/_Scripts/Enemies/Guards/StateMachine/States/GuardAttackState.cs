@@ -14,6 +14,7 @@ public class GuardAttackState : GuardBaseState
     #region Variables
 
     private bool onCooldown;
+    private GameObject chargingEffectInstance;
 
     #endregion
 
@@ -23,7 +24,6 @@ public class GuardAttackState : GuardBaseState
         // Disable the FOV cone.
         context.ToggleFOV(false);
 
-        context.navAgent.isStopped = true;
         context.animatorController.SetAttackingCondition(true);
 
         // Start the cooldown off straight away to prevent "Insta locking" to the target.
@@ -43,10 +43,12 @@ public class GuardAttackState : GuardBaseState
     public override void TransitionState()
     {
 
-        context.navAgent.isStopped = false;
+        MonoBehaviour.Destroy(chargingEffectInstance);
 
         // Re-enable the FOV cone.
         context.ToggleFOV(true);
+
+        Debug.Log(context.navAgent.destination);
 
     }
 
@@ -71,24 +73,43 @@ public class GuardAttackState : GuardBaseState
     /// </summary>
     private void AttackFOVTarget()
     {
-        if(context.detectedTargetTransform.tag == "Player")
+
+        // When an obstacle is blocking view, chase
+        RaycastHit hit;
+        if (context.detectedTargetTransform.tag == "Player")
         {
 
-            // Adjust the position of the target to prevent it from miscalculating its aim.
-            Vector3 adjustedTargetPosition = new Vector3(context.detectedTargetTransform.position.x, context.guardMeshTransform.position.y, context.detectedTargetTransform.position.z);
-            context.guardMeshTransform.LookAt(adjustedTargetPosition);
-
-            if (!onCooldown)
+            if(Physics.Raycast(context.projectileSpawnPointTransform.position, context.projectileSpawnPointTransform.forward, out hit, context.ATTACK_RANGE, context.playerLayer))
             {
+                
+
+                // Adjust the position of the target to prevent it from miscalculating its aim.
+                Vector3 adjustedTargetPosition = new Vector3(context.detectedTargetTransform.position.x, context.guardMeshTransform.position.y, context.detectedTargetTransform.position.z);
+                context.guardMeshTransform.LookAt(adjustedTargetPosition);
+
+                
+
+                if (onCooldown)
+                {
+
+                    return;
+
+                }
+
+                context.navAgent.isStopped = true;
 
                 FireProjectile();
 
                 context.StartCoroutine(AttackCooldown());
-
             }
+            else
+            {
+                context.navAgent.isStopped = false;
+                context.navAgent.SetDestination(context.detectedTargetTransform.position);
+            }
+
+
         }
-
-
 
     }
 
@@ -97,6 +118,8 @@ public class GuardAttackState : GuardBaseState
     /// </summary>
     private void FireProjectile()
     {
+
+        
 
         // Instantiate/spawn the bullet prefab.
         Transform projectileSpawnPoint = context.projectileSpawnPointTransform;
@@ -115,7 +138,13 @@ public class GuardAttackState : GuardBaseState
     {
         onCooldown = true;
 
+        chargingEffectInstance = MonoBehaviour.Instantiate(context.chargingEffectPrefab, context.projectileSpawnPointTransform.position, Quaternion.identity);
+        chargingEffectInstance.transform.SetParent(context.projectileSpawnPointTransform);
+
         yield return new WaitForSeconds(context.ATTACK_COOLDOWN_DURATIION);
+
+        MonoBehaviour.Destroy(chargingEffectInstance);
+
 
         onCooldown = false;
     }

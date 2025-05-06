@@ -129,13 +129,9 @@ public class GuardSearchState : GuardBaseState
 
         // Generate grid corners.
         Vector3 front = GenerateNearestNavigablePositionFromTarget(currentGuardPosition + new Vector3(0, 0, context.GRID_SEARCH_RANGE));
-        Debug.Log("front = " +front);
         Vector3 back  = GenerateNearestNavigablePositionFromTarget(currentGuardPosition + new Vector3(0, 0, -context.GRID_SEARCH_RANGE));
-        Debug.Log("back = " + back);
         Vector3 left  = GenerateNearestNavigablePositionFromTarget(currentGuardPosition + new Vector3(context.GRID_SEARCH_RANGE, 0, 0));
-        Debug.Log("left = " + left);
         Vector3 right = GenerateNearestNavigablePositionFromTarget(currentGuardPosition + new Vector3(-context.GRID_SEARCH_RANGE, 0, 0));
-        Debug.Log("right = " + right);
 
         // Add the navigable positions to the search grid.
         Queue<Vector3> searchGridQueue = new Queue<Vector3>();

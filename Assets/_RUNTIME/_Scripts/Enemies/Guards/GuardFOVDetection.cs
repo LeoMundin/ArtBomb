@@ -46,6 +46,7 @@ public class GuardFOVDetection : FOVDetection
 
             // When a defaced painting is spotted, search that paintings area.
             case "DefacedPainting":
+                Debug.Log("Spotted Defaced painting");
                 stateContext.animatorController.SetHostileCondition(false);
                 stateContext.animatorController.SetAttackingCondition(false);
                 stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);

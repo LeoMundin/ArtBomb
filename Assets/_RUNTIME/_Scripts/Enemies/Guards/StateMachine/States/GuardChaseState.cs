@@ -15,6 +15,8 @@ public class GuardChaseState : GuardBaseState
     public override void EnterState()
     {
 
+        context.navAgent.isStopped=  false;
+
         // Update the vision cones colour to reflect its status
         context.fovMeshRenderer.material.color = context.fovRenderer.fovConeActiveColour;
      
