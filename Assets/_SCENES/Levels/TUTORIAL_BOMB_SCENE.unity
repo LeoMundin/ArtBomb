@@ -4572,14 +4572,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: tutorial_door
       objectReference: {fileID: 0}
+    - target: {fileID: 2133158757079555405, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: exitMenu
+      value: 
+      objectReference: {fileID: 1422909942}
+    - target: {fileID: 2133158757079555405, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: exitScore
+      value: 
+      objectReference: {fileID: 1422909941}
+    - target: {fileID: 2133158757079555405, guid: 7a1387bf2dd51b840a6546546c57f3a6,
+        type: 3}
+      propertyPath: nextLevel
+      value: LEVEL_1_SCENE
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 894577213811379394, guid: 7a1387bf2dd51b840a6546546c57f3a6,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1296326354}
     - targetCorrespondingSourceObject: {fileID: 2750407447829159566, guid: 7a1387bf2dd51b840a6546546c57f3a6,
         type: 3}
       insertIndex: -1
@@ -4591,33 +4602,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1296326351}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1296326353 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 894577213811379394, guid: 7a1387bf2dd51b840a6546546c57f3a6,
-    type: 3}
-  m_PrefabInstance: {fileID: 1296326351}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1296326354
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1296326353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27b7cb23a638121479aa09f21cd9a0e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isInteracted: 0
-  sm: {fileID: 0}
-  scoreThreshold: 10
-  nextLevel: LEVEL_1_SCENE
-  interactText: {fileID: 0}
-  pm: {fileID: 0}
-  exitMenu: {fileID: 0}
-  exitScore: {fileID: 0}
-  cc: {fileID: 0}
 --- !u!1001 &1346459150
 PrefabInstance:
   m_ObjectHideFlags: 0
