@@ -128,6 +128,8 @@ public class GuardAttackState : GuardBaseState
         //  Add force to the bullet prefab
         spawnedProjectile.GetComponent<Rigidbody>().AddForce(projectileSpawnPoint.forward * context.PROJECTILE_SPEED, ForceMode.Impulse);
 
+        AudioManager_.instance.PlayOneShot(FMODEvents.instance.robotGun, context.transform.position);
+
     }
 
 
