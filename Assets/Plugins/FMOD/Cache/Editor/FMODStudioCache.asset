@@ -54,6 +54,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-6386124381785470699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/RobotGun
+  m_EditorClassIdentifier: 
+  Path: event:/RobotGun
+  Guid:
+    Data1: -1563458210
+    Data2: 1173604957
+    Data3: -1621854554
+    Data4: -794197992
+  Banks:
+  - {fileID: 5992684061457599829}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-6306284757801567019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96,7 +123,7 @@ MonoBehaviour:
   Path: C:/Users/jb280992/Desktop/ArtBomb_Fmod/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638821250633352238
+  lastModified: 638822171442289134
   FileSizes:
   - Name: Desktop
     Value: 1036
@@ -293,13 +320,14 @@ MonoBehaviour:
   - {fileID: -4560220879957777574}
   - {fileID: -246502414343737885}
   - {fileID: -1190525676314357507}
+  - {fileID: -6386124381785470699}
   EditorParameters: []
   MasterBanks:
   - {fileID: -5406112574488598728}
   StringsBanks:
   - {fileID: 2073146570661508087}
   cacheVersion: 131847
-  cacheTime: 638821250634809412
+  cacheTime: 638822171444752956
   SerializableEventsDict:
   - key: event:/GunFire
     index: 0
@@ -327,6 +355,8 @@ MonoBehaviour:
     index: 11
   - key: event:/Door
     index: 12
+  - key: event:/RobotGun
+    index: 13
 --- !u!114 &2073146570661508087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -342,10 +372,10 @@ MonoBehaviour:
   Path: C:/Users/jb280992/Desktop/ArtBomb_Fmod/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638821250633372250
+  lastModified: 638822171442309084
   FileSizes:
   - Name: Desktop
-    Value: 1350
+    Value: 1396
   Exists: 1
 --- !u!114 &3461218890790842591
 MonoBehaviour:
@@ -416,10 +446,10 @@ MonoBehaviour:
   Path: C:/Users/jb280992/Desktop/ArtBomb_Fmod/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638821250634809412
+  lastModified: 638822171444752956
   FileSizes:
   - Name: Desktop
-    Value: 462144
+    Value: 464896
   Exists: 1
 --- !u!114 &8118279194565619713
 MonoBehaviour:
