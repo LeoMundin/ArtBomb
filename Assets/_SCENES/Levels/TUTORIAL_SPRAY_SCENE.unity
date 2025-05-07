@@ -641,7 +641,7 @@ GameObject:
   - component: {fileID: 189699038}
   - component: {fileID: 189699037}
   m_Layer: 5
-  m_Name: Bomb
+  m_Name: BombCursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1194,7 +1194,7 @@ GameObject:
   - component: {fileID: 324065764}
   - component: {fileID: 324065763}
   m_Layer: 5
-  m_Name: SprayCan
+  m_Name: SprayCanCursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2162,7 +2162,7 @@ GameObject:
   - component: {fileID: 780387904}
   - component: {fileID: 780387903}
   m_Layer: 5
-  m_Name: Gun
+  m_Name: GunCursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3006,9 +3006,19 @@ PrefabInstance:
       objectReference: {fileID: 189699037}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
+      propertyPath: _FovVisuals
+      value: 
+      objectReference: {fileID: 1397323439}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
       propertyPath: _sprayReload
       value: 
       objectReference: {fileID: 1440181835}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _sprayCanImage
+      value: 
+      objectReference: {fileID: 324065763}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: _spreyCanImage
@@ -3637,6 +3647,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a67787a81c30e754b94509be9624d53e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1397323439 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5505164641250901675, guid: 11aa171b34a08c34998fb38abb71b91e,
+    type: 3}
+  m_PrefabInstance: {fileID: 1107463414}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91671533}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d8c59b4610675d4fac49fe32d510306, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1427194523
