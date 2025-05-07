@@ -26,7 +26,6 @@ public class SecurityInteract : InteractBase
     {
         cameraList = GameObject.FindGameObjectsWithTag(CAM_ENABLED_TAG);
         motionList = GameObject.FindGameObjectsWithTag(MOTION_SENSOR_TAG);
-        timerText = GetComponentsInChildren<TextMeshPro>()[1];
     }
 
     private void Update()
@@ -52,17 +51,18 @@ public class SecurityInteract : InteractBase
         //Disables all cameras and motion sensors
         foreach (GameObject cam in cameraList)
         {
-            GameObject stunEffect = GameObject.Instantiate(disableEffect, cam.transform.position + new Vector3(-0.1f, 2f, -0.2f), Quaternion.identity, cam.transform);
+            GameObject stunEffect = Instantiate(disableEffect, cam.transform.position + new Vector3(-0.1f, 2f, -0.2f), Quaternion.identity, cam.transform);
             cam.transform.Find("FOV Visualization").gameObject.SetActive(false);
             cam.GetComponent<CameraDetection>().enabled = false;
             cam.tag = CAM_DISABLED_TAG;
             StartCoroutine(timer(stunEffect));
-            AudioManager_.instance.PlayOneShot(FMODEvents.instance.ButtonClick, gameObject.transform.position);
+
         }
         foreach (GameObject motion in motionList)
         {
             motion.SetActive(false);
         }
+        AudioManager_.instance.PlayOneShot(FMODEvents.instance.ButtonClick, gameObject.transform.position);
         secondsValue = seconds;
         timerText.enabled = true;
     }
@@ -78,7 +78,7 @@ public class SecurityInteract : InteractBase
             cam.GetComponent<FOVDetection>().enabled = true;
             cam.tag = CAM_ENABLED_TAG;
             cam.GetComponent<CameraDetection>().AlertHeadGuardToInvestigateControlRoom();
-            GameObject.Destroy(effect);
+            Destroy(effect);
         }
         foreach (GameObject motion in motionList)
         {
