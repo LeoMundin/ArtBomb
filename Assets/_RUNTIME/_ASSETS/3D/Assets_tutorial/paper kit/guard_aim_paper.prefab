@@ -11,6 +11,10 @@ GameObject:
   - component: {fileID: 3640693461593820800}
   - component: {fileID: 3781870715972454312}
   - component: {fileID: 270424584636703820}
+  - component: {fileID: 699612563194999035}
+  - component: {fileID: 1887758381195506843}
+  - component: {fileID: 5896317128369859417}
+  - component: {fileID: 2334368516380845879}
   m_Layer: 0
   m_Name: guard_aim_paper
   m_TagString: Untagged
@@ -26,9 +30,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1915603699603693457}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0, y: 0, z: 3.77}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.4507998, y: 1.4508, z: 1.738929}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -85,3 +89,66 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &699612563194999035
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915603699603693457}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.29593512, y: 1.9473747, z: 1.7805445}
+  m_Center: {x: -0.000000007450582, y: 0.07556062, z: 0.032734193}
+--- !u!114 &1887758381195506843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915603699603693457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b314ccce0711e194ba5afcd4e3c815b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ScorePopUp: {fileID: 4072255579097652399, guid: 72b8e04c9d521c8458dceb0888100b77,
+    type: 3}
+  SCORE_VALUE: 25
+--- !u!114 &5896317128369859417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915603699603693457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a83007ebe8111841ab1bc46e76969d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 1
+  DEFACED_PAINTING_TAG: DefacedPainting
+--- !u!114 &2334368516380845879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915603699603693457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a05c69550e4ac8b47831ceb63474eab5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isInteracted: 0
