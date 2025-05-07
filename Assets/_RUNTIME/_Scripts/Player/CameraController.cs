@@ -25,7 +25,7 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float FOV;
     [SerializeField] private Slider mSlider;
     [SerializeField, Range(0f, 1f)] private float shakeIntensity = 1f;
-    public float shakeDuration = 1f;
+    [HideInInspector] public float shakeDuration = 1f;
     public bool isShaking;
     #endregion
 
