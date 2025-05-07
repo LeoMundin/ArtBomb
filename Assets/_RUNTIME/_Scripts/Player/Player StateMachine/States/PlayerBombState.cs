@@ -13,10 +13,16 @@ public class PlayerBombState : PlayerBaseState
     private PlayerStateManager pm;
     private float _timer_cooldown = 1f;
     private float cooldownLength = 0f;
-    private float shotDistance;
     private bool onCooldown = false;
     private Animator _animator;
 
+    // Shot calculation
+    private float gravity = 9.8f;
+    private float shotDistance;
+    private float shotAngleRadians = -45f * Mathf.Rad2Deg;
+    private float minForce = 0f;
+    private float maxForce = 100f;
+    private float shotForce = -1f;
 
     #endregion
 
@@ -49,7 +55,8 @@ public class PlayerBombState : PlayerBaseState
             HandleInput();
 
             // Simulates the barrel to make sure the trajectory visualisation is correct
-            pm.projection.SimulateTrajectory(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.forward * pm._force);
+
+            pm.projection.SimulateTrajectory(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.forward * shotForce);
 
         }
 
@@ -92,30 +99,37 @@ public class PlayerBombState : PlayerBaseState
 
         #region Aim calculation
 
-        double shotAngle;
 
         // Takes in input, then calculates distance between player and the target location.
+        Vector3 mousePositionOnScreen = pm.input.Player.Cursor.ReadValue<Vector2>();
         RaycastHit hit;
-        Vector3 mousePositionInWorld = pm.input.Player.Cursor.ReadValue<Vector2>();
-        if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePositionInWorld), out hit, Mathf.Infinity, ~pm._nonNavigableLayer))
+        if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePositionOnScreen), out hit, Mathf.Infinity, ~pm._nonNavigableLayer))
         {
 
             Vector3 targetPosition = new Vector3(hit.point.x, pm._barrelPivot.position.y, hit.point.z);
 
             // Clamped distance, between player and target, to avoid NaN errors.
-            shotDistance = Mathf.Clamp(Vector3.Distance(pm._barrelPivot.position, targetPosition), 0, 10);
+            shotDistance = Vector3.Distance(pm._barrelPivot.position, targetPosition);
 
         }
 
-        // Angle calculation.
-        float gravity = -9.8f;
-        shotAngle = 0.5 * Mathf.Asin((gravity * shotDistance) / Mathf.Pow(pm._force, 2));
 
-        // Update barrel angle.
-        pm._barrelPivot.localRotation = Quaternion.Euler((float)(shotAngle * Mathf.Rad2Deg), 0, 0);
+
+        // Avoid division by zero or sin(0)
+        float sin2Theta = Mathf.Sin(2 * shotAngleRadians);
+        if (Mathf.Abs(sin2Theta) < 0.001f) sin2Theta = 0.001f;
+
+        // Calculate shot force bassed on distance to target
+        float requiredForce = Mathf.Sqrt((shotDistance * gravity) / sin2Theta);
+
+
+        float clampedForce = Mathf.Clamp(requiredForce, minForce, maxForce);
+        Debug.Log(requiredForce);
+        // Update force.
+        shotForce = clampedForce;
 
         #endregion
-
+            
 
         if (pm.input.Player.Fire.WasReleasedThisFrame() && !onCooldown && pm._bombAmmo > 0)
         {
