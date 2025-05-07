@@ -1899,7 +1899,7 @@ GameObject:
   - component: {fileID: 524928245}
   - component: {fileID: 524928244}
   m_Layer: 5
-  m_Name: Gun
+  m_Name: GunCursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3398,7 +3398,7 @@ GameObject:
   - component: {fileID: 932606969}
   - component: {fileID: 932606970}
   m_Layer: 5
-  m_Name: SprayCan
+  m_Name: SprayCanCursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6315,7 +6315,7 @@ GameObject:
   - component: {fileID: 1700839462}
   - component: {fileID: 1700839463}
   m_Layer: 5
-  m_Name: Bomb Logo
+  m_Name: BombCursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7355,9 +7355,19 @@ PrefabInstance:
       objectReference: {fileID: 1700839463}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
+      propertyPath: _FovVisuals
+      value: 
+      objectReference: {fileID: 2037686779}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
       propertyPath: _sprayReload
       value: 
       objectReference: {fileID: 1008084723}
+    - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _sprayCanImage
+      value: 
+      objectReference: {fileID: 932606970}
     - target: {fileID: 3185294557383063361, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: _spreyCanImage
@@ -7486,6 +7496,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4dd9d23d1cc372e44b46d3149244b1e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2037686779 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5505164641250901675, guid: 11aa171b34a08c34998fb38abb71b91e,
+    type: 3}
+  m_PrefabInstance: {fileID: 2037686764}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1868466705}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d8c59b4610675d4fac49fe32d510306, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &2046140402
