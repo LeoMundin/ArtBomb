@@ -38,6 +38,7 @@ public class ExitDoorInteract : InteractBase
     {
         if (sm.highScore >= scoreThreshold)
         {
+            AudioManager_.instance.PlayOneShot(FMODEvents.instance.Door, gameObject.transform.position);
             pm.gameObject.SetActive(false);
             cc.enabled = false;
             exitMenu.SetActive(true);

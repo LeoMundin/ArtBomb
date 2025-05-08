@@ -2114,8 +2114,6 @@ GameObject:
   - component: {fileID: 4371237172630956769}
   - component: {fileID: 3009717461092831482}
   - component: {fileID: 3199154298032047158}
-  - component: {fileID: 8190549413971943880}
-  - component: {fileID: 2638377055706558905}
   m_Layer: 7
   m_Name: guard_rigged
   m_TagString: Untagged
@@ -2138,6 +2136,7 @@ Transform:
   m_Children:
   - {fileID: 2458247732753478729}
   - {fileID: 8433746981987597526}
+  - {fileID: 1928844979126959684}
   m_Father: {fileID: 2476576208569315872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &3669736153346265694
@@ -2219,49 +2218,6 @@ MonoBehaviour:
   HOSTILE_BOOL: Hostile
   ATTACKING_BOOL: Attacking
   STUNNED_BOOL: Stunned
---- !u!114 &8190549413971943880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3805292111821036936}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: -118730953
-      Data2: 1241924926
-      Data3: -108841545
-      Data4: 707444720
-    Path: event:/RobotMove
-  Event: 
-  EventPlayTrigger: 1
-  EventStopTrigger: 2
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
---- !u!114 &2638377055706558905
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3805292111821036936}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 362f7eb99afe14d44b32a39b9d70bb62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &3874340657416074286
 GameObject:
   m_ObjectHideFlags: 0
@@ -5301,6 +5257,82 @@ Transform:
   - {fileID: 3029462777441088000}
   m_Father: {fileID: 3848682128282860238}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7759830500148360875
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1928844979126959684}
+  - component: {fileID: 1681470712455758875}
+  - component: {fileID: 8885373625283717967}
+  m_Layer: 7
+  m_Name: robotNoise
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1928844979126959684
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7759830500148360875}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.517, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1938568980478732368}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1681470712455758875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7759830500148360875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 362f7eb99afe14d44b32a39b9d70bb62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8885373625283717967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7759830500148360875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -118730953
+      Data2: 1241924926
+      Data3: -108841545
+      Data4: 707444720
+    Path: event:/RobotMove
+  Event: 
+  EventPlayTrigger: 1
+  EventStopTrigger: 2
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 1
+  OverrideMinDistance: 0.1
+  OverrideMaxDistance: 13
 --- !u!1 &7837157911691930153
 GameObject:
   m_ObjectHideFlags: 0
