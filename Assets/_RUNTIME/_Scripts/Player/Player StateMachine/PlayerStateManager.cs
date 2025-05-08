@@ -50,11 +50,11 @@ public class PlayerStateManager : MonoBehaviour
     public float _coolDownTime = 3f;
     public float _sprayDamage = 1f;
     public int _sprayCount;
-    public bool _sprayUsed = true;
-    public FOVDetection _FovVisuals;
+    public bool _sprayUsed = false;
+    public FOVDetection sprayFOVRangeVisual;
     public GameObject _fovGameobject;
-    public Image _sprayReload;
-    public Text _sprayReloadText;
+    public Image sprayIconUI;
+    public Text _sprayReloadTextUI;
     public Image _sprayCanImage;
 
     [Header("Paint Gun Settings")]
@@ -95,7 +95,7 @@ public class PlayerStateManager : MonoBehaviour
 
     void Awake()
     {
-        _FovVisuals = GetComponent<FOVDetection>();
+        sprayFOVRangeVisual = GetComponent<FOVDetection>();
         movement = GetComponent<PlayerMovement>();
         lookToMouse = GetComponent<LookAtMouse>();
 

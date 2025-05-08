@@ -152,7 +152,7 @@ public class PlayerMovement : MonoBehaviour
         if (toSpray && transform.position == standLocation)
         {
             pm.SwitchState(pm.defaceState);
-            pm.defaceState.Spray(sprayTarget.GetComponent<Health>());
+            pm.defaceState.PaintDefacableObject(sprayTarget.GetComponent<Health>());
             toSpray = false;
         }
     }
@@ -170,10 +170,10 @@ public class PlayerMovement : MonoBehaviour
     {
         while (toSpray)
         {
-            if (transform.position == standLocation && pm._sprayUsed)
+            if (transform.position == standLocation && !pm._sprayUsed)
             {
                 pm.SwitchState(pm.defaceState);
-                pm.defaceState.Spray(health);
+                pm.defaceState.PaintDefacableObject(health);
                 toSpray = false;
             }
             yield return null;
