@@ -5963,8 +5963,6 @@ GameObject:
   - component: {fileID: 4616589862290943945}
   - component: {fileID: 5592912141192681125}
   - component: {fileID: 131302608957283767}
-  - component: {fileID: 5610632075879305796}
-  - component: {fileID: 2079241384469822413}
   m_Layer: 7
   m_Name: guard_rigged
   m_TagString: Untagged
@@ -5987,6 +5985,7 @@ Transform:
   m_Children:
   - {fileID: 117349356510590020}
   - {fileID: 1448044578606167740}
+  - {fileID: 594072467677589720}
   m_Father: {fileID: 2268502870232770168}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &8893568816226901795
@@ -6068,13 +6067,58 @@ MonoBehaviour:
   HOSTILE_BOOL: Hostile
   ATTACKING_BOOL: Attacking
   STUNNED_BOOL: Stunned
---- !u!114 &5610632075879305796
+--- !u!1 &9079357344746479201
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 594072467677589720}
+  - component: {fileID: 8855343564473469094}
+  - component: {fileID: 1745054021467315021}
+  m_Layer: 7
+  m_Name: robotNoise
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &594072467677589720
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9079357344746479201}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2251922851651891214}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8855343564473469094
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8935348179794910285}
+  m_GameObject: {fileID: 9079357344746479201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 362f7eb99afe14d44b32a39b9d70bb62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1745054021467315021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9079357344746479201}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
@@ -6099,18 +6143,6 @@ MonoBehaviour:
   OverrideAttenuation: 0
   OverrideMinDistance: 1
   OverrideMaxDistance: 20
---- !u!114 &2079241384469822413
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8935348179794910285}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 362f7eb99afe14d44b32a39b9d70bb62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &9106974948409508645
 GameObject:
   m_ObjectHideFlags: 0

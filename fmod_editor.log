@@ -8,7 +8,7 @@
 [LOG] Thread::initThread                       : Init FMOD stream thread. Affinity: 0x4000000000000003, Priority: 0xFFFF7FFB, Stack Size: 98304, Semaphore: No, Sleep Time: 10, Looping: Yes.
 [LOG] SystemI::DSPCodecPoolRegister            : register codec pool for pool type 0
 [LOG] Thread::initThread                       : Init FMOD mixer thread. Affinity: 0x4000000000000001, Priority: 0xFFFF7FFA, Stack Size: 81920, Semaphore: No, Sleep Time: 0, Looping: Yes.
-[LOG] AsyncManager::init                       : manager 000001DEED6CA6F8 isAsync 0 updatePeriod 0.02
+[LOG] AsyncManager::init                       : manager 000001977EDCC208 isAsync 0 updatePeriod 0.02
 [LOG] AsyncManager::init                       : done
 [LOG] PlaybackSystem::init                     : 
 [LOG] Thread::initThread                       : Init FMOD Studio sample load thread. Affinity: 0x4000000000000003, Priority: 0xFFFF7FFD, Stack Size: 98304, Semaphore: No, Sleep Time: 1, Looping: No.
@@ -20,6 +20,84 @@
 [LOG] BankLoader::serializeBank                : fileversion = 142, compatVersion = 140 (oldest = 44, newest = 146)
 [LOG] PlaybackSystem::acquireMasterBus         : Setting master channel group format to 6
 [LOG] BankLoader::serializeBank                : fileversion = 142, compatVersion = 140 (oldest = 44, newest = 146)
+[LOG] SystemI::createSoundInternal             : Create name='', mode=0x02000202
+[LOG] SystemI::createSoundInternal             : exinfo->cbsize             = 224
+[LOG] SystemI::createSoundInternal             : exinfo->length             = 440288
+[LOG] SystemI::createSoundInternal             : exinfo->fileoffset         = 20576
+[LOG] SystemI::createSoundInternal             : exinfo->numsubsounds       = 1
+[LOG] SystemI::createSoundInternal             : exinfo->inclusionlist      = 00000011D8E7EC68
+[LOG] SystemI::createSoundInternal             : exinfo->inclusionlistnum   = 1
+[LOG] SystemI::createSoundInternal             : exinfo->suggestedsoundtype = 5
+[LOG] SystemI::createSoundInternal             : exinfo->useropen           = 00007FFC63ABD3E0
+[LOG] SystemI::createSoundInternal             : exinfo->userclose          = 00007FFC63ABD3A0
+[LOG] SystemI::createSoundInternal             : exinfo->userread           = 00007FFC63ABD4C0
+[LOG] SystemI::createSoundInternal             : exinfo->userseek           = 00007FFC63ABD580
+[LOG] SystemI::createSoundInternal             : exinfo->fileuserdata       = 0000019707F575D8
+[LOG] SystemI::createSoundInternal             : exinfo->initialseekpostype = 1
+[LOG] SystemI::DSPCodecPoolRegister            : register codec pool for pool type 4
+[LOG] SystemI::createSoundInternal             : Sample 0/1: name='BulletFire', format=5, channels=1, frequency=48000, lengthbytes=4448, lengthpcm=23215, pcmblocksize=0, loopstart=0, loopend=0, mode=0x00000000, channelmask=0x00000000, channelorder=0, peakvolume=0.863516.
+[LOG] SystemI::createSoundInternal             : Create name='', mode=0x02000202
+[LOG] SystemI::createSoundInternal             : exinfo->cbsize             = 224
+[LOG] SystemI::createSoundInternal             : exinfo->length             = 440288
+[LOG] SystemI::createSoundInternal             : exinfo->fileoffset         = 20576
+[LOG] SystemI::createSoundInternal             : exinfo->numsubsounds       = 1
+[LOG] SystemI::createSoundInternal             : exinfo->inclusionlist      = 00000011D8E7EC68
+[LOG] SystemI::createSoundInternal             : exinfo->inclusionlistnum   = 1
+[LOG] SystemI::createSoundInternal             : exinfo->suggestedsoundtype = 5
+[LOG] SystemI::createSoundInternal             : exinfo->useropen           = 00007FFC63ABD3E0
+[LOG] SystemI::createSoundInternal             : exinfo->userclose          = 00007FFC63ABD3A0
+[LOG] SystemI::createSoundInternal             : exinfo->userread           = 00007FFC63ABD4C0
+[LOG] SystemI::createSoundInternal             : exinfo->userseek           = 00007FFC63ABD580
+[LOG] SystemI::createSoundInternal             : exinfo->fileuserdata       = 000001961384AB08
+[LOG] SystemI::createSoundInternal             : exinfo->initialseekpostype = 1
+[LOG] SystemI::DSPCodecPoolRegister            : register codec pool for pool type 4
+[LOG] SystemI::createSoundInternal             : Sample 0/1: name='spraycan', format=5, channels=2, frequency=48000, lengthbytes=14304, lengthpcm=56269, pcmblocksize=0, loopstart=0, loopend=0, mode=0x00000000, channelmask=0x00000000, channelorder=0, peakvolume=0.206567.
+[LOG] SystemI::createSoundInternal             : Create name='', mode=0x02000202
+[LOG] SystemI::createSoundInternal             : exinfo->cbsize             = 224
+[LOG] SystemI::createSoundInternal             : exinfo->length             = 440288
+[LOG] SystemI::createSoundInternal             : exinfo->fileoffset         = 20576
+[LOG] SystemI::createSoundInternal             : exinfo->numsubsounds       = 1
+[LOG] SystemI::createSoundInternal             : exinfo->inclusionlist      = 00000011D8E7EC68
+[LOG] SystemI::createSoundInternal             : exinfo->inclusionlistnum   = 1
+[LOG] SystemI::createSoundInternal             : exinfo->suggestedsoundtype = 5
+[LOG] SystemI::createSoundInternal             : exinfo->useropen           = 00007FFC63ABD3E0
+[LOG] SystemI::createSoundInternal             : exinfo->userclose          = 00007FFC63ABD3A0
+[LOG] SystemI::createSoundInternal             : exinfo->userread           = 00007FFC63ABD4C0
+[LOG] SystemI::createSoundInternal             : exinfo->userseek           = 00007FFC63ABD580
+[LOG] SystemI::createSoundInternal             : exinfo->fileuserdata       = 0000019707F57C08
+[LOG] SystemI::createSoundInternal             : exinfo->initialseekpostype = 1
+[LOG] SystemI::DSPCodecPoolRegister            : register codec pool for pool type 4
+[LOG] SystemI::createSoundInternal             : Sample 0/1: name='longer,  spray reload, Objects, Misc, Paint, Spray Paint Can, Shake SND29085 (1)', format=5, channels=2, frequency=48000, lengthbytes=14112, lengthpcm=37269, pcmblocksize=0, loopstart=0, loopend=0, mode=0x00000000, channelmask=0x00000000, channelorder=0, peakvolume=0.582286.
+[LOG] SoundI::release                          :  (000001963B3766D8)
+[LOG] SoundI::release                          :     BulletFire (00000197509E6128)
+[LOG] SoundI::release                          :  (000001963B376F18)
+[LOG] SoundI::release                          :     longer,  spray reload, Objects, Misc, Paint, Spray Paint Can, Shake SND29085 (1) (00000197509E62A8)
+[LOG] SoundI::release                          :  (00000197023D8BC8)
+[LOG] SoundI::release                          :     spraycan (00000196192064D8)
+[LOG] SoundI::release                          :  (000001963B375BD8)
+[LOG] SoundI::release                          :     footsteps_player_wood_01 (00000197509E59A8)
+[LOG] SoundI::release                          :  (000001963B375D38)
+[LOG] SoundI::release                          :     footsteps_player_wood_02 (00000196D2338B88)
+[LOG] SoundI::release                          :  (000001963B3762B8)
+[LOG] SoundI::release                          :     footsteps_player_wood_03 (00000197509E5B28)
+[LOG] SoundI::release                          :  (000001963B375658)
+[LOG] SoundI::release                          :     footsteps_player_wood_04 (00000197509E5FA8)
+[LOG] SoundI::release                          :  (000001963B375FF8)
+[LOG] SoundI::release                          :     Scifi, Energy, Force Field, Hum, Loop 01 SND7132 (00000196D2338D08)
+[LOG] SoundI::release                          :  (000001963B376AF8)
+[LOG] SoundI::release                          :     Scifi, Vehicle, Engine Idle SND32497 (00000196D2339008)
+[LOG] SoundI::release                          :  (000001963B376158)
+[LOG] SoundI::release                          :     Fire, Burning, Small, Metal, Ignition 02 SND9412 (00000197509E5E28)
+[LOG] Thread::callback                         : FMOD Studio update thread finished.
+[LOG] Thread::callback                         : FMOD Studio bank load thread finished.
+[LOG] Profile::disconnectAll                   : Profiler disconnecting all clients
+[LOG] Thread::callback                         : FMOD Studio sample load thread finished.
+[LOG] LiveUpdate::release                      : 
+[LOG] LiveUpdate::reset                        : Reset connection (reason Disconnected)
+[LOG] Thread::callback                         : FMOD stream thread finished.
+[LOG] Thread::callback                         : FMOD mixer thread finished.
+[LOG] Profile::disconnectAll                   : Profiler disconnecting all clients
+[LOG] SystemI::closeInternal                   : Closed.
 [LOG] Thread::callback                         : FMOD Studio bank load thread finished.
 [LOG] Thread::callback                         : FMOD Studio sample load thread finished.
 [LOG] LiveUpdate::release                      : 

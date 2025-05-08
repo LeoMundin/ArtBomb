@@ -53,60 +53,95 @@ MonoBehaviour:
     Path: event:/GunFire
   <NoAmmo>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -883668368
+      Data2: 1253867101
+      Data3: 96629692
+      Data4: -1205547185
+    Path: event:/NoAmmo
   <BombExplode>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 1640127720
+      Data2: 1233868978
+      Data3: 697839537
+      Data4: 1619647012
+    Path: event:/BombExplode
   <AmmoPickUp>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -417822297
+      Data2: 1228042608
+      Data3: 1025160087
+      Data4: 1268437803
+    Path: event:/AmmoPickUp
   <SprayCan>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 532484620
+      Data2: 1160854041
+      Data3: 1811339182
+      Data4: -2076575549
+    Path: event:/SprayCan
   <SprayReload>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 2045870026
+      Data2: 1098787642
+      Data3: -1454953
+      Data4: -960458855
+    Path: event:/SparyReload
   <SeenByCamera>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -85437464
+      Data2: 1155730067
+      Data3: 953636270
+      Data4: 1814021444
+    Path: event:/SeenByCamera
   <SeenByRobot>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  <PlayerFootSteps>k__BackingField:
+      Data1: 1990204061
+      Data2: 1321500267
+      Data3: 1092727486
+      Data4: -249780427
+    Path: event:/SeenByRobot
+  <robotMove>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -118730953
+      Data2: 1241924926
+      Data3: -108841545
+      Data4: 707444720
+    Path: event:/RobotMove
+  <PlayerFootSteps2>k__BackingField:
+    Guid:
+      Data1: 256699814
+      Data2: 1168641126
+      Data3: -193104210
+      Data4: 561092813
+    Path: event:/PlayerFootsteps 2
+  <PlayerHurt>k__BackingField:
+    Guid:
+      Data1: -880379612
+      Data2: 1292040808
+      Data3: -1425499204
+      Data4: -1445310770
+    Path: event:/PlayerHurt
+  <ButtonClick>k__BackingField:
+    Guid:
+      Data1: 1169096742
+      Data2: 1102881714
+      Data3: 354620564
+      Data4: -976356857
+    Path: event:/ButtonClick
+  <Door>k__BackingField:
+    Guid:
+      Data1: 598494856
+      Data2: 1075745783
+      Data3: -1987460942
+      Data4: 1810330818
+    Path: event:/Door
+  <robotGun>k__BackingField:
+    Guid:
+      Data1: -1563458210
+      Data2: 1173604957
+      Data3: -1621854554
+      Data4: -794197992
+    Path: event:/RobotGun
 --- !u!1 &618700988830365105
 GameObject:
   m_ObjectHideFlags: 0
@@ -173,6 +208,7 @@ Transform:
   m_Children:
   - {fileID: 6546592814710447649}
   - {fileID: 7640514536271302019}
+  - {fileID: 4178120304734283547}
   m_Father: {fileID: 6801776737674845369}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &2181815666486821780
@@ -640,6 +676,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6801776737674845369}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3050767239574243381
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4178120304734283547}
+  - component: {fileID: 5639999932803669651}
+  m_Layer: 9
+  m_Name: PlayerEars
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4178120304734283547
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3050767239574243381}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.218, z: 0.027}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 259066544519587506}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5639999932803669651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3050767239574243381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &3690514335321563120
 GameObject:
   m_ObjectHideFlags: 0
@@ -823,7 +905,7 @@ MonoBehaviour:
   defaceObject:
     serializedVersion: 2
     m_Bits: 133120
-  playerAnimator: {fileID: 316528322538356649}
+  playerAnimator: {fileID: 0}
   rb: {fileID: 601314464492541616}
 --- !u!114 &3185294557383063361
 MonoBehaviour:
@@ -850,6 +932,7 @@ MonoBehaviour:
   _rotateSpeed: 30
   _bombAmmo: 3
   _bombAmmoTextUI: {fileID: 0}
+  _bombImage: {fileID: 0}
   _outTravelRangeColour: {r: 1, g: 0.3160377, b: 0.3160377, a: 0}
   _inTravelRangeColour: {r: 0.59523076, g: 1, b: 0.4292453, a: 0}
   _destinationMarker: {fileID: 2507724072012105837}
@@ -873,6 +956,7 @@ MonoBehaviour:
   _fovGameobject: {fileID: 6675487514738802462}
   _sprayReload: {fileID: 0}
   _sprayReloadText: {fileID: 0}
+  _spreyCanImage: {fileID: 0}
   _bulletSpeed: 20
   _playerTransform: {fileID: 6801776737674845369}
   _gunLineRenderer: {fileID: 6782494595362981319}
@@ -883,6 +967,7 @@ MonoBehaviour:
   _cooldownLength: 0
   _ammoCount: 5
   _ammoCountTextUI: {fileID: 0}
+  _gunImage: {fileID: 0}
   _interactRange: 1.5
   animatorController: {fileID: 4625794705094721472}
 --- !u!114 &5258014277639471782
@@ -1862,22 +1947,12 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: b5b90f75a5120ab4c920a688e1decfba, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -6261934779750734729, guid: 78d439a6ce9fa9c4da67a1ce12d7d792,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7985107230424276253}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78d439a6ce9fa9c4da67a1ce12d7d792, type: 3}
 --- !u!95 &4388937786721638393 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 78d439a6ce9fa9c4da67a1ce12d7d792,
-    type: 3}
-  m_PrefabInstance: {fileID: 7890928871490824808}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &4943568649485979167 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -6261934779750734729, guid: 78d439a6ce9fa9c4da67a1ce12d7d792,
     type: 3}
   m_PrefabInstance: {fileID: 7890928871490824808}
   m_PrefabAsset: {fileID: 0}
