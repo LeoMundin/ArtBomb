@@ -17,12 +17,12 @@ public class PlayerBombState : PlayerBaseState
     private Animator _animator;
 
     // Shot calculation
-    private float gravity = 9.8f;
-    private float shotDistance;
-    private float shotAngleRadians = -45f * Mathf.Rad2Deg;
-    private float minForce = 0f;
-    private float maxForce = 100f;
-    private float shotForce = -1f;
+    private float GRAVITY = 9.8f;
+    private float THROW_ANGLE_RADIANS = 135f * Mathf.Rad2Deg;
+    private float MIN_FORCE = 0f;
+    private float MAX_FORCE = 10f;
+    private float throwDistanceToTarget;
+    private float throwForce = 0f;
 
     #endregion
 
@@ -38,6 +38,8 @@ public class PlayerBombState : PlayerBaseState
         pm._bombAmmoTextUI.text = pm._bombAmmo.ToString();
 
         pm.animatorController.SetBombEquippedCondition(true);
+
+        MAX_FORCE = pm.maxThrowForce;
 
     }
 
@@ -55,8 +57,7 @@ public class PlayerBombState : PlayerBaseState
             HandleInput();
 
             // Simulates the barrel to make sure the trajectory visualisation is correct
-
-            pm.projection.SimulateTrajectory(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.forward * shotForce);
+            pm.projection.SimulateTrajectory(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.forward * throwForce);
 
         }
 
@@ -97,39 +98,8 @@ public class PlayerBombState : PlayerBaseState
     private void HandleInput()
     {
 
-        #region Aim calculation
+        CalculateThrowForce();
 
-
-        // Takes in input, then calculates distance between player and the target location.
-        Vector3 mousePositionOnScreen = pm.input.Player.Cursor.ReadValue<Vector2>();
-        RaycastHit hit;
-        if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePositionOnScreen), out hit, Mathf.Infinity, ~pm._nonNavigableLayer))
-        {
-
-            Vector3 targetPosition = new Vector3(hit.point.x, pm._barrelPivot.position.y, hit.point.z);
-
-            // Clamped distance, between player and target, to avoid NaN errors.
-            shotDistance = Vector3.Distance(pm._barrelPivot.position, targetPosition);
-
-        }
-
-
-
-        // Avoid division by zero or sin(0)
-        float sin2Theta = Mathf.Sin(2 * shotAngleRadians);
-        if (Mathf.Abs(sin2Theta) < 0.001f) sin2Theta = 0.001f;
-
-        // Calculate shot force bassed on distance to target
-        float requiredForce = Mathf.Sqrt((shotDistance * gravity) / sin2Theta);
-
-
-        float clampedForce = Mathf.Clamp(requiredForce, minForce, maxForce);
-        Debug.Log(requiredForce);
-        // Update force.
-        shotForce = clampedForce;
-
-        #endregion
-            
 
         if (pm.input.Player.Fire.WasReleasedThisFrame() && !onCooldown && pm._bombAmmo > 0)
         {
@@ -142,12 +112,44 @@ public class PlayerBombState : PlayerBaseState
 
     }
 
+
+    /// <summary>
+    /// Gets the mouse position in the world, calculates the distance to that point in the world and adjusts the throw force to apply enough force to hit that point.
+    /// </summary>
+    private void CalculateThrowForce()
+    {
+
+        // Calculate distance from the mouse position in the world, to the player.
+        Vector3 mousePositionOnScreen = pm.input.Player.Cursor.ReadValue<Vector2>();
+        RaycastHit hit;
+        if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePositionOnScreen), out hit, Mathf.Infinity, ~pm._nonNavigableLayer))
+        {
+
+            //Position of the throw target, on the same y axis as the bomb origin.
+            Vector3 targetPosition = new Vector3(hit.point.x, pm._barrelPivot.position.y, hit.point.z);
+
+            throwDistanceToTarget = Vector3.Distance(pm._barrelPivot.position, targetPosition);
+
+        }
+
+        // Avoid division by zero or sin(0)
+        float sin2Theta = Mathf.Sin(2 * THROW_ANGLE_RADIANS);
+        if (Mathf.Abs(sin2Theta) < 0.001f) sin2Theta = 0.001f;
+
+        // Calculate force reqired to hit target and clamp it to limit the values within a specified range
+        float requiredForce = Mathf.Sqrt((throwDistanceToTarget * GRAVITY) / sin2Theta);
+        float clampedForce = Mathf.Clamp(requiredForce, MIN_FORCE, MAX_FORCE);
+
+        throwForce = clampedForce;
+
+    }
+
     private void OnFire() 
     {
 
         // Spawn bomb and add force along trajectory line
         var bombObject = Object.Instantiate(pm._ballPrefab, pm._ballSpawn.position, pm._ballSpawn.rotation);
-        bombObject.GetComponent<Bomb>().Init(pm._ballSpawn.forward * pm._force, false);
+        bombObject.GetComponent<Bomb>().Init(pm._ballSpawn.forward * throwForce, false);
 
         // Update ammo count and UI
         pm._bombAmmo -= 1;
