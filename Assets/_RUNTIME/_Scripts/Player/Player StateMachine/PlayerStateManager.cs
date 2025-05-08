@@ -23,8 +23,7 @@ public class PlayerStateManager : MonoBehaviour
     public Transform _barrelPivot;
     public Transform _ballSpawn;
     public ParticleSystem _launchParticles;
-    public float THROW_MAX_FORCE = 10;
-    public float THROW_ANGLE_DEGREES = 135f;
+    public float maxThrowForce = 10;
     public float _rotateSpeed = 30;
     public int _bombAmmo;
     public Text _bombAmmoTextUI;

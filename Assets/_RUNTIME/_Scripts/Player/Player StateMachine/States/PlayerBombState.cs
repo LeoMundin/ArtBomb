@@ -18,7 +18,7 @@ public class PlayerBombState : PlayerBaseState
 
     // Shot calculation
     private float GRAVITY = 9.8f;
-    private float THROW_ANGLE_RADIANS;
+    private float THROW_ANGLE_RADIANS = 135f * Mathf.Rad2Deg;
     private float MIN_FORCE = 0f;
     private float MAX_FORCE = 10f;
     private float throwDistanceToTarget;
@@ -39,9 +39,7 @@ public class PlayerBombState : PlayerBaseState
 
         pm.animatorController.SetBombEquippedCondition(true);
 
-        MAX_FORCE = pm.THROW_MAX_FORCE;
-
-        THROW_ANGLE_RADIANS = pm.THROW_ANGLE_DEGREES * Mathf.Rad2Deg;
+        MAX_FORCE = pm.maxThrowForce;
 
     }
 
