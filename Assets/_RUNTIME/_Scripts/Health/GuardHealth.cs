@@ -12,7 +12,6 @@ public class GuardHealth : Health
 
     public override void TakeDamage(float damage)
     {
-        base.TakeDamage(damage);
 
         stateContext.animatorController.TriggerHit();
 

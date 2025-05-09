@@ -1,41 +1,65 @@
 using System.Threading.Tasks;
 using UnityEngine;
 
-public class Bomb : MonoBehaviour {
+public class Bomb : MonoBehaviour 
+{
 
+
+    // Says whether the onject is simulating or not
     private bool isGhost;
-    // makes delay changeable in unity
-    [SerializeField] private float _delay = 8;
-    // gives the ball velovity
+    private Collision currentCollisionInfo;
 
+    protected GameObject activeRangeIndicator;
+    protected float rangeIndicatorScale = 1f;
+
+    [SerializeField] private GameObject rangeIndicatorPrefab;
+    [SerializeField] private float _delay = 8;
 
     public void Init(Vector3 velocity, bool isGhost) 
     {
+
         this.isGhost = isGhost;
+
+        activeRangeIndicator = Instantiate(rangeIndicatorPrefab,transform.position,Quaternion.identity);
+        activeRangeIndicator.transform.localScale = new Vector3(rangeIndicatorScale, rangeIndicatorScale, rangeIndicatorScale);
+
         // apply initial impule force to ball
         this.GetComponent<Rigidbody>().AddForce(velocity, ForceMode.Impulse);
 
         // Destroys the object in delay seconds
         Destroy (gameObject, _delay);
     }
+
+
     public virtual void OnCollisionEnter(Collision collision) 
     {
+
+
         if (collision.gameObject.tag == "Floor")
         {
+            Debug.Log("Hit Floor");
+            activeRangeIndicator.transform.position = collision.contacts[0].point;
+            
             this.GetComponent<Rigidbody>( ).isKinematic = true;
+            if (isGhost) return;
+
             Expload();
 
         }
-        // if the ball is ghost, ignore collision
-        if (isGhost) return;
+
     }
 
 
     public virtual void Expload()
     {
+        Destroy(activeRangeIndicator);
         Debug.Log("Exploading");
     }
 
+    private void OnDestroy()
+    {
+        Destroy(activeRangeIndicator,  Time.deltaTime * 3f);
+    }
 
 
 }

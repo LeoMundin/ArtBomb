@@ -34,19 +34,7 @@ public class Projection : MonoBehaviour {
 
         }
     }
-    private void Update() 
-    {
 
-        //if (spawnedObjects != null) 
-        //{
-        //    foreach (var item in spawnedObjects)
-        //    {
-        //        item.Value.position = item.Key.position;
-        //        item.Value.rotation = item.Key.rotation;
-        //    }
-        //}
-   
-    }
     public void SimulateTrajectory(GameObject ballPrefab, Vector3 pos, Vector3 velocity) 
     {
 
@@ -54,6 +42,7 @@ public class Projection : MonoBehaviour {
 
         // instantiate a ghost object for the ball at the right position
         var ghostObj = Instantiate(ballPrefab, pos, Quaternion.identity);
+
         // moves the ball to simulation scene
         SceneManager.MoveGameObjectToScene(ghostObj.gameObject, simulationScene);
 
@@ -69,6 +58,9 @@ public class Projection : MonoBehaviour {
             physicsScene.Simulate(Time.fixedDeltaTime);
             // record the position of the ghost object for the trajectory line
             line.SetPosition(i, ghostObj.transform.position);
+
+
+
         }
         // after the simulation destroy the ghost object
         Destroy(ghostObj.gameObject);

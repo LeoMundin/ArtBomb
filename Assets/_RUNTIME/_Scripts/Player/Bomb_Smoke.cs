@@ -6,6 +6,11 @@ public class Bomb_Smoke : Bomb
     [SerializeField] private float _smokeRadius = 5f;
     [SerializeField] private GameObject _smokeEffect;
 
+    private void Awake()
+    {
+        this.rangeIndicatorScale = _smokeRadius/2;
+    }
+
     public override void Expload()
     {
 
@@ -18,6 +23,8 @@ public class Bomb_Smoke : Bomb
 
         AudioManager_.instance.PlayOneShot(FMODEvents.instance.BombExplode, gameObject.transform.position);
 
+        Destroy(this.activeRangeIndicator);
+
     }
 
     public void OnTriggerEnter(Collider other)
@@ -27,10 +34,7 @@ public class Bomb_Smoke : Bomb
         if (other != null && other.gameObject.GetComponent<GuardHealth>())
         {
             other.gameObject.GetComponent<GuardHealth>().TakeDamage(1);
-            
-            //The take damage function switches to stun state already, making the following lines redundant:
-            //GuardStateMachine gsm = other.gameObject.GetComponentInParent<GuardStateMachine>();
-            //gsm.SwitchState(GuardStateMachine.EGuardStateKey.Stun);
+           
         }
     }
 

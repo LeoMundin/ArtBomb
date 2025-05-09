@@ -157,11 +157,11 @@ MonoBehaviour:
   - {fileID: -4253765324360744859}
   IsStream: 0
   Is3D: 1
-  IsOneShot: 0
+  IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 3000
+  Length: 248
 --- !u!114 &-4456738995432006008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204,10 +204,10 @@ MonoBehaviour:
   Path: Assets/ArtBomb_Fmod/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638822266802393138
+  lastModified: 638823902704215600
   FileSizes:
   - Name: Desktop
-    Value: 464896
+    Value: 1120448
   Exists: 1
 --- !u!114 &-2240153449483162143
 MonoBehaviour:
@@ -224,10 +224,10 @@ MonoBehaviour:
   Path: Assets/ArtBomb_Fmod/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638822266794546132
+  lastModified: 638823888998805681
   FileSizes:
   - Name: Desktop
-    Value: 1396
+    Value: 1482
   Exists: 1
 --- !u!114 &-1190525676314357507
 MonoBehaviour:
@@ -341,13 +341,15 @@ MonoBehaviour:
   - {fileID: -246502414343737885}
   - {fileID: -1190525676314357507}
   - {fileID: -6386124381785470699}
+  - {fileID: 1001762727700305458}
+  - {fileID: 4683890375143049522}
   EditorParameters: []
   MasterBanks:
   - {fileID: 4239338819786430985}
   StringsBanks:
   - {fileID: -2240153449483162143}
   cacheVersion: 131847
-  cacheTime: 638822266802393138
+  cacheTime: 638823902704215600
   SerializableEventsDict:
   - key: event:/GunFire
     index: 0
@@ -377,6 +379,37 @@ MonoBehaviour:
     index: 12
   - key: event:/RobotGun
     index: 13
+  - key: event:/RobotHit
+    index: 14
+  - key: event:/PaintLight
+    index: 15
+--- !u!114 &1001762727700305458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/RobotHit
+  m_EditorClassIdentifier: 
+  Path: event:/RobotHit
+  Guid:
+    Data1: 1171744424
+    Data2: 1099170942
+    Data3: 869299885
+    Data4: 1837991723
+  Banks:
+  - {fileID: -4253765324360744859}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &3461218890790842591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419,11 +452,38 @@ MonoBehaviour:
   Path: Assets/ArtBomb_Fmod/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638822266794536138
+  lastModified: 638823888998795708
   FileSizes:
   - Name: Desktop
     Value: 1036
   Exists: 1
+--- !u!114 &4683890375143049522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PaintLight
+  m_EditorClassIdentifier: 
+  Path: event:/PaintLight
+  Guid:
+    Data1: -1644972108
+    Data2: 1181034899
+    Data3: -215287634
+    Data4: -635643816
+  Banks:
+  - {fileID: -4253765324360744859}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 50486
 --- !u!114 &5854884574972422053
 MonoBehaviour:
   m_ObjectHideFlags: 0
