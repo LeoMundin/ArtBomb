@@ -13,6 +13,7 @@ public class GuardHealth : Health
     public override void TakeDamage(float damage)
     {
         base.TakeDamage(damage);
+        AudioManager_.instance.PlayOneShot(FMODEvents.instance.robotHit, gameObject.transform.position);
 
         stateContext.animatorController.TriggerHit();
 

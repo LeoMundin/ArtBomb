@@ -28,7 +28,6 @@ public class PlayerMovement : MonoBehaviour
     private bool toSpray;
     private PlayerStateManager pm;
     [SerializeField] private Rigidbody rb;
-    private EventInstance playerFootsteps2;
 
 
 
@@ -45,10 +44,6 @@ public class PlayerMovement : MonoBehaviour
         nonNavigable = ~nonNavigable;
         pm = GetComponent<PlayerStateManager>();
     }
-    private void Update()
-    {
-        UpdateSound();
-    }
 
     void LateUpdate()
     {
@@ -59,7 +54,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        playerFootsteps2 = AudioManager_.instance.CreateInstance(FMODEvents.instance.PlayerFootSteps2);
+        pm.playerFootsteps2 = AudioManager_.instance.CreateInstance(FMODEvents.instance.PlayerFootSteps2);
+    }
+
+    private void Update()
+    {
+        UpdateSound();
     }
 
 
@@ -75,8 +75,7 @@ public class PlayerMovement : MonoBehaviour
             if (Physics.Raycast(Camera.main.ScreenPointToRay(mousePos), out hit, Mathf.Infinity, defaceObject))
             {
                 //Get all of the potential deface spots the player can move to
-                List<Marker> playerspots = new List<Marker>(hit.transform.gameObject.GetComponentsInChildren<Marker>());
-                //AudioManager_.instance.PlayOneShot(FMODEvents.instance.PlayerFootSteps, pm.transform.position);
+                List<Marker> playerspots = new List<Marker>(hit.transform.gameObject.GetComponentsInChildren<Marker>());   
 
                 Vector3 tempVector = new Vector3(100,100,100);
                 //Sort through deface spots to find the nearest one to the player
@@ -115,8 +114,7 @@ public class PlayerMovement : MonoBehaviour
                 navAgent.SetDestination(hit.point);
                 playerdestination = hit.point;
 
-                // Play Audio.
-                //UpdateSound();
+
                 // Enable path line.
                 pathLineRenderer.enabled = true;
 
@@ -186,15 +184,15 @@ public class PlayerMovement : MonoBehaviour
         if (navAgent.velocity.magnitude > 0.01f)
         {
             PLAYBACK_STATE playbackstate;
-            playerFootsteps2.getPlaybackState(out playbackstate);
+            pm.playerFootsteps2.getPlaybackState(out playbackstate);
             if (playbackstate.Equals(PLAYBACK_STATE.STOPPED))
             {
-                playerFootsteps2.start();
+                pm.playerFootsteps2.start();
             }
         }
         else 
         {
-            playerFootsteps2.stop(STOP_MODE.IMMEDIATE);
+            pm.playerFootsteps2.stop(STOP_MODE.ALLOWFADEOUT);
         }
     }
 

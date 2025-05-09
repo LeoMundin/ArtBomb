@@ -47,6 +47,12 @@ public class FMODEvents : MonoBehaviour
     [field: Header("robotGun")]
     [field: SerializeField] public EventReference robotGun { get; private set; }
 
+    [field: Header("robotHit")]
+    [field: SerializeField] public EventReference robotHit { get; private set; }
+
+    [field: Header("PaintLight")]
+    [field: SerializeField] public EventReference paintLight { get; private set; }
+
 
 
     public static FMODEvents instance { get; private set; }
