@@ -13,6 +13,12 @@ public class SceneController : MonoBehaviour
     AsyncOperation async;
 
     //Scene to load must be assigned in the reference to this function
+
+    private void Start()
+    {
+        DontDestroyOnLoad(gameObject.transform);
+    }
+
     public void LoadScene(string scene)
     {
         _loadingScreen.SetActive(true);
