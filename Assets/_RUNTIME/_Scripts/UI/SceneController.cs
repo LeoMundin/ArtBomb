@@ -1,21 +1,54 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEditor.SearchService;
 
 public class SceneController : MonoBehaviour
 {
+    //this is the loading Screen
+    [SerializeField] GameObject _loadingScreen;
+    [SerializeField] GameObject[] jokes;
+    AsyncOperation async;
 
     //Scene to load must be assigned in the reference to this function
     public void LoadScene(string scene)
     {
-        Debug.Log("Attempt to load scene");
-        SceneManager.LoadScene(scene);
+        _loadingScreen.SetActive(true);
+        StartCoroutine(DelayLoading(2.5f, scene));
+        Debug.Log("loadingcorutine");
+    }
+
+    public void EnableLoadingScreen()
+    {
+        _loadingScreen.SetActive  (true);  
     }
 
     public void CloseGame()
     {
         Application.Quit();
         Debug.Log("Quit Game");
+    }
+
+    IEnumerator DelayLoading(float delayTime, string sceneToLoad)
+    {
+        Debug.Log("corutine started");
+
+
+        Debug.Log("starts second scene");
+        async = SceneManager.LoadSceneAsync(sceneToLoad);
+        async.allowSceneActivation = false;
+
+        // Choses a random joke from an array
+        jokes[Random.Range(0, jokes.Length)].SetActive(true);
+
+        yield return new WaitForSeconds(delayTime);
+
+
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(sceneToLoad);
+        async.allowSceneActivation = true;
     }
 }
