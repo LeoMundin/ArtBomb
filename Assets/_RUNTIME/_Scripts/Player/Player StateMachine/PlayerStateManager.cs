@@ -27,7 +27,8 @@ public class PlayerStateManager : MonoBehaviour
     public float _rotateSpeed = 30;
     public int _bombAmmo;
     public Text _bombAmmoTextUI;
-    public Image _bombImage;
+    //public Image _bombImage;
+
 
 
     [Header("Movement Settings")]
@@ -55,7 +56,9 @@ public class PlayerStateManager : MonoBehaviour
     public GameObject _fovGameobject;
     public Image _sprayReload;
     public Text _sprayReloadText;
-    public Image _sprayCanImage;
+    //public Image _sprayCanImage;
+
+
 
     [Header("Paint Gun Settings")]
     public int _bulletSpeed;
@@ -67,7 +70,7 @@ public class PlayerStateManager : MonoBehaviour
     public float _cooldownLength;
     public int _ammoCount;
     public Text _ammoCountTextUI;
-    public Image _gunImage;
+
 
     [Header("Interaction Settings")]
     public float _interactRange;
@@ -75,6 +78,13 @@ public class PlayerStateManager : MonoBehaviour
 
     [Header("animations")]
     public PlayerAnimatorController animatorController;
+
+
+    [Header("Cursor")]
+    public Texture2D _defaultCursor;
+    public Texture2D _gunCursorTexture;
+    public Texture2D _sprayCanCursorTexture;
+    public Texture2D _bombCursorTexture;
 
     #region States
 

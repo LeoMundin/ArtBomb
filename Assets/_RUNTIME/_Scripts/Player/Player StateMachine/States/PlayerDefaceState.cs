@@ -59,14 +59,12 @@ public class PlayerDefaceState : PlayerBaseState
 
         pm.animatorController.SetSprayEquippedCondition(true);
 
+        Cursor.SetCursor(pm._sprayCanCursorTexture, Vector2.zero, CursorMode.Auto);
 
     }   
 
     public override void UpdateState(PlayerStateManager manager)
     {
-        pm._sprayCanImage.enabled = true;
-        Vector3 cursorPos = Input.mousePosition;
-        pm._sprayCanImage.transform.position = new Vector2(cursorPos.x + 36, cursorPos.y - 32);
         OnSpray();
 
         if (pm.input.Player.DefaceReload.WasPressedThisFrame())
@@ -91,7 +89,7 @@ public class PlayerDefaceState : PlayerBaseState
         pm.input.Player.DefaceReload.performed -= ctx => Reload();
         enableSpray.enabled = false;
         Fovgameobject.SetActive(false);
-        pm._sprayCanImage.enabled = false;
+        Cursor.SetCursor(pm._defaultCursor, Vector2.zero, CursorMode.Auto);
     }
 
     void OnSpray()

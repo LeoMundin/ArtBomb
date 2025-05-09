@@ -28,13 +28,12 @@ public class PlayerGunState : PlayerBaseState
 
         pm.animatorController.SetGunEquipedCondition(true);
 
+        Cursor.SetCursor(pm._gunCursorTexture, Vector2.zero, CursorMode.Auto);
+
     }
 
     public override void UpdateState(PlayerStateManager manager)
     {
-        pm._gunImage.enabled = true;
-        Vector3 cursorPos = Input.mousePosition;
-        pm._gunImage.transform.position = new Vector2(cursorPos.x + 36, cursorPos.y - 32);
         //Casts a ray to the current mouse position
         ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         Physics.Raycast(ray, out hit, mask);
@@ -69,8 +68,6 @@ public class PlayerGunState : PlayerBaseState
         rb.AddForce(pm._bulletSpawn.forward * pm._bulletSpeed, ForceMode.Impulse);
         pm._ammoCount -= 1;
         AudioManager_.instance.PlayOneShot(FMODEvents.instance.gun_fire, pm.transform.position);
-        //pm.gunSound = event:/gun_fire;
-        //SoundManager.Playsound(SoundType.GunFire);
 
     }
 
@@ -82,7 +79,7 @@ public class PlayerGunState : PlayerBaseState
         //Disable line renderer when not in use
         pm._gunLineRenderer.enabled = false;
         pm._ammoCountTextUI.enabled = false;
-        pm._gunImage.enabled = false;   
+        Cursor.SetCursor(pm._defaultCursor, Vector2.zero, CursorMode.Auto);
     }
 
     
