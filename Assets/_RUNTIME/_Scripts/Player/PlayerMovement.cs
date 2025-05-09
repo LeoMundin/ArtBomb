@@ -147,6 +147,16 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
+    private void ForceSpray(GameObject sprayTarget)
+    {
+        if (toSpray && transform.position == standLocation)
+        {
+            pm.SwitchState(pm.defaceState);
+            pm.defaceState.PaintDefacableObject(sprayTarget.GetComponent<Health>());
+            toSpray = false;
+        }
+    }
+
     IEnumerator MovementCooldown()
     {
         yield return new WaitForSeconds(.5f);
@@ -160,10 +170,10 @@ public class PlayerMovement : MonoBehaviour
     {
         while (toSpray)
         {
-            if (transform.position == standLocation && pm._sprayUsed)
+            if (transform.position == standLocation && !pm._sprayUsed)
             {
                 pm.SwitchState(pm.defaceState);
-                pm.defaceState.Spray(health);
+                pm.defaceState.PaintDefacableObject(health);
                 toSpray = false;
             }
             yield return null;
