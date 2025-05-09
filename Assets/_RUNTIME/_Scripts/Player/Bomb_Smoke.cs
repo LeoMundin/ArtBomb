@@ -27,8 +27,10 @@ public class Bomb_Smoke : Bomb
         if (other != null && other.gameObject.GetComponent<GuardHealth>())
         {
             other.gameObject.GetComponent<GuardHealth>().TakeDamage(1);
-            GuardStateMachine gsm = other.gameObject.GetComponentInParent<GuardStateMachine>();
-            gsm.SwitchState(GuardStateMachine.EGuardStateKey.Stun);
+            
+            //The take damage function switches to stun state already, making the following lines redundant:
+            //GuardStateMachine gsm = other.gameObject.GetComponentInParent<GuardStateMachine>();
+            //gsm.SwitchState(GuardStateMachine.EGuardStateKey.Stun);
         }
     }
 

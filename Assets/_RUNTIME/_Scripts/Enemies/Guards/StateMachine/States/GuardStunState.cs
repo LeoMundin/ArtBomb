@@ -64,8 +64,7 @@ public class GuardStunState : GuardBaseState
         context.navAgent.isStopped = false;
         context.ToggleFOV(true);
 
-        GameObject.Destroy(stateEffect);
-
+        
         context.animatorController.SetStunnedCondition(false);
 
         context.stateMachine.SwitchToPreviousState();
