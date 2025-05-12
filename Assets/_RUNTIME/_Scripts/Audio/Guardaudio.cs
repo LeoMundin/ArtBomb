@@ -13,7 +13,7 @@ public class Guardaudio : MonoBehaviour
     // Start is called before the first frame update
     private void Start()
     {
-        emitter = AudioManager_.instance.InitializeEventEmitter(FMODEvents.instance.robotMove, this.gameObject);
+        emitter = AudioManager_.instance.InitializeEventEmitter(FMODEvents.instance.robotMove, gameObject);
         emitter.Play();
     }
 

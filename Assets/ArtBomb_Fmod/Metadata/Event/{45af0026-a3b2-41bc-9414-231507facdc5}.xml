@@ -84,7 +84,7 @@
 	</object>
 	<object class="MultiSound" id="{859e9aa6-e0b3-4acc-b064-b6642a22fe74}">
 		<relationship name="sounds">
-			<destination>{73c48c1c-587a-4c40-a386-f27427431849}</destination>
+			<destination>{0ae61e2a-5096-4e1d-a20b-39d3bf9247d2}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{d1ba7dac-1db4-4538-8aed-d4c816dab26d}">
@@ -100,12 +100,22 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{5c97abe4-f2fc-4320-988d-090fa341921a}" />
-	<object class="SingleSound" id="{73c48c1c-587a-4c40-a386-f27427431849}">
+	<object class="SingleSound" id="{0ae61e2a-5096-4e1d-a20b-39d3bf9247d2}">
+		<property name="volume">
+			<value>10</value>
+		</property>
+		<property name="pitch">
+			<value>-1.80000007</value>
+		</property>
 		<relationship name="audioFile">
-			<destination>{aaf72572-50ae-4998-9581-85804d244ad9}</destination>
+			<destination>{6caa08f1-d2e0-4d5e-bbd8-985ddf58f7f6}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{6dcd5462-1c12-40c0-b0c8-cc4846229a68}" />
 	<object class="MixerBusFader" id="{87d92fa8-8104-410e-a6e7-ec46c6404ed6}" />
-	<object class="SpatialiserEffect" id="{fa4b0668-551a-4add-8338-0460ae6d762e}" />
+	<object class="SpatialiserEffect" id="{fa4b0668-551a-4add-8338-0460ae6d762e}">
+		<property name="soundSize">
+			<value>0.550000012</value>
+		</property>
+	</object>
 </objects>

@@ -1,6 +1,8 @@
+using FMOD.Studio;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class GuardChaseState : GuardBaseState
 {
@@ -10,6 +12,7 @@ public class GuardChaseState : GuardBaseState
     /// </summary>
     /// <param name="context"> class containing variables needed by guard states. </param>
     public GuardChaseState(GuardStateContext context) : base(context) { }
+
 
 
     public override void EnterState()
@@ -22,7 +25,10 @@ public class GuardChaseState : GuardBaseState
      
         context.animatorController.SetHostileCondition(true);
 
+        context.musicControler.playGuardChase();
+
     }
+
 
     public override void UpdateState()
     {
@@ -36,7 +42,7 @@ public class GuardChaseState : GuardBaseState
 
     public override void TransitionState()
     {
-        
+        Debug.Log("exit chase");
     }
 
 
@@ -51,9 +57,11 @@ public class GuardChaseState : GuardBaseState
         if (distanceFromChaseTarget > context.CHASE_RANGE)
         {
             Debug.Log("Switching to search");
+            context.musicControler.stopGuardChase();
             context.animatorController.SetHostileCondition(false);
             context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
             context.fovMeshRenderer.material.color = context.fovRenderer.fovConeInactiveColour;
+            
         }
         // if target enters attack range, attack them.
         else if(distanceFromChaseTarget <= context.ATTACK_RANGE)

@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -26,6 +27,8 @@ public class ExitDoorInteract : InteractBase
         interactText.text = "";
     }
 
+
+
     private void Update()
     {
         if (sm.highScore >= scoreThreshold)
@@ -38,6 +41,7 @@ public class ExitDoorInteract : InteractBase
     {
         if (sm.highScore >= scoreThreshold)
         {
+            pm.playerFootsteps2.stop(STOP_MODE.IMMEDIATE);
             AudioManager_.instance.PlayOneShot(FMODEvents.instance.Door, gameObject.transform.position);
             pm.gameObject.SetActive(false);
             cc.enabled = false;

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3394847249852839074}
   - component: {fileID: 6076016283446009607}
+  - component: {fileID: 1590847524618724643}
   m_Layer: 0
   m_Name: FMODEvents
   m_TagString: Untagged
@@ -142,6 +143,54 @@ MonoBehaviour:
       Data3: -1621854554
       Data4: -794197992
     Path: event:/RobotGun
+  <robotHit>k__BackingField:
+    Guid:
+      Data1: 1171744424
+      Data2: 1099170942
+      Data3: 869299885
+      Data4: 1837991723
+    Path: event:/RobotHit
+  <paintLight>k__BackingField:
+    Guid:
+      Data1: -1644972108
+      Data2: 1181034899
+      Data3: -215287634
+      Data4: -635643816
+    Path: event:/PaintLight
+  <robotChase>k__BackingField:
+    Guid:
+      Data1: 1373816805
+      Data2: 1194522561
+      Data3: -1547841397
+      Data4: -630852511
+    Path: event:/RobotChase
+  <mainMenu>k__BackingField:
+    Guid:
+      Data1: 475419695
+      Data2: 1116849944
+      Data3: -1860569458
+      Data4: -46602760
+    Path: event:/mainMenu
+  <levelMusic>k__BackingField:
+    Guid:
+      Data1: 769027697
+      Data2: 1277435030
+      Data3: 1419519398
+      Data4: -1024733692
+    Path: event:/levelMusic
+--- !u!114 &1590847524618724643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 176627625429068529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e857a3c56570df48886faf904509b56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  menuActive: 0
 --- !u!1 &618700988830365105
 GameObject:
   m_ObjectHideFlags: 0

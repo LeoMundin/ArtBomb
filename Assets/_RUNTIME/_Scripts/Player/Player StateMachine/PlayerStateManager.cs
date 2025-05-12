@@ -5,6 +5,7 @@ using UnityEngine.AI;
 using UnityEngine.UI;
 using UnityEngine.Windows;
 using UnityEngine.InputSystem;
+using FMOD.Studio;
 
 [RequireComponent(typeof(Projection))]
 public class PlayerStateManager : MonoBehaviour
@@ -75,6 +76,10 @@ public class PlayerStateManager : MonoBehaviour
 
     [Header("animations")]
     public PlayerAnimatorController animatorController;
+
+
+    [Header("Audio")]
+    public EventInstance playerFootsteps2;
 
     #region States
 
