@@ -57,7 +57,7 @@ public class PlayerStateManager : MonoBehaviour
     public GameObject _fovGameobject;
     public Image _sprayReload;
     public Text _sprayReloadText;
-    //public Image _sprayCanImage;
+    public Image sprayIconUI;
 
 
 
@@ -86,6 +86,9 @@ public class PlayerStateManager : MonoBehaviour
     public Texture2D _gunCursorTexture;
     public Texture2D _sprayCanCursorTexture;
     public Texture2D _bombCursorTexture;
+
+    [Header("Audio")]
+    public EventInstance playerFootsteps2;
 
     #region States
 

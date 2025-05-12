@@ -52,7 +52,7 @@ public class PlayerDefaceState : PlayerBaseState
         sprayIcon = pm.sprayIconUI;
         movement = pm.movement;
         lookToMouse = pm.lookToMouse;
-        sprayReloadText = pm._sprayReloadTextUI;
+        sprayReloadText = pm._sprayReloadText;
 
         sprayFOVVisual.enabled = true;
         Fovgameobject.SetActive(true);
@@ -67,9 +67,9 @@ public class PlayerDefaceState : PlayerBaseState
     {
 
         // Enable rattle can cursor icon.
-        pm._sprayCanImage.enabled = true;
+        pm.sprayIconUI.enabled = true;
         Vector3 cursorPos = Input.mousePosition;
-        pm._sprayCanImage.transform.position = new Vector2(cursorPos.x + 36, cursorPos.y - 32);
+        pm.sprayIconUI.transform.position = new Vector2(cursorPos.x + 36, cursorPos.y - 32);
 
 
         EnableOutline();
@@ -89,13 +89,11 @@ public class PlayerDefaceState : PlayerBaseState
         Fovgameobject.SetActive(false);
 
         // disables cursor icon
-        pm._sprayCanImage.enabled = false;
+        pm.sprayIconUI.enabled = false;
 
         // Disable animation
         pm.animatorController.SetSprayEquippedCondition(false);
 
-        pm.input.Player.DefaceReload.performed -= ctx => Reload();
-        enableSpray.enabled = false;
         Fovgameobject.SetActive(false);
         Cursor.SetCursor(pm._defaultCursor, Vector2.zero, CursorMode.Auto);
     }

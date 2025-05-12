@@ -30,7 +30,7 @@ public class RatleCanReloadManager : MonoBehaviour
         }
         else
         {
-            stateManager._sprayReloadTextUI.text = "";
+            stateManager._sprayReloadText.text = "";
             stateManager._sprayUsed = false;
         }
     }
