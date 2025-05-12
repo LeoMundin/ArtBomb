@@ -23,7 +23,7 @@ public class PlayerDefaceState : PlayerBaseState
     private LayerMask defaceableLayer;
     private ParticleSystem sprayEffect;
     private float sprayRadius;
-    private float coolDownTime = 2f;
+    private float coolDownTime = 2.7f;
     private float sprayDamage;
     private FOVDetection sprayFOVVisual;
     private GameObject Fovgameobject;
@@ -117,7 +117,7 @@ public class PlayerDefaceState : PlayerBaseState
 
         // Check that the selected object is "Defaceable", in range and that the spray has not already been used
         RaycastHit hit;
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer) && !pm._sprayUsed)
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && !pm._sprayUsed)
         {
 
             // Save references to the highlighted object
