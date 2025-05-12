@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -19,6 +20,7 @@ public class GuardStateContext : MonoBehaviour
     public MeshRenderer fovMeshRenderer;
     public Transform detectedTargetTransform;
     public Transform guardMeshTransform; 
+    public musicControler musicControler;
 
     [Header("Patrol")]
     public int LOOK_AROUND_CHANCE = 50;
@@ -42,6 +44,7 @@ public class GuardStateContext : MonoBehaviour
     [Header("Chase")]
     public float CHASE_RANGE  = 5f;
 
+
     [Header("Stun")]
     public float STUN_REDUCTION_AMOUNT = 0.5f;
     public float stunDuration = 3f;
@@ -55,6 +58,7 @@ public class GuardStateContext : MonoBehaviour
 
     private void Awake()
     {
+        musicControler = FindFirstObjectByType<musicControler>();
 
         patrolCheckpoints = patrolCheckpointCollector.patrolCheckpoints;
 

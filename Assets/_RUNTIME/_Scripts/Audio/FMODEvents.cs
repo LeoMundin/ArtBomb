@@ -53,6 +53,14 @@ public class FMODEvents : MonoBehaviour
     [field: Header("PaintLight")]
     [field: SerializeField] public EventReference paintLight { get; private set; }
 
+    [field: Header("robotChase")]
+    [field: SerializeField] public EventReference robotChase { get; private set; }
+
+    [field: Header("mainMenu")]
+    [field: SerializeField] public EventReference mainMenu { get; private set; }
+
+    [field: Header("levelMusic")]
+    [field: SerializeField] public EventReference levelMusic { get; private set; }
 
 
     public static FMODEvents instance { get; private set; }

@@ -135,6 +135,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-5471049564518121688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/mainMenu
+  m_EditorClassIdentifier: 
+  Path: event:/mainMenu
+  Guid:
+    Data1: 475419695
+    Data2: 1116849944
+    Data3: -1860569458
+    Data4: -46602760
+  Banks:
+  - {fileID: -4253765324360744859}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 48065
 --- !u!114 &-5115738380569014849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258,10 +285,10 @@ MonoBehaviour:
   Path: Assets/ArtBomb_Fmod/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638823902704215600
+  lastModified: 638826609014530707
   FileSizes:
   - Name: Desktop
-    Value: 1120448
+    Value: 6815488
   Exists: 1
 --- !u!114 &-2240153449483162143
 MonoBehaviour:
@@ -278,10 +305,10 @@ MonoBehaviour:
   Path: Assets/ArtBomb_Fmod/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638823888998805681
+  lastModified: 638826605617845384
   FileSizes:
   - Name: Desktop
-    Value: 1482
+    Value: 1598
   Exists: 1
 --- !u!114 &-1190525676314357507
 MonoBehaviour:
@@ -397,13 +424,16 @@ MonoBehaviour:
   - {fileID: -6386124381785470699}
   - {fileID: -5115738380569014849}
   - {fileID: -8484848412948843337}
+  - {fileID: -5471049564518121688}
+  - {fileID: 4260646454997285771}
+  - {fileID: 7488157836009174786}
   EditorParameters: []
   MasterBanks:
   - {fileID: 4239338819786430985}
   StringsBanks:
   - {fileID: -2240153449483162143}
   cacheVersion: 131847
-  cacheTime: 638823902704215600
+  cacheTime: 638826609014530707
   SerializableEventsDict:
   - key: event:/GunFire
     index: 0
@@ -437,6 +467,12 @@ MonoBehaviour:
     index: 14
   - key: event:/PaintLight
     index: 15
+  - key: event:/mainMenu
+    index: 16
+  - key: event:/RobotChase
+    index: 17
+  - key: event:/levelMusic
+    index: 18
 --- !u!114 &3461218890790842591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -479,11 +515,38 @@ MonoBehaviour:
   Path: Assets/ArtBomb_Fmod/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638823888998795708
+  lastModified: 638826605617835346
   FileSizes:
   - Name: Desktop
     Value: 1036
   Exists: 1
+--- !u!114 &4260646454997285771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/RobotChase
+  m_EditorClassIdentifier: 
+  Path: event:/RobotChase
+  Guid:
+    Data1: 1373816805
+    Data2: 1194522561
+    Data3: -1547841397
+    Data4: -630852511
+  Banks:
+  - {fileID: -4253765324360744859}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 175114
 --- !u!114 &5854884574972422053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -511,6 +574,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &7488157836009174786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/levelMusic
+  m_EditorClassIdentifier: 
+  Path: event:/levelMusic
+  Guid:
+    Data1: 769027697
+    Data2: 1277435030
+    Data3: 1419519398
+    Data4: -1024733692
+  Banks:
+  - {fileID: -4253765324360744859}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 181028
 --- !u!114 &8118279194565619713
 MonoBehaviour:
   m_ObjectHideFlags: 0
