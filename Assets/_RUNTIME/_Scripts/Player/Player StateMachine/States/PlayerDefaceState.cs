@@ -67,9 +67,6 @@ public class PlayerDefaceState : PlayerBaseState
     {
 
         // Enable rattle can cursor icon.
-        pm.sprayIconUI.enabled = true;
-        Vector3 cursorPos = Input.mousePosition;
-        pm.sprayIconUI.transform.position = new Vector2(cursorPos.x + 36, cursorPos.y - 32);
 
 
         EnableOutline();
