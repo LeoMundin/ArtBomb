@@ -49,10 +49,10 @@ public class PlayerDefaceState : PlayerBaseState
         sprayDamage = pm._sprayDamage;
         sprayFOVVisual = pm.sprayFOVRangeVisual;
         Fovgameobject = pm._fovGameobject;
-        sprayIcon = pm.sprayIconUI;
         movement = pm.movement;
         lookToMouse = pm.lookToMouse;
         sprayReloadText = pm._sprayReloadText;
+        sprayIcon = pm.sprayIconUI;
 
         sprayFOVVisual.enabled = true;
         Fovgameobject.SetActive(true);
@@ -85,8 +85,6 @@ public class PlayerDefaceState : PlayerBaseState
         sprayFOVVisual.enabled = false;
         Fovgameobject.SetActive(false);
 
-        // disables cursor icon
-        pm.sprayIconUI.enabled = false;
 
         // Disable animation
         pm.animatorController.SetSprayEquippedCondition(false);

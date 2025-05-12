@@ -6,14 +6,17 @@ using UnityEngine.UI;
 public class ScoreManager : MonoBehaviour
 {
     [SerializeField] private Text scoreUI;
+    [SerializeField] Image _estimatedDamages;
     private int levelThreshold;
     // Sets the score to 0
     public int highScore = 0;
 
+ 
+    
     private void LateUpdate()
     {
         // Updates UI
-        scoreUI.text = "Estimated Damages: $" + highScore.ToString();
+        scoreUI.text = "" + highScore.ToString();
         //Attempts to gradually change the score text colour as score increases
         float scorePercent = highScore / levelThreshold;
         if (scorePercent > 1)

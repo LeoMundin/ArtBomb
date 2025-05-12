@@ -8,20 +8,19 @@ public class PlayerHealth : Health
 {
 
     [SerializeField] private string deathSceneName = "DEATH_SCENE";
-    private Text healthText;
     private CameraController cc;
+    [SerializeField] Image _playerHealth;
 
     public override void Awake()
     {
         base.Awake();
-        healthText = GameObject.FindGameObjectWithTag("HealthText").GetComponent<Text>();
 
         cc = FindFirstObjectByType<CameraController>();
     }
 
     private void Update()
     {
-        healthText.text = "Health: " + currentHealth;
+         _playerHealth.fillAmount = currentHealth;
     }
 
     public override void OnDie()

@@ -55,7 +55,6 @@ public class PlayerStateManager : MonoBehaviour
     public bool _sprayUsed = false;
     public FOVDetection sprayFOVRangeVisual;
     public GameObject _fovGameobject;
-    public Image _sprayReload;
     public Text _sprayReloadText;
     public Image sprayIconUI;
 

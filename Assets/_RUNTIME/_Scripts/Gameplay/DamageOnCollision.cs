@@ -5,7 +5,7 @@ using UnityEngine;
 public class DamageOnCollision : MonoBehaviour
 {
 
-    [SerializeField] private float damageAmmount = 1f;
+    [SerializeField] private float damageAmmount = 0.34f;
 
     private void OnCollisionEnter(Collision collision)
     {
