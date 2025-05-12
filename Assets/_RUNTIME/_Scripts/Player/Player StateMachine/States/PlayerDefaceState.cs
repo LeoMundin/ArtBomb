@@ -59,6 +59,7 @@ public class PlayerDefaceState : PlayerBaseState
 
         pm.animatorController.SetSprayEquippedCondition(true);
 
+        Cursor.SetCursor(pm._sprayCanCursorTexture, Vector2.zero, CursorMode.Auto);
 
     }   
 
@@ -93,7 +94,10 @@ public class PlayerDefaceState : PlayerBaseState
         // Disable animation
         pm.animatorController.SetSprayEquippedCondition(false);
 
-        
+        pm.input.Player.DefaceReload.performed -= ctx => Reload();
+        enableSpray.enabled = false;
+        Fovgameobject.SetActive(false);
+        Cursor.SetCursor(pm._defaultCursor, Vector2.zero, CursorMode.Auto);
     }
 
     private void ResetOutline()

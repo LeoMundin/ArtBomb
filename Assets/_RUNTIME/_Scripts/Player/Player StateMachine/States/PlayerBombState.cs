@@ -41,13 +41,11 @@ public class PlayerBombState : PlayerBaseState
 
         MAX_FORCE = pm.maxThrowForce;
 
+        UnityEngine.Cursor.SetCursor(pm._bombCursorTexture, Vector2.zero, CursorMode.Auto);
     }
 
     public override void UpdateState(PlayerStateManager manager)
     {
-        pm._bombImage.enabled = true;   
-        Vector3 cursorPos = Input.mousePosition;
-        pm._bombImage.transform.position = new Vector2 (cursorPos.x+30, cursorPos.y-28);
 
         HandleCooldown();
 
@@ -71,7 +69,7 @@ public class PlayerBombState : PlayerBaseState
         pm.projection.line.positionCount = 0;
         pm.projection.line.enabled = false;
         pm._bombAmmoTextUI.enabled = false;
-        pm._bombImage.enabled=false;    
+        UnityEngine.Cursor.SetCursor(pm._defaultCursor, Vector2.zero, CursorMode.Auto);
 
     }
 
