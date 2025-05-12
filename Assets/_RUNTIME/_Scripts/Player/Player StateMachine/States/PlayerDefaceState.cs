@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Cinemachine.Utility;
+using UnityEngine.EventSystems;
 
 
 public class PlayerDefaceState : PlayerBaseState
@@ -14,6 +15,9 @@ public class PlayerDefaceState : PlayerBaseState
     private PlayerStateManager pm;
     private bool currentlyPaintingDefacableObject;
     private Text sprayReloadText;
+
+    private Transform highlightObject;
+    private int highlightObjectOriginalLayer;
 
     [Header("Defacing settings")]
     private LayerMask defaceableLayer;
@@ -66,6 +70,9 @@ public class PlayerDefaceState : PlayerBaseState
         Vector3 cursorPos = Input.mousePosition;
         pm._sprayCanImage.transform.position = new Vector2(cursorPos.x + 36, cursorPos.y - 32);
 
+
+        EnableOutline();
+
         OnSpray();
 
     }
@@ -74,6 +81,8 @@ public class PlayerDefaceState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager manager)
     {
+
+        ResetOutline();
 
         sprayFOVVisual.enabled = false;
         Fovgameobject.SetActive(false);
@@ -86,6 +95,51 @@ public class PlayerDefaceState : PlayerBaseState
 
         
     }
+
+    private void ResetOutline()
+    {
+        // Reset the outlined object If its not null
+        if (highlightObject != null)
+        {
+            highlightObject.gameObject.layer = highlightObjectOriginalLayer;
+            highlightObject = null;
+        }
+    }
+
+    private void EnableOutline()
+    {
+
+        ResetOutline();
+
+        // Read mouse input and create a ray from the mouses position on screen.
+        Vector2 mousePos = pm.input.Player.Cursor.ReadValue<Vector2>();
+        Ray ray = Camera.main.ScreenPointToRay(mousePos);
+
+        // Check that the selected object is "Defaceable", in range and that the spray has not already been used
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer) && !pm._sprayUsed)
+        {
+
+            // Save references to the highlighted object
+            highlightObject = hit.transform;
+            highlightObjectOriginalLayer = highlightObject.gameObject.layer;
+
+
+            // if the layer is equal to the defaceable layers
+            if(highlightObject.gameObject.layer == 17 | highlightObject.gameObject.layer == 11)
+            {
+                // Sets object Layer to the outline layer
+                highlightObject.gameObject.layer = 20;
+            }
+
+        }
+        else
+        {
+            highlightObject = null;
+        }
+
+    }
+
 
     void OnSpray()
     {
