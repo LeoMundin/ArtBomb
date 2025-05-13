@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SecurityInteract : InteractBase
 {
@@ -9,12 +10,13 @@ public class SecurityInteract : InteractBase
     [SerializeField] private string CAM_DISABLED_TAG = "CamDisabled";
     [SerializeField] private string CAM_ENABLED_TAG = "CamEnabled";
     [SerializeField] private string MOTION_SENSOR_TAG = "MotionSensor";
+    [SerializeField] private Image CameraDisabledUI;
 
     private GameObject[] cameraList;
     private GameObject[] motionList;
     [Range(0,60)]
     [SerializeField] private float seconds = 15f;
-    [SerializeField] private TextMeshPro timerText;
+    [SerializeField] private Text timerText;
 
     [SerializeField] private GameObject disableEffect;
 
@@ -46,7 +48,6 @@ public class SecurityInteract : InteractBase
     {
         //Disabling mesh collider prevents repeat interactions
         GetComponent<MeshCollider>().enabled = false;
-        GetComponentInChildren<SpriteRenderer>().enabled = true;
 
         //Disables all cameras and motion sensors
         foreach (GameObject cam in cameraList)
@@ -70,6 +71,7 @@ public class SecurityInteract : InteractBase
     //Waits "seconds" amount of time and then renables all cameras and motion sensors
     IEnumerator timer(GameObject effect) 
     {
+        CameraDisabledUI.enabled = true;
         yield return new WaitForSeconds(seconds);
         Debug.Log(seconds);
         foreach (GameObject cam in cameraList)
@@ -85,7 +87,7 @@ public class SecurityInteract : InteractBase
             motion.SetActive(true);
         }
         GetComponent<MeshCollider>().enabled = true;
-        GetComponentInChildren<SpriteRenderer>().enabled = false;
+        CameraDisabledUI.enabled = false;
     }
  
 }
