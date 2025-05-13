@@ -27,7 +27,10 @@ public class Projection : MonoBehaviour {
             // instantiate a ghost object that will not be visible
             var ghostObj = Instantiate(obj.gameObject, obj.position, obj.rotation);
             // disable the renderer
-            ghostObj.GetComponent<Renderer>().enabled = false;
+            if (ghostObj.GetComponent<Renderer>() != null)
+            {
+                ghostObj.GetComponent<Renderer>().enabled = false;
+            }
             SceneManager.MoveGameObjectToScene(ghostObj, simulationScene);
             // if the original object is not static, add the ghost object to the dictionary
             if (!ghostObj.isStatic) spawnedObjects.Add(obj, ghostObj.transform);
