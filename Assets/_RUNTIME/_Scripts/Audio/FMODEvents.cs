@@ -62,6 +62,9 @@ public class FMODEvents : MonoBehaviour
     [field: Header("levelMusic")]
     [field: SerializeField] public EventReference levelMusic { get; private set; }
 
+    [field: Header("tutorialAudio")]
+    [field: SerializeField] public EventReference tutorialAudio { get; private set; }
+
 
     public static FMODEvents instance { get; private set; }
     private void Awake()
