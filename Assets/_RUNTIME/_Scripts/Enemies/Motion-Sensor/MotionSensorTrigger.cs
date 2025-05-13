@@ -23,6 +23,7 @@ public class MotionSensorTrigger : MonoBehaviour
         {
             Debug.Log("Detected Player");
             motionSensorStateContext.stateMachine.SwitchState(MotionSensorStateMachine.EMotionSensorStateKey.Alert);
+            AudioManager_.instance.PlayOneShot(FMODEvents.instance.SeenByCamera, transform.position);
         }
 
     }

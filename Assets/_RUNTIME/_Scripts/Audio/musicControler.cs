@@ -11,6 +11,8 @@ public class musicControler : MonoBehaviour
     //[SerializeField] bool generalAudio;
     public EventInstance levelMusic;
     public EventInstance tutorialAudio;
+    public EventInstance mainMenu;
+
 
     //Used to track if multiple robots start chasing the player
     private int robotsChasing = 0;
@@ -19,13 +21,13 @@ public class musicControler : MonoBehaviour
     {
         levelMusic = AudioManager_.instance.CreateInstance(FMODEvents.instance.levelMusic);
         robotChase = AudioManager_.instance.CreateInstance(FMODEvents.instance.robotChase);
-        levelMusic = AudioManager_.instance.CreateInstance(FMODEvents.instance.tutorialAudio);
-
-
+        tutorialAudio = AudioManager_.instance.CreateInstance(FMODEvents.instance.tutorialAudio);
+        mainMenu = AudioManager_.instance.CreateInstance(FMODEvents.instance.mainMenu);
+        Debug.Log(sceneID);
         switch (sceneID)
         { 
             case 0:
-                AudioManager_.instance.PlayOneShot(FMODEvents.instance.mainMenu, gameObject.transform.position);
+                mainMenu.start();
                 break;
             case 1:
                 levelMusic.start();
@@ -33,10 +35,17 @@ public class musicControler : MonoBehaviour
             case 2:
                 tutorialAudio.start();
                 break;
-        }
 
+        }
+       
 
     }
+
+    //public void stopMenuMusic()
+    //{ 
+    //    mainMenu.stop(STOP_MODE.IMMEDIATE);
+    //}
+
 
     public void playGuardChase()
     {
