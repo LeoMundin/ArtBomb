@@ -13,6 +13,10 @@ public class SceneController : MonoBehaviour
     AsyncOperation async;
 
     //Scene to load must be assigned in the reference to this function
+    public void Restart()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
 
     private void Start()
     {
