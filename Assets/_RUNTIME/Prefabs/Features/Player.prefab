@@ -178,6 +178,13 @@ MonoBehaviour:
       Data3: 1419519398
       Data4: -1024733692
     Path: event:/levelMusic
+  <tutorialAudio>k__BackingField:
+    Guid:
+      Data1: -1439983269
+      Data2: 1236780215
+      Data3: 2021524361
+      Data4: -509843537
+    Path: event:/TutorialAudio
 --- !u!114 &1590847524618724643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,7 +197,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e857a3c56570df48886faf904509b56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  menuActive: 0
+  sceneID: 0
 --- !u!1 &618700988830365105
 GameObject:
   m_ObjectHideFlags: 0
@@ -324,6 +331,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 3
   deathSceneName: DEATH_SCENE
+  _playerHealth: {fileID: 0}
 --- !u!1 &942233218719070219
 GameObject:
   m_ObjectHideFlags: 0
@@ -981,7 +989,6 @@ MonoBehaviour:
   _rotateSpeed: 30
   _bombAmmo: 3
   _bombAmmoTextUI: {fileID: 0}
-  _bombImage: {fileID: 0}
   _outTravelRangeColour: {r: 1, g: 0.3160377, b: 0.3160377, a: 0}
   _inTravelRangeColour: {r: 0.59523076, g: 1, b: 0.4292453, a: 0}
   _destinationMarker: {fileID: 2507724072012105837}
@@ -1003,9 +1010,8 @@ MonoBehaviour:
   _sprayUsed: 1
   sprayFOVRangeVisual: {fileID: 0}
   _fovGameobject: {fileID: 6675487514738802462}
+  _sprayReloadText: {fileID: 0}
   sprayIconUI: {fileID: 0}
-  _sprayReloadTextUI: {fileID: 0}
-  _sprayCanImage: {fileID: 0}
   _bulletSpeed: 20
   _playerTransform: {fileID: 6801776737674845369}
   _gunLineRenderer: {fileID: 6782494595362981319}
@@ -1016,9 +1022,12 @@ MonoBehaviour:
   _cooldownLength: 0
   _ammoCount: 5
   _ammoCountTextUI: {fileID: 0}
-  _gunImage: {fileID: 0}
   _interactRange: 1.5
   animatorController: {fileID: 4625794705094721472}
+  _defaultCursor: {fileID: 0}
+  _gunCursorTexture: {fileID: 0}
+  _sprayCanCursorTexture: {fileID: 0}
+  _bombCursorTexture: {fileID: 0}
 --- !u!114 &5258014277639471782
 MonoBehaviour:
   m_ObjectHideFlags: 0

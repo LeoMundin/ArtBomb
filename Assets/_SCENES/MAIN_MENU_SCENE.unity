@@ -3399,7 +3399,6 @@ Transform:
   - {fileID: 21685903}
   - {fileID: 368254430}
   - {fileID: 3654085374202286941}
-  - {fileID: 1842828692}
   - {fileID: 570745065682210276}
   - {fileID: 1092730416}
   - {fileID: 407641180751346048}
@@ -5347,7 +5346,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1264466827}
-  - {fileID: 2110251518}
   - {fileID: 629152088}
   - {fileID: 329240402}
   - {fileID: 1069396015}
@@ -21197,7 +21195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e857a3c56570df48886faf904509b56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  menuActive: 1
+  sceneID: 0
 --- !u!114 &1692284682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21296,32 +21294,32 @@ MonoBehaviour:
     Path: event:/RobotHit
   <Door>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 598494856
+      Data2: 1075745783
+      Data3: -1987460942
+      Data4: 1810330818
+    Path: event:/Door
   <robotGun>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1563458210
+      Data2: 1173604957
+      Data3: -1621854554
+      Data4: -794197992
+    Path: event:/RobotGun
   <robotHit>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 1171744424
+      Data2: 1099170942
+      Data3: 869299885
+      Data4: 1837991723
+    Path: event:/RobotHit
   <paintLight>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1644972108
+      Data2: 1181034899
+      Data3: -215287634
+      Data4: -635643816
+    Path: event:/PaintLight
   <robotChase>k__BackingField:
     Guid:
       Data1: 1373816805
@@ -21343,6 +21341,13 @@ MonoBehaviour:
       Data3: 1419519398
       Data4: -1024733692
     Path: event:/levelMusic
+  <tutorialAudio>k__BackingField:
+    Guid:
+      Data1: -1439983269
+      Data2: 1236780215
+      Data3: 2021524361
+      Data4: -509843537
+    Path: event:/TutorialAudio
 --- !u!114 &1692284683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21877,12 +21882,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1825929121}
   m_CullTransparentMesh: 1
---- !u!4 &1842828692 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7153609084640964408, guid: 6bd95cd386b53ad43932506440981751,
-    type: 3}
-  m_PrefabInstance: {fileID: 2071648569}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1849284119 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1808400112947685215, guid: d860bfb38459bc1498b26f9b763fbfa4,
@@ -22808,6 +22807,7 @@ Transform:
   - {fileID: 1552324964}
   - {fileID: 1321079471}
   - {fileID: 2092192041}
+  - {fileID: 1692284680}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1989705290
@@ -24499,6 +24499,7 @@ Transform:
   m_Children:
   - {fileID: 3843133273242937073}
   - {fileID: 4657119363177864560}
+  - {fileID: 1568990526}
   m_Father: {fileID: 543450652863157431}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5797210274203335834
