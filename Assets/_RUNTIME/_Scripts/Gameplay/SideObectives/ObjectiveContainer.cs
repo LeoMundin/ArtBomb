@@ -1,8 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using TMPro;
 using Unity.Burst.Intrinsics;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ObjectiveContainer : MonoBehaviour
 {
@@ -21,6 +23,14 @@ public class ObjectiveContainer : MonoBehaviour
     [HideInInspector] public TextMeshProUGUI objText2;
     [HideInInspector] public TextMeshProUGUI objText3;
 
+    [Header("array OF Objective ticks")]
+    [SerializeField] private Image TickArt;
+    [SerializeField] private Image TickCamera;
+    [SerializeField] private Image TickEscape;
+    [SerializeField] private Image X_art;
+    [SerializeField] private Image X_Camera;
+    [SerializeField] private Image X_Escape;
+
     bool hasBeenSpotted = false;
     #endregion
 
@@ -28,10 +38,10 @@ public class ObjectiveContainer : MonoBehaviour
     {
         om = GetComponent<ObjectiveManager>();
 
-        objTexts = GameObject.FindGameObjectsWithTag("SideObjectiveText");
-        objText1 = objTexts[1].GetComponent<TextMeshProUGUI>();
-        objText2 = objTexts[2].GetComponent<TextMeshProUGUI>();
-        objText3 = objTexts[0].GetComponent<TextMeshProUGUI>();
+     //   objTexts = GameObject.FindGameObjectsWithTag("SideObjectiveText");
+      //  objText1 = objTexts[1].GetComponent<TextMeshProUGUI>();
+      //  objText2 = objTexts[2].GetComponent<TextMeshProUGUI>();
+      //  objText3 = objTexts[0].GetComponent<TextMeshProUGUI>();
 
         //TODO: Change this to be conditional based on if the side objective is present
         art = GameObject.FindGameObjectsWithTag("Art");
@@ -42,7 +52,7 @@ public class ObjectiveContainer : MonoBehaviour
 
     public void objComplete(TextMeshProUGUI text)
     {
-        text.fontStyle = FontStyles.Strikethrough;
+        //text.fontStyle = FontStyles.Strikethrough;
     }
 
     #region Objectives
@@ -59,6 +69,8 @@ public class ObjectiveContainer : MonoBehaviour
 
         if (artTotalHealth <= 0)
         {
+            X_art.enabled = false;
+            TickArt.enabled = true;
             objComplete(om.vandalSlot);
         }
     }
@@ -75,6 +87,8 @@ public class ObjectiveContainer : MonoBehaviour
 
         if (camTotalHealth <= 0)
         {
+            X_Camera.enabled = false;
+            TickCamera.enabled = true;
             objComplete(om.killSlot);
         }
     }
@@ -82,20 +96,24 @@ public class ObjectiveContainer : MonoBehaviour
     //Don't get spotted by the guard
     public void BeUndetected()
     {
-
-        if (!hasBeenSpotted)
+        foreach (GameObject guard in guards)
         {
-            foreach (GameObject guard in guards)
-            {
-                GuardStateMachine gsm = guard.GetComponentInChildren<GuardStateMachine>();
+            GuardStateMachine gsm = guard.GetComponentInChildren<GuardStateMachine>();
 
-                if (gsm.currentState.ToString() == "GuardChaseState")
-                {
-                    hasBeenSpotted = true;
-                    om.undetectedSlot.color = Color.red;
-                }
+            Debug.Log(gsm.name);
+
+            
+
+            if (gsm.currentState.ToString() == "GuardChaseState")
+            {
+
+                X_Escape.enabled = true;
+                Debug.Log("Failed Objective");
+                hasBeenSpotted = true;
+                // om.undetectedSlot.color = Color.red;
             }
         }
+
     }
 
     #endregion

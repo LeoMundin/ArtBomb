@@ -46,18 +46,18 @@ public class ObjectiveManager : MonoBehaviour
         {
             case 0:
                 obj1 = oc.VandalAll;
-                oc.objText1.text = vandalText;
-                vandalSlot = oc.objText1;
+                //oc.objText1.text = vandalText;
+                //vandalSlot = oc.objText1;
                 break;
             case 1:
                 obj1 = oc.KillCams;
-                oc.objText1.text = killText;
-                killSlot = oc.objText1;
+                //oc.objText1.text = killText;
+                //killSlot = oc.objText1;
                 break;
             case 2:
                 obj1 = oc.BeUndetected;
-                oc.objText1.text = undetectedText;
-                undetectedSlot = oc.objText1;
+                //oc.objText1.text = undetectedText;
+                //undetectedSlot = oc.objText1;
                 break;
         }
 
@@ -66,18 +66,18 @@ public class ObjectiveManager : MonoBehaviour
         {
             case 0:
                 obj2 = oc.VandalAll;
-                oc.objText2.text = vandalText;
-                vandalSlot = oc.objText2;
+                //oc.objText2.text = vandalText;
+                //vandalSlot = oc.objText2;
                 break;
             case 1:
                 obj2 = oc.KillCams;
-                oc.objText2.text = killText;
-                killSlot = oc.objText2;
+                //oc.objText2.text = killText;
+                //killSlot = oc.objText2;
                 break;
             case 2:
                 obj2 = oc.BeUndetected;
-                oc.objText2.text = undetectedText;
-                undetectedSlot = oc.objText2;
+                //oc.objText2.text = undetectedText;
+                //undetectedSlot = oc.objText2;
                 break;
         }
 
@@ -86,18 +86,18 @@ public class ObjectiveManager : MonoBehaviour
         {
             case 0:
                 obj3 = oc.VandalAll;
-                oc.objText3.text = vandalText;
-                vandalSlot = oc.objText3;
+                //oc.objText3.text = vandalText;
+                //vandalSlot = oc.objText3;
                 break;
             case 1:
                 obj3 = oc.KillCams;
-                oc.objText3.text = killText;
-                killSlot = oc.objText3;
+                //oc.objText3.text = killText;
+                //killSlot = oc.objText3;
                 break;
             case 2:
                 obj3 = oc.BeUndetected;
-                oc.objText3.text = undetectedText;
-                undetectedSlot = oc.objText3;
+                //oc.objText3.text = undetectedText;
+                //undetectedSlot = oc.objText3;
                 break;
         }
     }
