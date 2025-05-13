@@ -845,6 +845,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6801776737674845369}
   - component: {fileID: 7676146595749976579}
+  - component: {fileID: 5537723546874635520}
   - component: {fileID: 4625794705094721472}
   - component: {fileID: 6017881607037631410}
   - component: {fileID: 3378228473455369029}
@@ -854,6 +855,7 @@ GameObject:
   - component: {fileID: 8229455106937552387}
   - component: {fileID: 173147207927746081}
   - component: {fileID: 5505164641250901675}
+  - component: {fileID: 1559079034885439671}
   m_Layer: 9
   m_Name: Ref_PlayerController
   m_TagString: Player
@@ -894,6 +896,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerObj: {fileID: 6986144918531981680}
+--- !u!114 &5537723546874635520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4188435623637210956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf1bfa6ac5ca3a74a97d9549ff3f6e7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stateManager: {fileID: 3185294557383063361}
 --- !u!114 &4625794705094721472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -985,9 +1000,9 @@ MonoBehaviour:
   _barrelPivot: {fileID: 7121149700242841331}
   _ballSpawn: {fileID: 7121149700242841331}
   _launchParticles: {fileID: 0}
-  maxThrowForce: 10
+  maxThrowForce: 15
   _rotateSpeed: 30
-  _bombAmmo: 3
+  _bombAmmo: 0
   _bombAmmoTextUI: {fileID: 0}
   _outTravelRangeColour: {r: 1, g: 0.3160377, b: 0.3160377, a: 0}
   _inTravelRangeColour: {r: 0.59523076, g: 1, b: 0.4292453, a: 0}
@@ -1007,8 +1022,8 @@ MonoBehaviour:
   _coolDownTime: 3
   _sprayDamage: 1
   _sprayCount: 2
-  _sprayUsed: 1
-  sprayFOVRangeVisual: {fileID: 0}
+  _sprayUsed: 0
+  sprayFOVRangeVisual: {fileID: 5505164641250901675}
   _fovGameobject: {fileID: 6675487514738802462}
   _sprayReloadText: {fileID: 0}
   sprayIconUI: {fileID: 0}
@@ -1020,14 +1035,15 @@ MonoBehaviour:
   _bulletSpawn: {fileID: 6546592814710447649}
   _shootCooldown: 0
   _cooldownLength: 0
-  _ammoCount: 5
+  _ammoCount: 0
   _ammoCountTextUI: {fileID: 0}
   _interactRange: 1.5
   animatorController: {fileID: 4625794705094721472}
-  _defaultCursor: {fileID: 0}
-  _gunCursorTexture: {fileID: 0}
-  _sprayCanCursorTexture: {fileID: 0}
-  _bombCursorTexture: {fileID: 0}
+  _defaultCursor: {fileID: 2800000, guid: cd3d942ce15b50649a000ea36a0fa970, type: 3}
+  _gunCursorTexture: {fileID: 2800000, guid: a815dd48605f28042b2493ab3c58fe6e, type: 3}
+  _sprayCanCursorTexture: {fileID: 2800000, guid: 56ea2639b19321644b7e0ab4b15f2636,
+    type: 3}
+  _bombCursorTexture: {fileID: 2800000, guid: 52d0756cca4a1fd4baa01d6340127d7f, type: 3}
 --- !u!114 &5258014277639471782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1203,15 +1219,6 @@ LineRenderer:
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 0.59716797
-        value: 0.004348755
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -1301,6 +1308,19 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   fovRenderer: {fileID: 3409543788100978728}
+--- !u!114 &1559079034885439671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4188435623637210956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf1bfa6ac5ca3a74a97d9549ff3f6e7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stateManager: {fileID: 3185294557383063361}
 --- !u!1 &5268852571640299108
 GameObject:
   m_ObjectHideFlags: 0

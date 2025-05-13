@@ -125,12 +125,12 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 1651140919073625967, guid: f70242bc60b91c7479313da20e91b5b9,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.000002
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 1651140919073625967, guid: f70242bc60b91c7479313da20e91b5b9,
         type: 3}
@@ -140,7 +140,7 @@ PrefabInstance:
     - target: {fileID: 1651140919073625967, guid: f70242bc60b91c7479313da20e91b5b9,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.999999
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 1651140919073625967, guid: f70242bc60b91c7479313da20e91b5b9,
         type: 3}
@@ -340,7 +340,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 6944540951624214396, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
@@ -360,7 +360,7 @@ PrefabInstance:
     - target: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.9999995
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
@@ -646,6 +646,20 @@ Transform:
   - {fileID: 1073484908}
   - {fileID: 1040348087}
   - {fileID: 1665979425}
+  - {fileID: 751700297}
+  - {fileID: 1779651710}
+  - {fileID: 949883735}
+  - {fileID: 2037613403}
+  - {fileID: 2009476029}
+  - {fileID: 1743173432}
+  - {fileID: 1089485714}
+  - {fileID: 378733828}
+  - {fileID: 15861832}
+  - {fileID: 1297964430}
+  - {fileID: 205214170}
+  - {fileID: 19069601}
+  - {fileID: 1876182752}
+  - {fileID: 1177608954}
   m_Father: {fileID: 1027936664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &111027433
@@ -1035,7 +1049,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 6944540951624214396, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
@@ -1045,7 +1059,7 @@ PrefabInstance:
     - target: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.000001
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
@@ -1055,7 +1069,7 @@ PrefabInstance:
     - target: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.9999998
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
@@ -1486,6 +1500,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: light_cone_tutorial_door
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0857ad8a2c41fba4f9b3ca96e6fb1fbe,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2026,7 +2045,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 4983220514028148356, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
@@ -2046,7 +2065,7 @@ PrefabInstance:
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.9999988
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
@@ -2487,7 +2506,7 @@ GameObject:
   - component: {fileID: 442163799}
   - component: {fileID: 442163800}
   m_Layer: 14
-  m_Name: Floor
+  m_Name: FloorNavMesh
   m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2505,21 +2524,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 751700297}
-  - {fileID: 1779651710}
-  - {fileID: 949883735}
-  - {fileID: 2037613403}
-  - {fileID: 2009476029}
-  - {fileID: 1743173432}
-  - {fileID: 1089485714}
-  - {fileID: 378733828}
-  - {fileID: 15861832}
-  - {fileID: 1297964430}
-  - {fileID: 205214170}
-  - {fileID: 19069601}
-  - {fileID: 1876182752}
-  - {fileID: 1177608954}
+  m_Children: []
   m_Father: {fileID: 1027936664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &442163799
@@ -2970,6 +2975,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: light_cone_tutorial_door (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0857ad8a2c41fba4f9b3ca96e6fb1fbe,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3063,6 +3073,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: light_cone_v2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 20344b3252f8b274cbca3145c5726ecc,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3370,6 +3385,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: light_cone_tutorial_door (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0857ad8a2c41fba4f9b3ca96e6fb1fbe,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3532,6 +3552,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: light_cone_tutorial_door (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2279734550175519959, guid: 32642acc81339fd4a8a7b5d2759b628a,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4601,7 +4626,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 5785010619177557436, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
@@ -4611,7 +4636,7 @@ PrefabInstance:
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.000001
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
@@ -4621,7 +4646,7 @@ PrefabInstance:
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.9999988
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
@@ -4701,6 +4726,18 @@ Transform:
   - {fileID: 1955240229}
   m_Father: {fileID: 1027936664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &784703811 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4587190160362007595, guid: 9409da5991850dc4eb3abc034d0cfc19,
+    type: 3}
+  m_PrefabInstance: {fileID: 1101397399}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &816338663
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4895,6 +4932,11 @@ PrefabInstance:
       propertyPath: obstaclesParent
       value: 
       objectReference: {fileID: 99480859}
+    - target: {fileID: 5873274369580048773, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: _playerHealth
+      value: 
+      objectReference: {fileID: 784703811}
     - target: {fileID: 6986144918531981680, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: m_Name
@@ -5586,7 +5628,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 5785010619177557436, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
@@ -5606,7 +5648,7 @@ PrefabInstance:
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.9999986
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
@@ -6786,7 +6828,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 4983220514028148356, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
@@ -6796,7 +6838,7 @@ PrefabInstance:
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.000001
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
@@ -6806,7 +6848,7 @@ PrefabInstance:
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.999999
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
@@ -7041,10 +7083,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 59309673592266526, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 221294091159919435, guid: 9409da5991850dc4eb3abc034d0cfc19,
         type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 663136003507334256, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 81.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 663136003507334256, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -4.9
       objectReference: {fileID: 0}
     - target: {fileID: 1477707507014547614, guid: 9409da5991850dc4eb3abc034d0cfc19,
         type: 3}
@@ -7056,9 +7113,24 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3594540477369952943, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4402267285212943269, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4498558296510830765, guid: 9409da5991850dc4eb3abc034d0cfc19,
         type: 3}
       propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4498558296510830765, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5251326549854668385, guid: 9409da5991850dc4eb3abc034d0cfc19,
@@ -7079,6 +7151,11 @@ PrefabInstance:
     - target: {fileID: 6302880398928601553, guid: 9409da5991850dc4eb3abc034d0cfc19,
         type: 3}
       propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6302880398928601553, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7508181012161054029, guid: 9409da5991850dc4eb3abc034d0cfc19,
@@ -7131,6 +7208,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7655757783576228704, guid: 9409da5991850dc4eb3abc034d0cfc19,
+        type: 3}
+      propertyPath: m_MaxValue
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 7672107301994531056, guid: 9409da5991850dc4eb3abc034d0cfc19,
         type: 3}
       propertyPath: stateManager
@@ -7177,7 +7259,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1101397399}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
@@ -7189,7 +7271,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1101397399}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -7415,7 +7497,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 265073992101187311, guid: 7422464ced377f84a85ebc68a9780937,
         type: 3}
@@ -7445,7 +7527,7 @@ PrefabInstance:
     - target: {fileID: 641318506516878421, guid: 7422464ced377f84a85ebc68a9780937,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.00000008940697
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 641318506516878421, guid: 7422464ced377f84a85ebc68a9780937,
         type: 3}
@@ -7952,12 +8034,12 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 3941742181119262147, guid: 9f67f6847e0707c459fa4c60f19aaf1d,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.0000005
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 3941742181119262147, guid: 9f67f6847e0707c459fa4c60f19aaf1d,
         type: 3}
@@ -7967,7 +8049,7 @@ PrefabInstance:
     - target: {fileID: 3941742181119262147, guid: 9f67f6847e0707c459fa4c60f19aaf1d,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.999999
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 3941742181119262147, guid: 9f67f6847e0707c459fa4c60f19aaf1d,
         type: 3}
@@ -8902,6 +8984,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: light_cone_tutorial_door (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0857ad8a2c41fba4f9b3ca96e6fb1fbe,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9128,6 +9215,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: light_cone_tutorial_door
+      objectReference: {fileID: 0}
+    - target: {fileID: 713768209640266744, guid: 392f9629bdb78934998d8f4d47614708,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10071,6 +10163,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: light_cone_v2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 20344b3252f8b274cbca3145c5726ecc,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10088,7 +10185,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 4983220514028148356, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
@@ -10098,7 +10195,7 @@ PrefabInstance:
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.000001
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
@@ -10108,7 +10205,7 @@ PrefabInstance:
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.999999
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
@@ -10397,7 +10494,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 5785010619177557436, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
@@ -10407,7 +10504,7 @@ PrefabInstance:
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.000001
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
@@ -10417,7 +10514,7 @@ PrefabInstance:
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.9999995
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
@@ -10965,6 +11062,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: light_cone_tutorial_door (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0857ad8a2c41fba4f9b3ca96e6fb1fbe,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10982,7 +11084,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 265073992101187311, guid: 7422464ced377f84a85ebc68a9780937,
         type: 3}
@@ -11747,7 +11849,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 4983220514028148356, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
@@ -11757,7 +11859,7 @@ PrefabInstance:
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.000003
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
@@ -11767,7 +11869,7 @@ PrefabInstance:
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.9999995
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 5650931263627201598, guid: 14fa56dbf39309e459401e57e056f788,
         type: 3}
@@ -12087,7 +12189,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 442163798}
+    m_TransformParent: {fileID: 99480859}
     m_Modifications:
     - target: {fileID: 5785010619177557436, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
@@ -12107,7 +12209,7 @@ PrefabInstance:
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.999999
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
@@ -12237,6 +12339,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: light_cone_v2 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 20344b3252f8b274cbca3145c5726ecc,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
