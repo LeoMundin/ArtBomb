@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class Bomb_Smoke : Bomb
 {
@@ -35,6 +36,10 @@ public class Bomb_Smoke : Bomb
         {
             other.gameObject.GetComponent<GuardHealth>().TakeDamage(1);
            
+        }
+        else if (other != null && other.gameObject.GetComponent<SecurityCamHealth>())
+        {
+            other.gameObject.GetComponent<SecurityCamHealth>().cameraStun();
         }
     }
 

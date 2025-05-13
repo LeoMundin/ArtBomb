@@ -38,4 +38,22 @@ public class SecurityCamHealth : Health{
         ScoreObject scoreObject = GetComponent<ScoreObject>();
         scoreManager.highScore = scoreObject.addScore(scoreManager.highScore);
     }
+
+    public void cameraStun()
+    {
+        StartCoroutine(cameraStunDelay());
+    }
+
+    private IEnumerator cameraStunDelay()
+    {
+        gameObject.tag = CAM_DISABLED_TAG;
+        cameraDetection.enabled = false;
+        fovRenderer.enabled = false;
+
+        yield return new WaitForSeconds(7.5f);
+
+        gameObject.tag = "CamEnabled";
+        cameraDetection.enabled = true;
+        fovRenderer.enabled = true;
+    }
 }
