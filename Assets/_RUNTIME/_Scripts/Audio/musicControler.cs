@@ -7,9 +7,10 @@ using UnityEngine;
 public class musicControler : MonoBehaviour
 {
     public EventInstance robotChase;
-    [SerializeField] bool menuActive;
+    [SerializeField] int sceneID;
     //[SerializeField] bool generalAudio;
     public EventInstance levelMusic;
+    public EventInstance tutorialAudio;
 
     //Used to track if multiple robots start chasing the player
     private int robotsChasing = 0;
@@ -18,15 +19,23 @@ public class musicControler : MonoBehaviour
     {
         levelMusic = AudioManager_.instance.CreateInstance(FMODEvents.instance.levelMusic);
         robotChase = AudioManager_.instance.CreateInstance(FMODEvents.instance.robotChase);
+        levelMusic = AudioManager_.instance.CreateInstance(FMODEvents.instance.tutorialAudio);
 
-        if (menuActive == true)
-        {
-            AudioManager_.instance.PlayOneShot(FMODEvents.instance.mainMenu, gameObject.transform.position);
+
+        switch (sceneID)
+        { 
+            case 0:
+                AudioManager_.instance.PlayOneShot(FMODEvents.instance.mainMenu, gameObject.transform.position);
+                break;
+            case 1:
+                levelMusic.start();
+                break;
+            case 2:
+                tutorialAudio.start();
+                break;
         }
-        else
-        {
-            levelMusic.start();
-        }
+
+
     }
 
     public void playGuardChase()
