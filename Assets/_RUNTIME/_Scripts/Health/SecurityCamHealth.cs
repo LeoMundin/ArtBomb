@@ -30,6 +30,7 @@ public class SecurityCamHealth : Health{
         gameObject.tag = CAM_DISABLED_TAG;
         cameraDetection.enabled = false;
         fovRenderer.enabled = false;
+        StopAllCoroutines();
     }
 
     private void IncreaseHighScore()
