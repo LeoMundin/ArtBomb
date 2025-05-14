@@ -26,7 +26,6 @@ Material:
   m_Parent: {fileID: 2100000, guid: eb37b7b07c8f8b543893db0a4331de79, type: 2}
   m_ModifiedSerializedProperties: 2
   m_ValidKeywords:
-  - _ALPHAPREMULTIPLY_ON
   - _RECEIVE_SHADOWS_OFF
   - _SURFACE_TYPE_TRANSPARENT
   m_InvalidKeywords:
@@ -48,11 +47,13 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
+    - _BlendModePreserveSpecular: 0
     - _GlossMapScale: 1
     - _GlossyReflections: 1
     - _Metallic: 0
     - _Parallax: 0.02
     - _QueueControl: 0
+    - _SrcBlend: 5
     m_Colors:
     - _BaseColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 0.5019608}
     - _Color: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 0.5019608}
