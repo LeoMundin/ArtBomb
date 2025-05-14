@@ -12923,6 +12923,11 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 1378510142933775300, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: AudioSlider
+      value: 
+      objectReference: {fileID: 6497432923269029129}
     - target: {fileID: 1442516611824446198, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: m_Layer
@@ -13168,6 +13173,11 @@ PrefabInstance:
       propertyPath: Pause
       value: 
       objectReference: {fileID: 5090071815007973441}
+    - target: {fileID: 4587155045541800945, guid: 11aa171b34a08c34998fb38abb71b91e,
+        type: 3}
+      propertyPath: firstPauseMenu
+      value: 
+      objectReference: {fileID: 6497432923269029128}
     - target: {fileID: 4617158830254550776, guid: 11aa171b34a08c34998fb38abb71b91e,
         type: 3}
       propertyPath: m_Layer
@@ -13768,20 +13778,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7580587672740912450}
     m_Modifications:
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
+    - target: {fileID: 599306827043200201, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8002442937628462223}
+    - target: {fileID: 599306827043200201, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 884892266}
+    - target: {fileID: 599306827043200201, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: resumeGame
       objectReference: {fileID: 0}
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
+    - target: {fileID: 599306827043200201, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 5
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: Restart
       objectReference: {fileID: 0}
     - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
@@ -13798,60 +13813,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
       objectReference: {fileID: 884892266}
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: resumeGame
-      objectReference: {fileID: 0}
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: EnableLoadingScreen
-      objectReference: {fileID: 0}
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: LoadScene
-      objectReference: {fileID: 0}
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: SceneController, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_StringArgument
-      value: MAIN_MENU_SCENE
-      objectReference: {fileID: 0}
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 2055916909956164934, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
       propertyPath: m_Name
       value: Pause
-      objectReference: {fileID: 0}
-    - target: {fileID: 2055916909956164934, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5117671004104871019, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
@@ -13953,52 +13918,34 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6589671599174144842, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: _loadingScreen
-      value: 
-      objectReference: {fileID: 1772338146}
-    - target: {fileID: 6589671599174144842, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: jokes.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 6589671599174144842, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: 'jokes.Array.data[0]'
-      value: 
-      objectReference: {fileID: 1825985155}
-    - target: {fileID: 6589671599174144842, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: 'jokes.Array.data[1]'
-      value: 
-      objectReference: {fileID: 240122176}
-    - target: {fileID: 6589671599174144842, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: 'jokes.Array.data[2]'
-      value: 
-      objectReference: {fileID: 717400737}
-    - target: {fileID: 6589671599174144842, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: 'jokes.Array.data[3]'
-      value: 
-      objectReference: {fileID: 1176610924}
     - target: {fileID: 7309819583583641905, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 8002442937628462223}
-    - target: {fileID: 7309819583583641905, guid: afe70927d117be545a7edadc1acac709,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: resumeGame
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 6589671599174144842, guid: afe70927d117be545a7edadc1acac709, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: afe70927d117be545a7edadc1acac709, type: 3}
+--- !u!1 &6497432923269029128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3714040246810015665, guid: afe70927d117be545a7edadc1acac709,
+    type: 3}
+  m_PrefabInstance: {fileID: 6497432923269029127}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6497432923269029129 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8955645100831474402, guid: afe70927d117be545a7edadc1acac709,
+    type: 3}
+  m_PrefabInstance: {fileID: 6497432923269029127}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &6787088250630289419 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
