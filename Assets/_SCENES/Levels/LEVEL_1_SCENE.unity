@@ -5604,6 +5604,12 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1944417695}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &424374674 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 259066544519587506, guid: 11aa171b34a08c34998fb38abb71b91e,
+    type: 3}
+  m_PrefabInstance: {fileID: 556514087}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &431902873
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10362,7 +10368,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &735322985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10376,16 +10382,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fogRevealers:
-  - revealerTransform: {fileID: 0}
-    sightRange: 10
+  - revealerTransform: {fileID: 424374674}
+    sightRange: 7
     updateOnlyOnMove: 1
     lastSeenAt: {x: 0, y: 0}
   levelMidPoint: {fileID: 1928730637}
   FogRefreshRate: 10
   fogPlaneHeight: 0
   fogPlaneMaterial: {fileID: 2100000, guid: 36b93ac6fcf129c449491654e397fe4a, type: 2}
-  fogColor: {r: 0.019607844, g: 0.05882353, b: 0.09803922, a: 1}
-  fogPlaneAlpha: 0.95
+  fogColor: {r: 0.08156817, g: 0.22332872, b: 0.3679245, a: 1}
+  fogPlaneAlpha: 0.722
   fogLerpSpeed: 3.11
   keepRevealedTiles: 1
   revealedTileOpacity: 0.5
