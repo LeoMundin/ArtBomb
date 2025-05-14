@@ -9,7 +9,7 @@ public class Bomb_Smoke : Bomb
 
     private void Awake()
     {
-        this.rangeIndicatorScale = _smokeRadius/2;
+        this.rangeIndicatorScale = _smokeRadius;
     }
 
     public override void Expload()

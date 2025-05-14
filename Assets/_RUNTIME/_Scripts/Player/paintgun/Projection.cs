@@ -41,8 +41,6 @@ public class Projection : MonoBehaviour {
     public void SimulateTrajectory(GameObject ballPrefab, Vector3 pos, Vector3 velocity) 
     {
 
-
-
         // instantiate a ghost object for the ball at the right position
         var ghostObj = Instantiate(ballPrefab, pos, Quaternion.identity);
 
@@ -57,12 +55,12 @@ public class Projection : MonoBehaviour {
         // simulate the trajectory for the specified number of iterations
         for (var i = 0; i < _maxPhysicsFrameIterations; i++) 
         {
+
             // simulate physics scene for the current frame
             physicsScene.Simulate(Time.fixedDeltaTime);
+
             // record the position of the ghost object for the trajectory line
             line.SetPosition(i, ghostObj.transform.position);
-
-
 
         }
         // after the simulation destroy the ghost object
