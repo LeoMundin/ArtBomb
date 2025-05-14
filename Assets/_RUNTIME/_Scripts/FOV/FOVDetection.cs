@@ -25,16 +25,17 @@ public class FOVDetection : MonoBehaviour
     /// </summary>
     private void CheckFOVCone()
     {
-
+        
         Collider[] radiusCollisonCheck = Physics.OverlapSphere(fovRenderer.transform.position, fovRenderer.coneRadius, detectableLayerMask);
         if (radiusCollisonCheck.Length != 0)
         {
+
             foreach (Collider collider in radiusCollisonCheck)
             {
 
                 Transform targetTransform = collider.transform;
                 Vector3 directionToTarget = (targetTransform.position - fovRenderer.transform.position);
-
+                
                 // Check if the target is within the FOV angle and that there are no obstacles blocking view.
                 if (Vector3.Angle(fovRenderer.transform.forward, directionToTarget) < fovRenderer.coneAngle / 2 &&
                     !Physics.Raycast(fovRenderer.transform.position, directionToTarget, fovRenderer.coneRadius, fovRenderer.obstacleLayer))

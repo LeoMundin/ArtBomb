@@ -29,6 +29,7 @@ public class CameraDetection : FOVDetection
     public override void OnTargetDetection(GameObject detectedGameObject)
     {
 
+  
         fovRenderer.GetComponent<MeshRenderer>().material.color = fovRenderer.fovConeActiveColour;
 
         AlertHeadGuardToInvestigateCam();
@@ -42,11 +43,12 @@ public class CameraDetection : FOVDetection
     /// </summary>
     private void AlertHeadGuardToInvestigateCam()
     {
+
+
         if(headGuardStateContext.stateMachine.currentState == headGuardStateContext.stateMachine.States[GuardStateMachine.EGuardStateKey.Patrol] && !onCooldown)
         {
-            Debug.Log("Spotted player");
-            AudioManager_.instance.PlayOneShot(FMODEvents.instance.SeenByCamera, transform.position);
             StartCoroutine(Cooldown());
+            AudioManager_.instance.PlayOneShot(FMODEvents.instance.SeenByCamera, transform.position);
             headGuardStateContext.detectedTargetTransform = gameObject.transform;
             headGuardStateContext.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
 
