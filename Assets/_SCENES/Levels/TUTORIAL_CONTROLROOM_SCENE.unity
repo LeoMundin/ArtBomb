@@ -1203,6 +1203,12 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 192810065}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &197018072 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 898127099005699682, guid: 667403d51b0babf46bf20c364c7810c4,
+    type: 3}
+  m_PrefabInstance: {fileID: 769339071}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &220464350
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1690,7 +1696,7 @@ PrefabInstance:
     - target: {fileID: 6944540951624214396, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
       propertyPath: m_Layer
-      value: 14
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
@@ -2728,7 +2734,7 @@ PrefabInstance:
     - target: {fileID: 6944540951624214396, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
       propertyPath: m_Layer
-      value: 14
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
@@ -3101,6 +3107,11 @@ PrefabInstance:
       propertyPath: CameraDisabledUI
       value: 
       objectReference: {fileID: 1407880492}
+    - target: {fileID: 5580903967211835217, guid: f67724af46654d045b23eb103603b019,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5939139998095946085, guid: f67724af46654d045b23eb103603b019,
         type: 3}
       propertyPath: m_Name
@@ -4658,10 +4669,19 @@ PrefabInstance:
       propertyPath: m_Name
       value: table_standard
       objectReference: {fileID: 0}
+    - target: {fileID: 898127099005699682, guid: 667403d51b0babf46bf20c364c7810c4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 898127099005699682, guid: 667403d51b0babf46bf20c364c7810c4,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 769339076}
   m_SourcePrefab: {fileID: 100100000, guid: 667403d51b0babf46bf20c364c7810c4, type: 3}
 --- !u!4 &769339072 stripped
 Transform:
@@ -4669,6 +4689,22 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 769339071}
   m_PrefabAsset: {fileID: 0}
+--- !u!208 &769339076
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197018072}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 3.7930002, y: 1.2360001, z: 2.036}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 1.197, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1001 &784316371
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6249,7 +6285,7 @@ GameObject:
   - component: {fileID: 1030269631}
   - component: {fileID: 1030269630}
   - component: {fileID: 1030269629}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fog
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7192,7 +7228,7 @@ PrefabInstance:
     - target: {fileID: 6944540951624214396, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
       propertyPath: m_Layer
-      value: 14
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
@@ -8821,6 +8857,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: tutorial_floor_2m_bottom_left
       objectReference: {fileID: 0}
+    - target: {fileID: 5785010619177557436, guid: aed41161359c7d448b96a15e5a06bdbf,
+        type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6558274798554744582, guid: aed41161359c7d448b96a15e5a06bdbf,
         type: 3}
       propertyPath: m_LocalScale.z
@@ -9455,7 +9496,7 @@ PrefabInstance:
     - target: {fileID: 265073992101187311, guid: 7422464ced377f84a85ebc68a9780937,
         type: 3}
       propertyPath: m_Layer
-      value: 14
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 641318506516878421, guid: 7422464ced377f84a85ebc68a9780937,
         type: 3}
@@ -10983,7 +11024,7 @@ PrefabInstance:
     - target: {fileID: 6944540951624214396, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
       propertyPath: m_Layer
-      value: 14
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
@@ -11383,7 +11424,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3264569416978824447, guid: 09ad0aaca0961744787c9ab1ba2283e1,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1764137107}
   m_SourcePrefab: {fileID: 100100000, guid: 09ad0aaca0961744787c9ab1ba2283e1, type: 3}
 --- !u!4 &1735196911 stripped
 Transform:
@@ -11501,6 +11546,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1764137103 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3264569416978824447, guid: 09ad0aaca0961744787c9ab1ba2283e1,
+    type: 3}
+  m_PrefabInstance: {fileID: 1735196910}
+  m_PrefabAsset: {fileID: 0}
+--- !u!208 &1764137107
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1764137103}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.264, y: 0.286, z: 0.263}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0.27800003, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1001 &1786356837
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12135,7 +12202,7 @@ PrefabInstance:
     - target: {fileID: 6944540951624214396, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
       propertyPath: m_Layer
-      value: 14
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7715835626503192006, guid: b3ef77a8683701447b4702861fef0737,
         type: 3}
