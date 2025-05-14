@@ -96,21 +96,23 @@ public class ObjectiveContainer : MonoBehaviour
     //Don't get spotted by the guard
     public void BeUndetected()
     {
-        foreach (GameObject guard in guards)
+        if (!hasBeenSpotted)
         {
-            GuardStateMachine gsm = guard.GetComponentInChildren<GuardStateMachine>();
-
-            Debug.Log(gsm.name);
-
-            
-
-            if (gsm.currentState.ToString() == "GuardChaseState")
+            foreach (GameObject guard in guards)
             {
+                GuardStateMachine gsm = guard.GetComponentInChildren<GuardStateMachine>();
 
-                X_Escape.enabled = true;
-                Debug.Log("Failed Objective");
-                hasBeenSpotted = true;
-                // om.undetectedSlot.color = Color.red;
+                Debug.Log(gsm.name);
+
+
+                if (gsm.currentState.ToString() == "GuardChaseState")
+                {
+
+                    X_Escape.enabled = true;
+                    Debug.Log("Failed Objective");
+                    hasBeenSpotted = true;
+                    // om.undetectedSlot.color = Color.red;
+                }
             }
         }
 
