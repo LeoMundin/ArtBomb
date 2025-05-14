@@ -802,6 +802,7 @@ GameObject:
   - component: {fileID: 173147207927746081}
   - component: {fileID: 5505164641250901675}
   - component: {fileID: 1559079034885439671}
+  - component: {fileID: 4161411742092110796}
   m_Layer: 9
   m_Name: Ref_PlayerController
   m_TagString: Player
@@ -924,7 +925,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e731b5320b081f54ba7972e4253cab00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  destinationMarker: {fileID: 0}
+  destinationMarker: {fileID: 6400868316718994278}
   navAgent: {fileID: 6017881607037631410}
   pathHeight: 0.2
   maxTravelRange: 0
@@ -961,7 +962,7 @@ MonoBehaviour:
   _launchParticles: {fileID: 0}
   maxThrowForce: 15
   _rotateSpeed: 30
-  _bombAmmo: 3
+  _bombAmmo: 0
   _bombAmmoTextUI: {fileID: 0}
   _outTravelRangeColour: {r: 1, g: 0.3160377, b: 0.3160377, a: 0}
   _inTravelRangeColour: {r: 0.59523076, g: 1, b: 0.4292453, a: 0}
@@ -994,7 +995,7 @@ MonoBehaviour:
   _bulletSpawn: {fileID: 6546592814710447649}
   _shootCooldown: 0
   _cooldownLength: 0
-  _ammoCount: 5
+  _ammoCount: 0
   _ammoCountTextUI: {fileID: 0}
   _interactRange: 1.5
   animatorController: {fileID: 4625794705094721472}
@@ -1280,6 +1281,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stateManager: {fileID: 3185294557383063361}
+--- !u!114 &4161411742092110796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4188435623637210956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a67787a81c30e754b94509be9624d53e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5268852571640299108
 GameObject:
   m_ObjectHideFlags: 0
@@ -1446,6 +1459,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8167870808003007071}
+  - {fileID: 2291700473302725507}
   m_Father: {fileID: 2990951489481369154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6675487514738802462
@@ -1778,6 +1792,106 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1720163523747423073, guid: 5ec8882f0db9fd44eaa8492fce05d3cf,
     type: 3}
   m_PrefabInstance: {fileID: 253720452860617695}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4177618625730496985
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5793453513610609534}
+    m_Modifications:
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.7196985
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.7196985
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.7196985
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.188
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.027
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.581
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7002413334036110015, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_Name
+      value: Cursor Icon
+      objectReference: {fileID: 0}
+    - target: {fileID: 7002413334036110015, guid: c12414e52d01bc64cb2c2af3c26189e8,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c12414e52d01bc64cb2c2af3c26189e8, type: 3}
+--- !u!4 &2291700473302725507 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2752864244016183898, guid: c12414e52d01bc64cb2c2af3c26189e8,
+    type: 3}
+  m_PrefabInstance: {fileID: 4177618625730496985}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6400868316718994278 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7002413334036110015, guid: c12414e52d01bc64cb2c2af3c26189e8,
+    type: 3}
+  m_PrefabInstance: {fileID: 4177618625730496985}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7890928871490824808
 PrefabInstance:

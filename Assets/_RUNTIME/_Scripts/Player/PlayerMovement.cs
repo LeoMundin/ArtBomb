@@ -145,15 +145,6 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
-    private void ForceSpray(GameObject sprayTarget)
-    {
-        if (toSpray && transform.position == standLocation)
-        {
-            pm.SwitchState(pm.defaceState);
-            pm.defaceState.PaintDefacableObject(sprayTarget.GetComponent<Health>());
-            toSpray = false;
-        }
-    }
 
     IEnumerator MovementCooldown()
     {
@@ -166,10 +157,19 @@ public class PlayerMovement : MonoBehaviour
 
     IEnumerator MovingToTarget(Health health)
     {
+
+
+        
+
         while (toSpray)
         {
-            if (transform.position == standLocation && !pm._sprayUsed)
+            // Check distance from the destinaton before changing state
+            float distanceFromStandLocation = Vector3.Distance(transform.position, standLocation);
+            float distanceAcceptanceRange = 0.5f;
+
+            if (distanceFromStandLocation < distanceAcceptanceRange && !pm._sprayUsed)
             {
+               
                 pm.SwitchState(pm.defaceState);
                 pm.defaceState.PaintDefacableObject(health);
                 toSpray = false;
