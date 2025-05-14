@@ -12,6 +12,7 @@ public class EscapeAndPauseTime : MonoBehaviour
     private PlayerStateManager pm;
     private bool isPaused;
     private CameraController cc;
+    [SerializeField] private GameObject firstPauseMenu;
 
     #endregion
 
@@ -41,6 +42,7 @@ public class EscapeAndPauseTime : MonoBehaviour
         cc.enabled = false;
         Pause.SetActive(true);
         isPaused = true;
+        firstPauseMenu.SetActive(true);
         Time.timeScale = time;
     }
 
@@ -48,6 +50,7 @@ public class EscapeAndPauseTime : MonoBehaviour
     {
         cc.enabled = true;
         Pause.SetActive(false);
+        firstPauseMenu?.SetActive(false);
         Time.timeScale = 1;
         isPaused = false;
         pm.enabled = true;
