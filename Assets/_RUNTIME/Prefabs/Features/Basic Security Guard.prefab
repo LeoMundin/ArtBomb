@@ -5963,7 +5963,9 @@ GameObject:
   - component: {fileID: 8893568816226901795}
   - component: {fileID: 4616589862290943945}
   - component: {fileID: 5592912141192681125}
+  - component: {fileID: 881479860988994940}
   - component: {fileID: 131302608957283767}
+  - component: {fileID: 3717712552429262079}
   m_Layer: 7
   m_Name: guard_rigged
   m_TagString: Untagged
@@ -6049,6 +6051,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &881479860988994940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8935348179794910285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 982c50392ad785d4ba7f4009940c1e8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stateContext: {fileID: 7599451954197654474}
 --- !u!114 &131302608957283767
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6068,6 +6083,33 @@ MonoBehaviour:
   HOSTILE_BOOL: Hostile
   ATTACKING_BOOL: Attacking
   STUNNED_BOOL: Stunned
+--- !u!54 &3717712552429262079
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8935348179794910285}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 126
+  m_CollisionDetection: 0
 --- !u!1 &9079357344746479201
 GameObject:
   m_ObjectHideFlags: 0

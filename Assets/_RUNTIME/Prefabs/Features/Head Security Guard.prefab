@@ -2115,6 +2115,7 @@ GameObject:
   - component: {fileID: 4371237172630956769}
   - component: {fileID: 3009717461092831482}
   - component: {fileID: 3199154298032047158}
+  - component: {fileID: 1579553637037472577}
   m_Layer: 7
   m_Name: guard_rigged
   m_TagString: Untagged
@@ -2219,6 +2220,19 @@ MonoBehaviour:
   HOSTILE_BOOL: Hostile
   ATTACKING_BOOL: Attacking
   STUNNED_BOOL: Stunned
+--- !u!114 &1579553637037472577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3805292111821036936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 982c50392ad785d4ba7f4009940c1e8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stateContext: {fileID: 7243209883747476489}
 --- !u!1 &3874340657416074286
 GameObject:
   m_ObjectHideFlags: 0
