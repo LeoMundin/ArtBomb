@@ -23,7 +23,7 @@ public class musicControler : MonoBehaviour
         robotChase = AudioManager_.instance.CreateInstance(FMODEvents.instance.robotChase);
         tutorialAudio = AudioManager_.instance.CreateInstance(FMODEvents.instance.tutorialAudio);
         mainMenu = AudioManager_.instance.CreateInstance(FMODEvents.instance.mainMenu);
-        Debug.Log(sceneID);
+
         switch (sceneID)
         { 
             case 0:

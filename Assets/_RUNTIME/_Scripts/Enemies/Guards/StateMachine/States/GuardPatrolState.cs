@@ -26,7 +26,7 @@ public class GuardPatrolState : GuardBaseState
         patrolCheckpoints = context.patrolCheckpoints;
 
         // Update the vision cones colour to reflect its status
-        context.fovMeshRenderer.material.color = context.fovRenderer.fovConeInactiveColour;
+        //context.fovMeshRenderer.material.color = context.fovRenderer.fovConeInactiveColour;
 
     }
 
@@ -63,7 +63,6 @@ public class GuardPatrolState : GuardBaseState
                 if (Random.Range(0, 100) <= context.LOOK_AROUND_CHANCE)
                 {
 
-                    Debug.Log("Looking around");
                     context.navAgent.isStopped = true;
                     context.animatorController.TriggerInvestigate();
 

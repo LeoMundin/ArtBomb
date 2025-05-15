@@ -172,7 +172,8 @@ public class PlayerDefaceState : PlayerBaseState
         // Stop player movement and turn to face the defaceable object
         movement.enabled = false;
         lookToMouse.enabled = false;
-        pm.transform.LookAt(defacableSurfaceHealth.transform.position);
+        pm.transform.rotation = Quaternion.LookRotation((defacableSurfaceHealth.transform.position - pm.transform.position).normalized);
+
 
 
         // Play animation, particle effect and audio
