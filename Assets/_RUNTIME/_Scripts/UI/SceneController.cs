@@ -27,7 +27,7 @@ public class SceneController : MonoBehaviour
     {
         _loadingScreen.SetActive(true);
         StartCoroutine(DelayLoading(2.5f, scene));
-        Debug.Log("loadingcorutine");
+        Debug.Log("Loading coroutine");
     }
 
     public void EnableLoadingScreen()
@@ -41,9 +41,14 @@ public class SceneController : MonoBehaviour
         Debug.Log("Quit Game");
     }
 
+    public void loadDeathScene()
+    {
+        SceneManager.LoadScene("DEATH_SCENE");
+    }
+
     IEnumerator DelayLoading(float delayTime, string sceneToLoad)
     {
-        Debug.Log("corutine started");
+        Debug.Log("coroutine started");
 
 
         Debug.Log("starts second scene");

@@ -6,16 +6,17 @@ using UnityEngine.UI;
 
 public class PlayerHealth : Health
 {
-
-    [SerializeField] private string deathSceneName = "DEATH_SCENE";
     private CameraController cc;
     [SerializeField] Image _playerHealth;
+    SceneController sc;
+    [SerializeField] Texture2D defaultCursor;
 
     public override void Awake()
     {
         base.Awake();
 
         cc = FindFirstObjectByType<CameraController>();
+        sc = FindFirstObjectByType<SceneController>();
     }
 
     private void Update()
@@ -26,8 +27,9 @@ public class PlayerHealth : Health
     public override void OnDie()
     {
         base.OnDie();
+        Cursor.SetCursor(defaultCursor, Vector2.zero, CursorMode.Auto);
 
-        SceneManager.LoadScene(deathSceneName);
+        sc.loadDeathScene();
     }
 
     public override void TakeDamage(float damage)
