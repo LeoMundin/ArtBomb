@@ -1,7 +1,7 @@
 using FMOD.Studio;
 using System.Collections;
 using System.Collections.Generic;
-
+using FMODUnity;
 using UnityEngine;
 
 public class musicControler : MonoBehaviour
@@ -27,12 +27,18 @@ public class musicControler : MonoBehaviour
         switch (sceneID)
         { 
             case 0:
+                levelMusic.stop(STOP_MODE.IMMEDIATE);
+                tutorialAudio.stop(STOP_MODE.IMMEDIATE);
                 mainMenu.start();
                 break;
             case 1:
+                mainMenu.stop(STOP_MODE.IMMEDIATE);
+                tutorialAudio.stop(STOP_MODE.IMMEDIATE);
                 levelMusic.start();
                 break;
             case 2:
+                mainMenu.stop(STOP_MODE.IMMEDIATE);
+                levelMusic.stop(STOP_MODE.IMMEDIATE);
                 tutorialAudio.start();
                 break;
 
@@ -40,11 +46,6 @@ public class musicControler : MonoBehaviour
        
 
     }
-
-    //public void stopMenuMusic()
-    //{ 
-    //    mainMenu.stop(STOP_MODE.IMMEDIATE);
-    //}
 
 
     public void playGuardChase()

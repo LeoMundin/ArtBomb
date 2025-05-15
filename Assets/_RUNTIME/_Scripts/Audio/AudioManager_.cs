@@ -38,7 +38,7 @@ public class AudioManager_ : MonoBehaviour
 
 
     public void PlayOneShot(EventReference sound, Vector3 worldPos)
-    { 
+    {
         RuntimeManager.PlayOneShot(sound, worldPos);
     }
 
@@ -57,23 +57,26 @@ public class AudioManager_ : MonoBehaviour
         eventEmitters.Add(emitter);
         return emitter;
     }
-    //private void CleanUp()
-    //{
-    //    // stop and release any created instances
-    //    foreach (EventInstance eventInstance in eventInstances)
-    //    {
-    //        eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-    //        eventInstance.release();
-    //    }
-    //    foreach (StudioEventEmitter emitter in eventEmitters)
-    //    {
-    //        emitter.Stop();
-    //    }
-    //}
 
-    //private void OnDestroy()
-    //{
-    //    CleanUp();
-    //}
+
+
+    private void CleanUp()
+    {
+        // stop and release any created instances
+        foreach (EventInstance eventInstance in eventInstances)
+        {
+            eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            eventInstance.release();
+        }
+        foreach (StudioEventEmitter emitter in eventEmitters)
+        {
+            emitter.Stop();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        CleanUp();
+    }
 
 }
