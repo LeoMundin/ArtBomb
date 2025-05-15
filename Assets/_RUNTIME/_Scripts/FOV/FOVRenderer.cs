@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.Rendering;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 [RequireComponent(typeof(MeshFilter))]
 public class FOVRenderer : MonoBehaviour
@@ -20,7 +21,10 @@ public class FOVRenderer : MonoBehaviour
     private MeshFilter meshFilter;
     private Mesh coneMesh;
 
+    [ColorUsageAttribute(true, true)]
     public Color fovConeActiveColour;
+
+    [ColorUsageAttribute(true, true)]
     public Color fovConeInactiveColour;
 
     #region Structs

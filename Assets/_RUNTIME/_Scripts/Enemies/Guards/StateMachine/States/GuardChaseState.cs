@@ -21,7 +21,7 @@ public class GuardChaseState : GuardBaseState
         context.navAgent.isStopped=  false;
 
         // Update the vision cones colour to reflect its status
-        context.fovMeshRenderer.material.color = context.fovRenderer.fovConeActiveColour;
+        //context.fovMeshRenderer.material.color = context.fovRenderer.fovConeActiveColour;
      
         context.animatorController.SetHostileCondition(true);
 
@@ -60,7 +60,7 @@ public class GuardChaseState : GuardBaseState
             context.musicControler.stopGuardChase();
             context.animatorController.SetHostileCondition(false);
             context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
-            context.fovMeshRenderer.material.color = context.fovRenderer.fovConeInactiveColour;
+            //context.fovMeshRenderer.material.color = context.fovRenderer.fovConeInactiveColour;
             
         }
         // if target enters attack range, attack them.
