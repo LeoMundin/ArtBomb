@@ -67,9 +67,11 @@ public class GuardStunState : GuardBaseState
         
         context.animatorController.SetStunnedCondition(false);
 
-        context.stateMachine.SwitchToPreviousState();
+        if (context.detectedTargetTransform.tag != "Player")
+        {
+            context.detectedTargetTransform = context.transform;
+        }
 
-        
+        context.stateMachine.SwitchState(GuardStateMachine.EGuardStateKey.Search);
     }
-
 }
