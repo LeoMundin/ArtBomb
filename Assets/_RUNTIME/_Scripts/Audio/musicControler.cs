@@ -68,6 +68,7 @@ public class musicControler : MonoBehaviour
         if (robotsChasing == 0)
         {
             robotChase.stop(STOP_MODE.IMMEDIATE);
+            levelMusic.start();
             //levelMusic.setVolume(0);
         }
     }
