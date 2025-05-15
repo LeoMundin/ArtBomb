@@ -46,7 +46,7 @@ public class ExitDoorInteract : InteractBase
             pm.gameObject.SetActive(false);
             cc.enabled = false;
             exitMenu.SetActive(true);
-            exitScore.text = "Score: " + sm.highScore.ToString();
+            exitScore.text = sm.highScore.ToString();
             Time.timeScale = 0.00001f;
 
         }
