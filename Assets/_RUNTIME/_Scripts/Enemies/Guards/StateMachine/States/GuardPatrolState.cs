@@ -63,7 +63,6 @@ public class GuardPatrolState : GuardBaseState
                 if (Random.Range(0, 100) <= context.LOOK_AROUND_CHANCE)
                 {
 
-                    Debug.Log("Looking around");
                     context.navAgent.isStopped = true;
                     context.animatorController.TriggerInvestigate();
 
