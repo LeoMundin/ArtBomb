@@ -7,15 +7,14 @@ using UnityEngine.UI;
 
 public class InteractTextEditor : MonoBehaviour
 {
-    [SerializeField] TextMeshPro intText;
-    [SerializeField] PlayerStateManager pm;
-    Camera mainCam;
+    TextMeshPro intText;
+    PlayerStateManager pm;
 
     private void Awake()
     {
         pm = FindFirstObjectByType<PlayerStateManager>();
         intText = GetComponent<TextMeshPro>();
-        mainCam = Camera.main.GetComponent<Camera>();
+        
     }
 
     private void Start()
