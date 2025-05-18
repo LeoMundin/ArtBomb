@@ -6,6 +6,7 @@ using UnityEngine.UI;
 using UnityEngine.Windows;
 using UnityEngine.InputSystem;
 using FMOD.Studio;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(Projection))]
 public class PlayerStateManager : MonoBehaviour
@@ -13,6 +14,8 @@ public class PlayerStateManager : MonoBehaviour
 
     #region Variables 
 
+
+    public UnityEvent<PlayerBaseState> switchingState;
     [HideInInspector] public PlayerInput input;
     [HideInInspector] public NavMeshAgent navAgent;
     [HideInInspector] public PlayerMovement movement;
@@ -153,6 +156,8 @@ public class PlayerStateManager : MonoBehaviour
         currentState.ExitState(this);
         currentState = state;
         currentState.EnterState(this);
+
+        switchingState.Invoke(state);
     }
 
     private void CycleAbilities(InputAction.CallbackContext context)

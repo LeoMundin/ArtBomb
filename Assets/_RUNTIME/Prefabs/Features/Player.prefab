@@ -330,8 +330,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 1
-  deathSceneName: DEATH_SCENE
   _playerHealth: {fileID: 0}
+  defaultCursor: {fileID: 0}
 --- !u!1 &942233218719070219
 GameObject:
   m_ObjectHideFlags: 0
@@ -827,6 +827,7 @@ GameObject:
   - component: {fileID: 4625794705094721472}
   - component: {fileID: 6017881607037631410}
   - component: {fileID: 3378228473455369029}
+  - component: {fileID: 8833395689404814987}
   - component: {fileID: 3185294557383063361}
   - component: {fileID: 5258014277639471782}
   - component: {fileID: 1521619866787052457}
@@ -956,6 +957,27 @@ MonoBehaviour:
     m_Bits: 133120
   playerAnimator: {fileID: 4388937786721638393}
   rb: {fileID: 601314464492541616}
+--- !u!114 &8833395689404814987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4188435623637210956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04b6ae091255e5242a302b7e63e71177, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaceEquipment:
+    equippedObject: {fileID: 4577457370156441751}
+    unequippedObject: {fileID: 6863192035609726344}
+  bombEquipment:
+    equippedObject: {fileID: 6968981916747338341}
+    unequippedObject: {fileID: 7789178632401024228}
+  gunEquipment:
+    equippedObject: {fileID: 3319908533018709619}
+    unequippedObject: {fileID: 9016564599462266249}
 --- !u!114 &3185294557383063361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -968,6 +990,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba22c5a14d89b642948f0ff6d600abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  switchingState:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8833395689404814987}
+        m_TargetAssemblyTypeName: PlayerEquipmentManager, Assembly-CSharp
+        m_MethodName: SelectTools
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   navAgent: {fileID: 0}
   movement: {fileID: 0}
   lookToMouse: {fileID: 0}
