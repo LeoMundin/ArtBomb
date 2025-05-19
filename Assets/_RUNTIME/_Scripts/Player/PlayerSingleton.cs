@@ -7,6 +7,7 @@ public class PlayerSingleton : MonoBehaviour
     public static PlayerSingleton Instance { get; private set; }
 
     public GameObject playerObj;
+    public GameObject playerMesh;
 
     private void Awake()
     {
