@@ -41,16 +41,23 @@ public class musicControler : MonoBehaviour
                 levelMusic.stop(STOP_MODE.IMMEDIATE);
                 tutorialAudio.start();
                 break;
+            case 3:
+                break;
 
         }
        
 
     }
 
+    public void playClick()
+    {
+        AudioManager_.instance.PlayOneShot(FMODEvents.instance.Button, gameObject.transform.position);
+    }
 
     public void playGuardChase()
     {
         robotsChasing++;
+        Debug.Log(robotsChasing);
         PLAYBACK_STATE playbackstate;
         robotChase.getPlaybackState(out playbackstate);
         if (playbackstate.Equals(PLAYBACK_STATE.STOPPED))
@@ -65,6 +72,7 @@ public class musicControler : MonoBehaviour
     {  
         robotsChasing--;
         robotsChasing--;
+        Debug.Log(robotsChasing);
         if (robotsChasing == 0)
         {
             robotChase.stop(STOP_MODE.IMMEDIATE);

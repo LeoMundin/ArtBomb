@@ -29,7 +29,7 @@ public class GuardSearchState : GuardBaseState
 
         // Stores a navigable last known position for the detected target, then navigates to that point.
         detectedTargetLastKnownPosition = GenerateNearestNavigablePositionFromTarget(context.detectedTargetTransform.position);
-        Debug.Log(detectedTargetLastKnownPosition);
+        //Debug.Log(detectedTargetLastKnownPosition);
         context.navAgent.SetDestination(detectedTargetLastKnownPosition);
 
         //Creates the "searching" particle effect on the guard
