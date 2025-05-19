@@ -151,8 +151,6 @@ public class PlayerDefaceState : PlayerBaseState
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, defaceableLayer) && pm.input.Player.Select.IsPressed() && Physics.CheckSphere(pm.transform.position, sprayRadius, defaceableLayer) && !pm._sprayUsed)
         {
 
-
-
             // Get the defaceable objects health component if it has one and deface that object
             Health defacableTargetHealth = hit.collider.GetComponent<Health>();
             if (defacableTargetHealth != null)
@@ -170,8 +168,8 @@ public class PlayerDefaceState : PlayerBaseState
         if (currentlyPaintingDefacableObject) return;
 
         // Stop player movement and turn to face the defaceable object
-        movement.enabled = false;
         lookToMouse.enabled = false;
+        movement.enabled = false;
         pm.transform.rotation = Quaternion.LookRotation((defacableSurfaceHealth.transform.position - pm.transform.position).normalized);
 
 
