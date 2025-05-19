@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<objects serializationModel="Studio.02.03.00">
+<objects serializationModel="Studio.02.02.00">
 	<object class="Event" id="{9df3b7b4-2993-4665-aef8-2af358d81cda}">
 		<property name="name">
 			<value>PaintLight</value>
@@ -42,8 +42,8 @@
 	</object>
 	<object class="MasterTrack" id="{aecac00a-fadf-4715-89bb-44e3482018d3}">
 		<relationship name="modules">
-			<destination>{d4ad3d0e-853c-46d9-9d9f-f762837943e3}</destination>
 			<destination>{db6cadd0-9da5-4306-990f-1baaf127fa12}</destination>
+			<destination>{d4ad3d0e-853c-46d9-9d9f-f762837943e3}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{20b16911-ff8f-43df-b72a-dee8c36baa40}</destination>
@@ -86,6 +86,7 @@
 			<destination>{afadcd36-1eec-4002-b6b9-a7591c023173}</destination>
 		</relationship>
 	</object>
+	<object class="MultiSound" id="{db6cadd0-9da5-4306-990f-1baaf127fa12}" />
 	<object class="SingleSound" id="{d4ad3d0e-853c-46d9-9d9f-f762837943e3}">
 		<property name="length">
 			<value>50.486708333333333</value>
@@ -100,7 +101,6 @@
 			<destination>{2e04de29-7a88-44f6-af01-d298b92e6379}</destination>
 		</relationship>
 	</object>
-	<object class="MultiSound" id="{db6cadd0-9da5-4306-990f-1baaf127fa12}" />
 	<object class="MixerBusEffectChain" id="{57671b85-369e-420c-b45b-2db52f2be48c}">
 		<relationship name="effects">
 			<destination>{c29e0c91-c114-41f1-b26d-5cafd6990783}</destination>

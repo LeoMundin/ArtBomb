@@ -8,18 +8,45 @@
 [LOG] Thread::initThread                       : Init FMOD stream thread. Affinity: 0x4000000000000003, Priority: 0xFFFF7FFB, Stack Size: 98304, Semaphore: No, Sleep Time: 10, Looping: Yes.
 [LOG] SystemI::DSPCodecPoolRegister            : register codec pool for pool type 0
 [LOG] Thread::initThread                       : Init FMOD mixer thread. Affinity: 0x4000000000000001, Priority: 0xFFFF7FFA, Stack Size: 81920, Semaphore: No, Sleep Time: 0, Looping: Yes.
-[LOG] AsyncManager::init                       : manager 000001CF224373F8 isAsync 0 updatePeriod 0.02
+[LOG] AsyncManager::init                       : manager 0000021F83B8FC18 isAsync 0 updatePeriod 0.02
 [LOG] AsyncManager::init                       : done
 [LOG] PlaybackSystem::init                     : 
 [LOG] Thread::initThread                       : Init FMOD Studio sample load thread. Affinity: 0x4000000000000003, Priority: 0xFFFF7FFD, Stack Size: 98304, Semaphore: No, Sleep Time: 1, Looping: No.
 [LOG] PlaybackSystem::init                     : done
 [LOG] Thread::initThread                       : Init FMOD Studio bank load thread. Affinity: 0x4000000000000003, Priority: 0xFFFF7FFD, Stack Size: 98304, Semaphore: No, Sleep Time: 1, Looping: No.
 [LOG] Manager::init                            : done.
-[LOG] BankLoader::serializeBank                : fileversion = 146, compatVersion = 146 (oldest = 44, newest = 146)
-[LOG] BankLoader::serializeBank                : fileversion = 146, compatVersion = 146 (oldest = 44, newest = 146)
-[LOG] BankLoader::serializeBank                : fileversion = 146, compatVersion = 146 (oldest = 44, newest = 146)
+[LOG] BankLoader::serializeBank                : fileversion = 142, compatVersion = 140 (oldest = 44, newest = 146)
+[LOG] BankLoader::serializeBank                : fileversion = 142, compatVersion = 140 (oldest = 44, newest = 146)
+[LOG] BankLoader::serializeBank                : fileversion = 142, compatVersion = 140 (oldest = 44, newest = 146)
 [LOG] PlaybackSystem::acquireMasterBus         : Setting master channel group format to 6
-[LOG] BankLoader::serializeBank                : fileversion = 146, compatVersion = 146 (oldest = 44, newest = 146)
+[LOG] BankLoader::serializeBank                : fileversion = 142, compatVersion = 140 (oldest = 44, newest = 146)
+[LOG] SoundI::release                          : Hard Boiled (0000021ED334DB28)
+[LOG] SoundI::release                          :     Hard Boiled (0000021F86A1B2A8)
+[LOG] SoundI::release                          :     Hard Boiled (0000021ECE9541C8)
+[LOG] SoundI::release                          :  (0000021ECCA6E3E8)
+[LOG] SoundI::release                          :     footsteps_player_wood_01 (0000021F86A197A8)
+[LOG] SoundI::release                          :  (0000021ECCA6E548)
+[LOG] SoundI::release                          :     footsteps_player_wood_02 (0000021F86A19F28)
+[LOG] SoundI::release                          :  (0000021ECCA6E6A8)
+[LOG] SoundI::release                          :     footsteps_player_wood_03 (0000021F86A19328)
+[LOG] SoundI::release                          :  (0000021ECCA6E808)
+[LOG] SoundI::release                          :     footsteps_player_wood_04 (0000021F86A1C328)
+[LOG] SoundI::release                          :  (0000021ECCA6E128)
+[LOG] SoundI::release                          :     Scifi, Energy, Force Field, Hum, Loop 01 SND7132 (0000021F86A1BD28)
+[LOG] SoundI::release                          :  (0000021ECCA6EAC8)
+[LOG] SoundI::release                          :     Scifi, Vehicle, Engine Idle SND32497 (0000021F86A1C1A8)
+[LOG] SoundI::release                          :  (0000021ECCA6DE68)
+[LOG] SoundI::release                          :     Fire, Burning, Small, Metal, Ignition 02 SND9412 (0000021F86A191A8)
+[LOG] Thread::callback                         : FMOD Studio update thread finished.
+[LOG] Thread::callback                         : FMOD Studio bank load thread finished.
+[LOG] Profile::disconnectAll                   : Profiler disconnecting all clients
+[LOG] Thread::callback                         : FMOD Studio sample load thread finished.
+[LOG] LiveUpdate::release                      : 
+[LOG] LiveUpdate::reset                        : Reset connection (reason Disconnected)
+[LOG] Thread::callback                         : FMOD stream thread finished.
+[LOG] Thread::callback                         : FMOD mixer thread finished.
+[LOG] Profile::disconnectAll                   : Profiler disconnecting all clients
+[LOG] SystemI::closeInternal                   : Closed.
 [LOG] Thread::callback                         : FMOD Studio bank load thread finished.
 [LOG] Thread::callback                         : FMOD Studio sample load thread finished.
 [LOG] LiveUpdate::release                      : 
@@ -27,3 +54,5 @@
 [LOG] Thread::callback                         : FMOD stream thread finished.
 [LOG] Thread::callback                         : FMOD mixer thread finished.
 [LOG] SystemI::closeInternal                   : Closed.
+[LOG] Thread::callback                         : FMOD nonblocking thread (0) finished.
+[LOG] Thread::callback                         : FMOD file thread finished.
