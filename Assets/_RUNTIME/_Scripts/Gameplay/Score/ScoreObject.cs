@@ -39,7 +39,7 @@ public class ScoreObject : MonoBehaviour
     private void OnMouseOver()
     {
         Vector3 tempVector = new Vector3(100, 100, 100);
-        if (GetComponent<Health>().currentHealth > 0)
+        if (GetComponent<Health>().currentHealth > 0 && GetComponentInChildren<Marker>() != null)
         {
             foreach (Marker marker in playerspots)
             {
