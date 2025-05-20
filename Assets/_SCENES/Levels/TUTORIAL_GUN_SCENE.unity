@@ -4447,6 +4447,11 @@ PrefabInstance:
       objectReference: {fileID: 1827994181}
     - target: {fileID: 599306827043200201, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 822401503}
+    - target: {fileID: 599306827043200201, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: resumeGame
       objectReference: {fileID: 0}
@@ -4454,6 +4459,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: Restart
+      objectReference: {fileID: 0}
+    - target: {fileID: 599306827043200201, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: playClick
       objectReference: {fileID: 0}
     - target: {fileID: 700399189434541967, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
@@ -4478,7 +4488,7 @@ PrefabInstance:
     - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
@@ -4507,6 +4517,11 @@ PrefabInstance:
       objectReference: {fileID: 1827994181}
     - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Target
+      value: 
+      objectReference: {fileID: 822401503}
+    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: resumeGame
       objectReference: {fileID: 0}
@@ -4522,6 +4537,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
+      value: playClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
+      value: musicControler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
       value: 
       objectReference: {fileID: 0}
@@ -4533,6 +4558,11 @@ PrefabInstance:
     - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1839504329424175948, guid: afe70927d117be545a7edadc1acac709,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2055916909956164934, guid: afe70927d117be545a7edadc1acac709,
@@ -4781,11 +4811,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5862807972625847380, guid: a8de504413f51014cafcdc41c05f70e6,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a8de504413f51014cafcdc41c05f70e6, type: 3}
 --- !u!4 &695790383 stripped
 Transform:
@@ -14679,12 +14705,12 @@ PrefabInstance:
     - target: {fileID: 699612563194999035, guid: 7357ea70027daae479038d6b92aa3dcc,
         type: 3}
       propertyPath: m_Size.x
-      value: 0.4384326
+      value: 0.250029
       objectReference: {fileID: 0}
     - target: {fileID: 699612563194999035, guid: 7357ea70027daae479038d6b92aa3dcc,
         type: 3}
       propertyPath: m_Center.x
-      value: -0.07124877
+      value: 0.022953022
       objectReference: {fileID: 0}
     - target: {fileID: 699612563194999035, guid: 7357ea70027daae479038d6b92aa3dcc,
         type: 3}
