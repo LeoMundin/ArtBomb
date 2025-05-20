@@ -71,7 +71,6 @@ public class musicControler : MonoBehaviour
     public void stopGuardChase() 
     {  
         robotsChasing--;
-        robotsChasing--;
         Debug.Log(robotsChasing);
         if (robotsChasing == 0)
         {

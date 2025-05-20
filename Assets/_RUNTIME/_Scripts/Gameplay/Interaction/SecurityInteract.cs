@@ -72,8 +72,9 @@ public class SecurityInteract : InteractBase
     IEnumerator timer(GameObject effect) 
     {
         CameraDisabledUI.enabled = true;
+
         yield return new WaitForSeconds(seconds);
-        Debug.Log(seconds);
+
         foreach (GameObject cam in cameraList)
         {
             cam.transform.Find("FOV Visualization").gameObject.SetActive(true);
