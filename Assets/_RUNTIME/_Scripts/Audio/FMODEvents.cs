@@ -68,6 +68,9 @@ public class FMODEvents : MonoBehaviour
     [field: Header("button")]
     [field: SerializeField] public EventReference Button { get; private set; }
 
+    [field: Header("ding")]
+    [field: SerializeField] public EventReference Ding { get; private set; }
+
 
     public static FMODEvents instance { get; private set; }
     private void Awake()
