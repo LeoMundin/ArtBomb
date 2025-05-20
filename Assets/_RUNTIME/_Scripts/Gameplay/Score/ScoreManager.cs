@@ -26,7 +26,6 @@ public class ScoreManager : MonoBehaviour
         {
             scorePercent = 1;
             changeBarColour();
-            Debug.Log("Changes colour");
         }
 
         _estimatedDamages.value = highScore;
