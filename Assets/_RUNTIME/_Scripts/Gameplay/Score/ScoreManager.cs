@@ -7,6 +7,8 @@ public class ScoreManager : MonoBehaviour
 {
     [SerializeField] private Text scoreUI;
     [SerializeField] Slider _estimatedDamages;
+    [SerializeField] Sprite thresholdReachedBar;
+    [SerializeField] Image damageBar;
     private int levelThreshold;
     // Sets the score to 0
     public int highScore = 0;
@@ -16,25 +18,25 @@ public class ScoreManager : MonoBehaviour
     private void LateUpdate()
     {
         // Updates UI
-        scoreUI.text = "" + highScore.ToString();
+        scoreUI.text = highScore.ToString();
 
         //Attempts to gradually change the score text colour as score increases
         scorePercent = highScore / levelThreshold;
-        if (scorePercent > 1)
+        if (scorePercent >= 1)
         {
             scorePercent = 1;
-            scoreUI.color = Color.green;
+            changeBarColour();
         }
 
-        //Converts score to pecentage for appying to image fill
-        
         _estimatedDamages.value = highScore;
-
-        
 
     }
 
-    
+    private void changeBarColour()
+    {
+        damageBar.color = Color.white;
+        damageBar.sprite = thresholdReachedBar;
+    }
 
     private void Awake()
     {
