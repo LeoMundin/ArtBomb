@@ -14,6 +14,7 @@ public class ScoreManager : MonoBehaviour
     public int highScore = 0;
     public int totalLevelScore;
     private float scorePercent;
+    private bool DingDamages = false;
 
     private void LateUpdate()
     {
@@ -26,6 +27,12 @@ public class ScoreManager : MonoBehaviour
         {
             scorePercent = 1;
             changeBarColour();
+            if (DingDamages == false)
+            {
+                Debug.Log("Ding");
+                AudioManager_.instance.PlayOneShot(FMODEvents.instance.Ding, transform.position);
+                DingDamages = true;
+            }
         }
 
         _estimatedDamages.value = highScore;
