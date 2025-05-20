@@ -27,10 +27,12 @@ public class EscapeAndPauseTime : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape) && !isPaused)
         {
+            AudioManager_.instance.PlayOneShot(FMODEvents.instance.Button, gameObject.transform.position);
             pauseGame();
         }
         else if (Input.GetKeyDown(KeyCode.Escape) && isPaused)
         {
+            AudioManager_.instance.PlayOneShot(FMODEvents.instance.Button, gameObject.transform.position);
             resumeGame();
         }
     }

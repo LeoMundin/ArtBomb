@@ -22,6 +22,7 @@ public class GuardStunState : GuardBaseState
 
     public override void EnterState()
     {
+        context.musicControler.stopGuardChase();
 
         context.animatorController.SetStunnedCondition(true);
 
